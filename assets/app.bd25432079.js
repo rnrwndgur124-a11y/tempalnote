@@ -87,6 +87,7 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','데이터 큐브: 지브라 찾기 어려운 큐브 3곳 찾아가는 길 + ▶ 영상(유튜브 「체리킹」) — 지도 · 지금 여기 · 큐브 목록에 표시','archive'],
  ['2026-11-29','탐사 지도 2: 사냥터 아이콘을 누르면 몬스터 · 드롭 · 경험치 · 보스 · 큐브 · 히든 한 번에 + 보스 위치 핀 25 + 아이템 이름 검색 → 나오는 사냥터가 지도에 노랗게','map'],
  ['2026-11-29','탐사 지도: 실제 게임 월드맵(확대 · 이동) 위에 데이터 큐브 70개 · 히든 퀘스트 시작 위치 핀 + 검색 · 남은 것만 보기 · 지역별 진행','map'],
  ['2026-11-29','데이터 큐브 「▶ 영상으로 위치 보기」: 윈스톤 · 레이단 · 킨바이 · 엑카루 큐브 17개 + 지역 영상 (유튜버 영상 해당 장면부터 바로 재생)','map'],
@@ -1932,10 +1933,12 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
 const CVID={'윈스톤':{0:[['6wEMATGnFRQ',52,'바니오'],['lasZ70eCLTo',85,'주든']],1:[['6wEMATGnFRQ',199,'바니오'],['lasZ70eCLTo',113,'주든']],2:[['6wEMATGnFRQ',295,'바니오'],['lasZ70eCLTo',41,'주든']],3:[['6wEMATGnFRQ',383,'바니오']],4:[['6wEMATGnFRQ',577,'바니오']]},
  '킨바이':{2:[['lasZ70eCLTo',213,'주든','야탄의 눈 2개 중 하나']],3:[['lasZ70eCLTo',213,'주든','야탄의 눈 2개 중 하나']],4:[['lasZ70eCLTo',173,'주든']]},
  '레이단':{0:[['cOXzk2cNX6M',33,'세세TV']],1:[['cOXzk2cNX6M',44,'세세TV']],2:[['cOXzk2cNX6M',56,'세세TV']],3:[['cOXzk2cNX6M',68,'세세TV']],4:[['cOXzk2cNX6M',78,'세세TV']]},
- '엑카루':{0:[['KEjvRRspNdY',524,'세세TV']],4:[['KEjvRRspNdY',572,'세세TV']]}};
+ '엑카루':{0:[['KEjvRRspNdY',524,'세세TV']],4:[['KEjvRRspNdY',572,'세세TV']]},
+ '지브라':{4:[['H8aaqzhqXKE',35,'체리킹']],1:[['H8aaqzhqXKE',145,'체리킹']],2:[['H8aaqzhqXKE',200,'체리킹']]}};
+const CTIP={'지브라':{4:'지브라 백작성 거점에서 남쪽(6시)으로. 날아가면 빠르고, 레벨이 낮으면 왼쪽으로 돌아 끝까지 달려가야 선공 몬스터를 피해요',1:'지브라 백작성 거점에서 11시 방향으로 곧장 날아가면 바로 도착',2:'가리온의 상흔 거점에서 도움닫기 → 바위 쪽 가장 낮은 지점으로 활공 → 가장 높은 곳에서 정면을 보고 오른쪽 가장 낮은 곳으로. 다른 길은 선공 몬스터가 많아요'}};
 const RVID={'엑카루':[['KEjvRRspNdY',519,'세세TV','게임 지도로 큐브 위치 보여 주는 장면']],'레이단':[['cOXzk2cNX6M',16,'세세TV','큐브 5개 위치를 게임 지도로']],'윈스톤':[['6wEMATGnFRQ',0,'바니오','큐브 5곳 찾아가기'],['lasZ70eCLTo',41,'주든','윈스톤 · 킨바이 찾기 어려운 큐브']],'킨바이':[['lasZ70eCLTo',173,'주든','케산 협곡 · 야탄의 눈 큐브']],'지브라':[['3QB1VOUeB3g',139,'침대인간','지브라 큐브 찾아가는 장면']]};
 const vt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
-window.cubeVid=(r,j)=>((CVID[r]||{})[j]||[]).map(v=>`<button type="button" class="vidb" data-v="${v[0]}" data-t="${v[1]}" data-n="${(r+' '+(j+1)+'번 큐브 · '+v[2]).replace(/"/g,'')}" title="${v[2]} 영상 ${vt(v[1])}부터${v[3]?' — '+v[3]:''}">▶ ${v[2]} ${vt(v[1])}</button>`).join('');
+window.cubeVid=(r,j)=>(((CTIP[r]||{})[j])?`<span class="ctip">🧭 ${CTIP[r][j]}</span>`:'')+((CVID[r]||{})[j]||[]).map(v=>`<button type="button" class="vidb" data-v="${v[0]}" data-t="${v[1]}" data-n="${(r+' '+(j+1)+'번 큐브 · '+v[2]).replace(/"/g,'')}" title="${v[2]} 영상 ${vt(v[1])}부터${v[3]?' — '+v[3]:''}">▶ ${v[2]} ${vt(v[1])}</button>`).join('');
 window.regionVid=r=>(RVID[r]||[]).length?`<div class="rvid">🎬 <b>영상으로 보기</b> ${(RVID[r]||[]).map(v=>`<button type="button" class="vidb" data-v="${v[0]}" data-t="${v[1]}" data-n="${(r+' · '+v[2]).replace(/"/g,'')}">▶ ${v[2]} — ${v[3]} (${vt(v[1])})</button>`).join('')}</div>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('.vidb');if(!b)return;e.preventDefault();e.stopPropagation();let M=document.getElementById('vidM');if(!M){M=document.createElement('div');M.id='vidM';M.innerHTML='<div class="vbox"><div class="vhd"><b></b><button type="button" class="vx" aria-label="닫기">✕</button></div><div class="vfr"></div><p class="small mute" style="margin:6px 0 0">영상은 각 유튜버 채널 원본이에요. 위치만 보고 닫으셔도 돼요.</p></div>';document.body.appendChild(M);M.addEventListener('click',x=>{if(x.target===M||x.target.closest('.vx')){M.classList.remove('on');M.querySelector('.vfr').innerHTML=''}})}
  M.querySelector('.vhd b').textContent=b.dataset.n||'위치 영상';M.querySelector('.vfr').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&start='+b.dataset.t+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="위치 영상"></iframe>';M.classList.add('on')},true);
