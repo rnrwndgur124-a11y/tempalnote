@@ -2766,6 +2766,7 @@ const ISSUES=[
 ];
 const ISSUE_AT='11월 28일 오전 9시 기준';
 const NEWS=[
+ ['11.28 17:48','비정상 이용 계정 18,885개 보호조치','운영정책에 따라 <b>18,885개 계정</b>에 보호조치. 정상적으로 하던 중 걸렸다면 <b>본인 인증</b>을 마치면 다시 접속할 수 있어요(도용 예방 목적으로도 걸릴 수 있음)'],
  ['11.27 20:27','루나 서버도 캐릭터 생성 제한','레가스 · 라우엘에 이어 <b>루나</b>도 27일 오후 8:27부터 새 캐릭터 생성이 막혔어요(이름 선점한 사람 제외)'],
  ['11.27 19:00','HOT WEEKEND 접속 선물 (11/27~12/1 저녁마다)','매일 저녁 7시 · 9시 · 11시에 시작하는 3시간 창마다 접속하면 계정당 1회 선물. <b>계정 우편 보관 1일</b> → <a href="#coupons">시간표 보기</a>'],
  ['11.27 19:54','레가스 · 라우엘 다시 캐릭터 생성 제한','레가스(27일 오후 4:34) · 라우엘(오후 7:33) · 루나(오후 8:27)는 새 캐릭터를 못 만들어요. 이름을 미리 선점한 사람만 그 이름으로 생성 가능 → 새로 시작하면 <a href="#streamers">다른 서버 고르기</a>'],
@@ -3670,7 +3671,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   let S=C.previousElementSibling&&C.previousElementSibling.classList.contains('cksum')?C.previousElementSibling:null;
   if(d.k==='gr'){S=C.querySelector('.cksum');if(!t){if(S)S.remove();return}if(!S){S=document.createElement('div');S.className='cksum';const h=C.querySelector('h3');h?h.after(S):C.prepend(S)}}
   else if(!S){S=document.createElement('div');S.className='cksum';C.before(S)}
-  S.innerHTML=`<b>✓ 완료 ${n} / ${t}</b><span class="lvbar"><i style="width:${t?n/t*100:0}%"></i></span><button type="button" data-ckh="${d.k}" class="${hide[d.k]?'on':''}">남은 것만 보기</button><span class="small mute">왼쪽 칸을 누르면 완료 표시 · 이 기기에 저장</span>`}
+  S.innerHTML=`<b>✓ 완료 ${n} / ${t}</b><span class="lvbar"><i style="width:${t?n/t*100:0}%"></i></span><button type="button" data-ckh="${d.k}" class="${hide[d.k]?'on':''}">남은 것만 보기</button><span class="small mute">□ 칸을 누르면 완료 표시 · 이 기기에 저장</span>`}
  const run=()=>CK.forEach(apply);
  document.addEventListener('click',e=>{const b=e.target.closest('.ckb');if(b){e.preventDefault();e.stopPropagation();const k='tn_ck_'+b.dataset.ck,M=g(k);if(M[b.dataset.id])delete M[b.dataset.id];else M[b.dataset.id]=1;p(k,M);apply(CK.find(x=>x.k===b.dataset.ck));return}
   const h=e.target.closest('[data-ckh]');if(h){hide[h.dataset.ckh]=!hide[h.dataset.ckh];apply(CK.find(x=>x.k===h.dataset.ckh))}},true);
