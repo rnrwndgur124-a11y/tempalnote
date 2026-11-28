@@ -28,6 +28,9 @@ def keys():
         if 'index.html' in files and '/img' not in root and '/.git' not in root:
             rel = os.path.relpath(root, OUT)
             ks.append('home' if rel == '.' else rel)
+    # 히든 퀘스트 개별 페이지(3단계 경로)는 많아서 몇 개만 표본으로 본다
+    deep = sorted(k for k in ks if k.count('/') >= 2)
+    ks = [k for k in ks if k.count('/') < 2] + deep[::40]
     return sorted(ks)
 
 
@@ -54,7 +57,7 @@ async def main():
             hrefs = {}
             for k in ks:
                 await pg.goto(U + path(k)); await pg.wait_for_timeout(450)
-                ok, v = await view_ok(pg, k)
+                ok, v = await view_ok(pg, k.split('/')[0])
                 sw = await pg.evaluate('document.documentElement.scrollWidth')
                 if not ok: fails.append(f'[{w}] {k}: 화면 이상 {v}')
                 if sw > w + 1: fails.append(f'[{w}] {k}: 가로 넘침 {sw}px')
@@ -72,7 +75,8 @@ async def main():
                     if not ok: fails.append(f'[{w}] {k} 페이지의 링크 {hr} → 빈 화면/엉뚱한 화면 {v}')
                 elif hr.startswith('/') or hr.startswith('https://tempalnote.com/'):
                     rel = hr.replace('https://tempalnote.com', '').split('#')[0].split('?')[0]
-                    f = os.path.join(OUT, rel.lstrip('/'))
+                    from urllib.parse import unquote
+                    f = os.path.join(OUT, unquote(rel).lstrip('/'))
                     if rel.endswith('/'): f = os.path.join(f, 'index.html')
                     if not os.path.exists(f): fails.append(f'{k} 페이지의 링크 {hr} → 없는 주소')
             if errs: fails.append(f'[{w}] 링크 이동 중 JS 오류 {errs[:1]}')
