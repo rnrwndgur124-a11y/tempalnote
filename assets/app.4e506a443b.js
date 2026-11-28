@@ -44,6 +44,7 @@ const PAGES={
  vote:{t:'이번 주 투표',d:'다들 뭐 키워? 무기 · 목표 클래스 투표',i:'i-crown',b:'new'},
  here:{t:'지금 여기 · 지역 할 일',d:'이 지역 남은 큐브 · 히든 · 보스 한 화면',i:'i-map',b:'new'},
  faq:{t:'자주 묻는 질문',d:'쿠폰 · 튕김 · 점검 · 서버 · 비접속 모드',i:'i-guide',b:'new'},
+ dungeon:{t:'던전',d:'골렘의 미궁 · 야탄 신전 · 뱀파이어 도시',i:'i-portal',b:'new'},
  archive:{t:'탐사 · 아카이브',d:'데이터 큐브 · 히든 퀘스트 · 지역 달성도 체크리스트',i:'i-map'},
  prob:{t:'확률 총정리',d:'강화 · 축복 · 오버기어드 · 소환 · 잠재력 공식 확률',i:'i-anvil'},
  craft:{t:'제작 도감',d:'레시피 231종 · 재료 · 성공률 · 골드',i:'i-anvil'},
@@ -60,7 +61,7 @@ const PAGES={
 (()=>{try{let pv=sessionStorage.getItem('tn_prev');if(pv===null){pv=localStorage.getItem('tn_vd')||'';sessionStorage.setItem('tn_prev',pv)}window.__PREV=pv}catch(e){window.__PREV=''}})();
 (()=>{const P=window.PDATE;if(!P)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);for(const k in PAGES){if(PAGES[k].b==='new')delete PAGES[k].b;if(P[k]===td&&!PAGES[k].b)PAGES[k].b='new'}})();
 window.PAGES=PAGES;
-const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
+const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
 const link=k=>`<a href="/${k}/" data-k="${k}">${med(PAGES[k].i,'sm')}<span>${PAGES[k].t}<small>${PAGES[k].d}</small></span></a>`;
 $('#menu').innerHTML=GROUPS.map((g,gi)=>`<div class="dd" data-g="${gi}"><button type="button" aria-haspopup="true">${g.n}</button><div class="ddm">${g.k.map(link).join('')}</div></div>`).join('');
 $('#drawer').innerHTML=GROUPS.map(g=>`<h4>${g.e}</h4>${g.k.map(link).join('')}`).join('');
@@ -88,6 +89,7 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','던전 페이지 새로: 골렘의 미궁 · 야탄 신전 · 9번 · 13번 뱀파이어 도시 층별 몬스터 · 경험치 · 보스 · 전용 드롭 + 내 레벨 맞는 구역 표시','dungeon'],
  ['2026-11-29','FAQ 페이지 새로: 쿠폰 입력 · 튕김 · 점검 · 비접속 모드 · 투클라 · 서버 추천 등 22개 질문 + 영상 그 장면 ▶','faq'],
  ['2026-11-29','데이터 큐브: 지브라 찾기 어려운 큐브 3곳 찾아가는 길 + ▶ 영상(유튜브 「체리킹」) — 지도 · 지금 여기 · 큐브 목록에 표시','archive'],
  ['2026-11-29','탐사 지도 2: 사냥터 아이콘을 누르면 몬스터 · 드롭 · 경험치 · 보스 · 큐브 · 히든 한 번에 + 보스 위치 핀 25 + 아이템 이름 검색 → 나오는 사냥터가 지도에 노랗게','map'],
@@ -1935,6 +1937,28 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
  const f=()=>{const w=(Q.value||'').trim();let n=0;L.querySelectorAll('.fq').forEach(d=>{const ok=(!cat||d.dataset.c===cat)&&(!w||d.textContent.includes(w));d.hidden=!ok;d.classList.toggle('hit',!!w&&ok);if(ok)n++;if(w&&ok&&n<=3)d.open=true});N.hidden=n>0};
  Q.addEventListener('input',f);CH.addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;cat=b.dataset.fc;CH.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));f()});
  const h=location.hash.match(/fq\d+/);if(h){const d=document.getElementById(h[0]);if(d)d.open=true}
+})();
+// ---------- 던전 ----------
+(function(){const V=document.getElementById('dgView');if(!V)return;const T=document.getElementById('dgTabs'),LV=document.getElementById('dgLv');let H=null,D=null,cur='all';
+ const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const GR={'레전드리':4,'유니크':3,'에픽':2,'레어':1,'노멀':0};
+ const DG=[['골렘의 미궁',['골렘의 미궁'],'시간제 던전 · 6층'],['야탄 신전',['야탄 신전 1실','야탄 신전 2실','야탄 신전 3실'],'시간제 던전 · Lv.45부터 · 1~3실'],['9번 뱀파이어 도시',['9번 뱀파이어 도시'],'차원 던전 · 보스 티라멧'],['13번 뱀파이어 도시',['13번 뱀파이어 도시'],'차원 던전 · 보스 엘핀스톤']];
+ let lv=0;try{lv=+localStorage.getItem('tn_dglv')||0}catch(e){}if(lv)LV.value=lv;
+ function render(){if(!H)return;const cnt={};D.grounds.forEach(g=>{new Set(g[3].flatMap(m=>[...(m[2]||[]),...(m[3]||[])]).map(i=>(D.items[i]||[''])[0])).forEach(n=>cnt[n]=(cnt[n]||0)+1)});const lim=D.grounds.length*0.3;
+  T.innerHTML=[['all','전체'],...DG.map(d=>[d[0],d[0]])].map(([k,n])=>`<button type="button" data-k="${esc(k)}" class="${k===cur?'on':''}">${esc(n)}</button>`).join('');
+  V.innerHTML=DG.filter(d=>cur==='all'||d[0]===cur).map(d=>{const zs=H.g.filter(g=>g[2]==='dungeon'&&d[1].includes(g[1]));
+   const body=zs.map(z=>{const ms=z[3],lvs=ms.map(m=>m[1]),lo=Math.min(...lvs),hi=Math.max(...lvs),xp=Math.max(...ms.map(m=>m[2]||0));const boss=ms.length===1&&xp>1e6;
+    const dz=D.grounds.find(g=>g[0]===z[0]&&g[1]===z[1])||D.grounds.find(g=>g[0]===z[0]);const ids=dz?[...new Set(dz[3].flatMap(m=>[...(m[2]||[]),...(m[3]||[])]))]:[];
+    const its=ids.map(i=>D.items[i]).filter(t=>t&&(cnt[t[0]]||0)<=lim).sort((a,b)=>(GR[b[1]]||0)-(GR[a[1]]||0));
+    const bs=D.bosses.filter(b=>b[5]===z[0]||(b[1]==='야탄 신전'&&b[5]===z[0]));
+    const fit=lv&&!boss&&lv>=lo-3&&lv<=hi+5;
+    return `<div class="dgz${fit?' fit':''}"><h3>${boss?'👑 ':''}${esc(z[0])} <span class="lv">Lv.${lo}${hi>lo?'~'+hi:''}</span>${boss?'':`<span class="xp">한 마리 경험치 ${xp.toLocaleString()}</span>`}</h3><p class="mon">${ms.map(m=>esc(m[0])).join(' · ')}</p>${bs.length?`<p class="boss">${bs.map(b=>`👑 ${esc(b[0])} <small class="mute">Lv.${b[2]}</small>`).join(' · ')}</p>`:''}${its.length?`<div class="dl">${its.slice(0,14).map(t=>`<span class="g${GR[t[1]]||0}">${esc(t[0])}</span>`).join('')}${its.length>14?`<span>외 ${its.length-14}종</span>`:''}</div>`:''}</div>`}).join('');
+   return `<div class="dgcard" id="dg-${esc(d[0]).replace(/\s/g,'')}"><h2>${esc(d[0])}</h2><p class="sub">${esc(d[2])} · 구역 ${zs.length}곳 · 공통 드롭(강화석 · 제작법 등) 빼고 여기서 나오는 것만 표시</p>${body}<p class="small" style="margin:8px 0 0"><a href="/drops/" data-drq="${esc(d[0])}">드롭 찾기에서 전체 보기 →</a></p></div>`}).join('')}
+ T.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;cur=b.dataset.k;render()});
+ LV.addEventListener('input',()=>{lv=+LV.value||0;try{localStorage.setItem('tn_dglv',lv)}catch(e){}render()});
+ V.addEventListener('click',e=>{const a=e.target.closest('[data-drq]');if(a)try{sessionStorage.setItem('tn_drq',a.dataset.drq)}catch(x){}});
+ const go=()=>Promise.all([fetch('/data/huntxp.json').then(r=>r.json()),fetch('/data/drops.json').then(r=>r.json())]).then(([h,d])=>{H=h;D=d;render()}).catch(()=>{V.innerHTML='<p class="mute small">자료를 못 불러왔어요. 새로고침해 주세요.</p>'});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});io.observe(V)}else go();
 })();
 // ---------- 탐사 지도 ----------
 // ---------- 큐브 위치 영상 (유튜버 영상 해당 장면부터) ----------
