@@ -177,6 +177,16 @@ service cloud.firestore {
     }
 
     // 지금 보는 사람: on/{세션} 에 서버 시각만 기록 (개인 정보 없음)
+    // 서버 공유 보스 타이머: 누구나 처치 제보(이름 + 서버 시각)만. 고치기 없음, 운영자만 삭제
+    match /bt/{sv}/r/{rid} {
+      allow read: if true;
+      allow create: if sv.matches('^[가-힣A-Za-z0-9]{1,12}$') && rid.matches('^[a-z0-9]{10,24}$')
+        && request.resource.data.keys().hasOnly(['n', 't'])
+        && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 24
+        && request.resource.data.t == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
     match /on/{sid} {
       allow read: if true;
       allow create, update: if sid.matches('^[a-z0-9]{8,24}$')
