@@ -87,6 +87,8 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-28','보스 타이머: 오염된 존재 · 엘핀스톤 리젠 주기표 + 「⚔ 방금 잡음」 한 번에 타이머','timer'],
+ ['2026-11-28','완료 체크 추가: 칭호 72 · 업적 182 · 펫 · 몬스터 도감 성장 · 콘텐츠 해금 — 누르면 완료 표시 · 진행률 · 남은 것만 보기','achieve'],
  ['2026-11-28','방송인: SOOP · 유튜브 화제 다시보기 8개 + SOOP 방송 중 목록 + 새 방송인 3명 (끔두몬 · 김마늘 · e끌림) / 영상 모음 8개 추가','streamers'],
  ['2026-11-28','차원 카드: 내 카드 레벨 고르면 보유 점수·다음 보상 계산 / 도안: 등록 체크 → 켜진 능력치·다음 보상까지 개수','growth'],
  ['2026-11-28','14일 출석부 보상표를 공식 아이템 이름으로 교체 (파브라늄 총 40 · 7일 삭제 아이템 표시)','coupons'],
@@ -821,7 +823,7 @@ $('#tmList').addEventListener('click',async e=>{if(e.target.id==='tmShare'){cons
   const k=e.target.dataset.kill,d=e.target.dataset.tdel;if(k){const b=TM.find(x=>x.id==k);b.at=Date.now()+b.m*60000;b.w=0;save('dn-boss',TM);tmRender();toast(b.n+' 처치 기록')}if(d){TM=TM.filter(x=>x.id!=d);save('dn-boss',TM);tmRender()}});
 $('#scList').addEventListener('click',e=>{const d=e.target.dataset.sdel;if(d){SC=SC.filter(x=>x.id!=d);save('dn-sched',SC);tmRender()}});
 $('#tmNotif').onclick=async()=>{if(!tmN&&'Notification' in window&&Notification.permission!=='granted'){try{await Notification.requestPermission()}catch(e){}}tmN=!tmN;save('dn-boss-n',tmN);tmRender()};
-document.addEventListener('click',e=>{const b=e.target.closest('.bsadd');if(!b)return;const i=$('#tmName');if(!i)return;i.value=b.dataset.b;const m=$('#tmMin');(m||i).focus();i.scrollIntoView({block:'center',behavior:'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('.bsadd');if(!b)return;const i=$('#tmName');if(!i)return;i.value=b.dataset.b;const m=$('#tmMin');{const r=window.__rsp&&window.__rsp(b.dataset.b);if(r&&m)m.value=r[0]}(m||i).focus();i.scrollIntoView({block:'center',behavior:'smooth'})});
 setInterval(()=>{if(!$('[data-v="timer"]').classList.contains('on')&&!tmN)return;tmRender();if(tmN){const now=Date.now();TM.forEach(b=>{if(b.at&&!b.w&&b.at-now<60000){b.w=1;save('dn-boss',TM);try{new Notification('템빨 보스 타이머',{body:b.n+' 곧 출현 (1분 전)'})}catch(e){toast(b.n+' 1분 전!')}}})}},1000);
 tmRender();
 // 보스 카드: 종류 색 · 이름 머리글자 · 내 레벨 대비 색 · 타이머 상태 · 주요 드롭
@@ -829,6 +831,8 @@ tmRender();
  const TY={'필드 보스':['👑','#e2b04a'],'오염된 존재':['☣','#a46bff'],'던전':['🏰','#e0565b'],'필드':['⚔','#3fa7e0']};
  const L=[];document.querySelectorAll('#bossdex table.ptbl').forEach(t=>{const h=(t.closest('.scroll').previousElementSibling||{}).textContent||'';const ty=/오염된/.test(h)?'오염된 존재':/필드 보스/.test(h)?'필드 보스':'필드';const nat=(h.split('·')[1]||'').trim();
   t.querySelectorAll('tbody tr').forEach(r=>{const c=r.cells;const n=(c[1].querySelector('.bsadd')||c[1]).textContent.trim();const rg=c[2].textContent.trim();const lv=+(c[0].textContent.match(/\d+/)||[0])[0];const t2=/던전/.test(rg)?'던전':ty;L.push({n,lv,rg:rg.replace(/\s*\((필드 보스|던전)\)/,''),ty:t2,nat})})});
+ const RSP=b=>/엘핀스톤/.test(b.n)?[1260,'21시간(+최대 1시간)']:/뱀파이어/.test(b.rg+b.nat)?[105,'1시간 45분(+최대 15분)']:b.ty==='필드 보스'?null:/지브라/.test(b.rg)?[180,'3시간']:(b.ty==='오염된 존재'||/야탄/.test(b.rg))?[360,'6시간']:null;
+ window.__rsp=n=>{const b=L.find(x=>x.n===n);return b?RSP(b):null};
  let F='all',Q='',D=null;const myLv=()=>{let v=0;try{v=+(JSON.parse(localStorage.getItem('tn_hq')||'{}').lv)||+localStorage.getItem('dn-hulv')||0}catch(e){}return v};
  const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
  const top=n=>{if(!D)return '';const b=D.bosses.find(x=>x[0]===n);if(!b)return '';const R={'레전드리':0,'유니크':1,'에픽':2};const it=[...new Set(b[6].map(i=>D.items[i]).filter(x=>x&&R[x[1]]!=null).sort((a,b)=>R[a[1]]-R[b[1]]).map(x=>x[0]))].slice(0,3);return it.length?'<div class="bxd">'+it.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':''};
@@ -839,15 +843,16 @@ tmRender();
   {const nn=document.getElementById('bxN');if(nn)nn.textContent=L.length}
   G.innerHTML=V.map(b=>{const t=TY[b.ty]||TY['필드'],cl=!lv?'':b.lv<=lv?'ok':b.lv<=lv+3?'near':'hi',h=hue(b.n);
    return `<div class="bxc" style="--bc:${t[1]}"><div class="bxm" style="background:linear-gradient(135deg,hsl(${h} 55% 42%),hsl(${(h+40)%360} 60% 26%))"><span>${esc(b.n.replace(/^(서릿빛|숲의|킹|교황|맹독|침 흘리는|검은 턱|울부짖는|왜곡된|진격의|독안개|광분한|매복자|추격자|목마른|수문장|먼지 걸음|모래 발굽|웅크린|변절자|지키는 자|웃는 얼굴|처형자|돌 주먹|노려보는|뼈 주먹|영원의|약탈자|도굴꾼)\s*/,'').slice(0,2))}</span><i>${t[0]}</i></div>
-    <div class="bxb"><div class="bxn"><b>${esc(b.n)}</b><em class="lvb ${cl}">Lv.${b.lv}</em></div><div class="bxr">${esc(b.ty)} · ${esc(b.rg)}</div>${top(b.n)}<div class="bxa">${tm(b.n)}<button type="button" class="bsadd" data-b="${esc(b.n)}">+ 타이머</button><a href="/drops/" data-drq="${esc(b.n)}">드롭 전체 →</a></div></div></div>`}).join('')||'<p class="mute small">조건에 맞는 보스가 없어요.</p>'}
+    <div class="bxb"><div class="bxn"><b>${esc(b.n)}</b><em class="lvb ${cl}">Lv.${b.lv}</em></div><div class="bxr">${esc(b.ty)} · ${esc(b.rg)}</div>${top(b.n)}<div class="bxr" style="margin-top:2px">${(r=>r?'♻ 처치 후 '+r[1]:b.ty==='필드 보스'?'🕘 정해진 시간 출현 (게임 「보스 현황」 참고)':'')(RSP(b))}</div><div class="bxa">${tm(b.n)}${RSP(b)?`<button type="button" class="bxk" data-bk="${esc(b.n)}">⚔ 방금 잡음</button>`:''}<button type="button" class="bsadd" data-b="${esc(b.n)}">+ 타이머</button><a href="/drops/" data-drq="${esc(b.n)}">드롭 전체 →</a></div></div></div>`}).join('')||'<p class="mute small">조건에 맞는 보스가 없어요.</p>'}
  T.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;draw()}});T.addEventListener('input',e=>{if(e.target.id==='bxQ'){Q=e.target.value.trim();const p=e.target.selectionStart;draw();const q=document.getElementById('bxQ');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}});
- G.addEventListener('click',e=>{const a=e.target.closest('[data-drq]');if(a){try{sessionStorage.setItem('tn_drq',a.dataset.drq)}catch(x){}}});
+ G.addEventListener('click',e=>{const k=e.target.closest('[data-bk]');if(k){const b=L.find(x=>x.n===k.dataset.bk),r=RSP(b);let t=TM.find(x=>x.n===b.n&&(x.sv||'')===(tmSv||''));if(!t){t={id:Date.now(),n:b.n,m:r[0],at:0,sv:tmSv||undefined};TM.push(t)}t.m=r[0];t.at=Date.now()+r[0]*60000;t.w=0;save('dn-boss',TM);tmRender();draw();toast(b.n+' 처치 기록 · '+r[1]+' 뒤 다시 나와요');return}
+  const a=e.target.closest('[data-drq]');if(a){try{sessionStorage.setItem('tn_drq',a.dataset.drq)}catch(x){}}});
  draw();setInterval(()=>{if(document.querySelector('[data-v="timer"].on'))G.querySelectorAll('.bxt').length&&draw()},5000);
  document.getElementById('tmList').addEventListener('click',()=>setTimeout(draw,50));document.getElementById('tmSv').addEventListener('click',()=>setTimeout(draw,50));
  fetch('/data/drops.json').then(r=>r.json()).then(j=>{D=j;draw()}).catch(()=>{});
 })();
 /* 백업 */
-const BKU=['tn_dc','tn_bp','tn_msn','tn_cube','tn_hq','tn_col','tn_core','tn_alc','tn_cmp','tn_att','tn_daily','tn_ach','tn_sv','tn_mail','tn_vote'],bkOk=k=>k&&(k.startsWith('dn-')||BKU.includes(k));
+const BKU=['tn_ck_tt','tn_ck_ac','tn_ck_pt','tn_ck_gr','tn_dc','tn_bp','tn_msn','tn_cube','tn_hq','tn_col','tn_core','tn_alc','tn_cmp','tn_att','tn_daily','tn_ach','tn_sv','tn_mail','tn_vote'],bkOk=k=>k&&(k.startsWith('dn-')||BKU.includes(k));
 const bkKeys=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(bkOk(k))o[k]=localStorage.getItem(k)}}catch(e){}return o};
 const BKN={'dn-enh':'강화 기록','dn-calc':'계산기 입력','dn-gh':'갓 핸드 프리셋','dn-hw':'오늘의 숙제','dn-boss':'보스 타이머','dn-sched':'매일 일정표','dn-arc':'탐사 체크리스트','tn_hq':'히든 퀘스트 체크','tn_col':'수집 등록 표시','tn_core':'코어 점수','tn_alc':'연금 계산기','tn_cmp':'장비 비교'};
 function bkRender(){const o=bkKeys();const ks=Object.keys(o);$('#bkList').innerHTML=ks.length?'<ul class="facts" style="margin:0">'+ks.map(k=>{let n='';try{const v=JSON.parse(o[k]);n=Array.isArray(v)?v.length+'개':(v&&v.items?v.items.length+'개':(v&&v.done?Object.keys(v.done).length+'개':''))}catch(e){}return `<li>${BKN[k]||k} <span class="mute small">${n}</span></li>`}).join('')+'</ul>':'<p class="mute" style="margin:0">아직 저장된 기록이 없어요.</p>'}
@@ -1579,6 +1584,29 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
  const load=()=>{if(D||loading)return;loading=true;fetch('/data/growth.json').then(r=>r.json()).then(d=>{D=d;draw()}).catch(()=>{loading=false;V.innerHTML='<p class="mute small">자료를 못 불러왔어요. 새로고침해 주세요.</p>'})};
  if(/\/growth/.test(location.pathname)||location.hash==='#growth'||!('IntersectionObserver' in window))load();else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'1500px'});io.observe(V)}
 })();
+// ---------- 공통 완료 체크 (칭호 · 업적 · 펫 · 몬스터 도감 · 콘텐츠 해금) ----------
+(()=>{const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}},p=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const tx=e=>(e&&e.textContent||'').replace(/^✓/,'').trim();
+ const CK=[
+  {k:'tt',c:'#ttList',i:'.ttc',id:e=>tx(e.querySelector('b')),w:'칭호'},
+  {k:'ac',c:'#acList',i:'.achr',id:e=>tx(e.closest('.achg').querySelector('h3').firstChild)+'|'+tx(e.querySelector('span')).replace(/^✓/,'')+'|'+tx(e.querySelector('small')),w:'업적',grp:'.achg'},
+  {k:'pt',c:'#ptList',i:'.pc',id:e=>tx(e.querySelector('b')),w:'펫'},
+  {k:'gr',c:'#grView',i:'tbody tr',id:e=>{const t=e.closest('table'),h=tx(t.querySelector('th'));return /^(몬스터|펫|콘텐츠)$/.test(h)?h+'|'+tx(e.cells[0].querySelector('b')||e.cells[0]):null},w:'항목'}];
+ const hide={};
+ function apply(d){const C=document.querySelector(d.c);if(!C)return;const M=g('tn_ck_'+d.k);let n=0,t=0;
+  C.querySelectorAll(d.i).forEach(e=>{const id=d.id(e);if(!id)return;t++;const on=!!M[id];if(on)n++;const host=e.cells?e.cells[0]:d.k==='ac'?e.querySelector('span'):e;let b=host.querySelector('.ckb');
+   if(!b){b=document.createElement('button');b.type='button';b.className='ckb';b.dataset.ck=d.k;b.dataset.id=id;host.prepend(b)}
+   b.textContent=on?'✓':'';b.setAttribute('aria-label',on?'완료 해제':'완료 체크');b.classList.toggle('on',on);e.classList.toggle('ckdone',on);e.style.display=on&&hide[d.k]?'none':''});
+  if(d.grp)C.querySelectorAll(d.grp).forEach(G=>{const a=G.querySelectorAll(d.i).length,o=G.querySelectorAll(d.i+'.ckdone').length;const h=G.querySelector('h3');let s=h.querySelector('.ckg');if(!s){s=document.createElement('small');s.className='ckg';h.append(' ',s)}s.textContent=`${o} / ${a}`});
+  let S=C.previousElementSibling&&C.previousElementSibling.classList.contains('cksum')?C.previousElementSibling:null;
+  if(d.k==='gr'){S=C.querySelector('.cksum');if(!t){if(S)S.remove();return}if(!S){S=document.createElement('div');S.className='cksum';const h=C.querySelector('h3');h?h.after(S):C.prepend(S)}}
+  else if(!S){S=document.createElement('div');S.className='cksum';C.before(S)}
+  S.innerHTML=`<b>✓ 완료 ${n} / ${t}</b><span class="lvbar"><i style="width:${t?n/t*100:0}%"></i></span><button type="button" data-ckh="${d.k}" class="${hide[d.k]?'on':''}">남은 것만 보기</button><span class="small mute">왼쪽 칸을 누르면 완료 표시 · 이 기기에 저장</span>`}
+ const run=()=>CK.forEach(apply);
+ document.addEventListener('click',e=>{const b=e.target.closest('.ckb');if(b){e.preventDefault();e.stopPropagation();const k='tn_ck_'+b.dataset.ck,M=g(k);if(M[b.dataset.id])delete M[b.dataset.id];else M[b.dataset.id]=1;p(k,M);apply(CK.find(x=>x.k===b.dataset.ck));return}
+  const h=e.target.closest('[data-ckh]');if(h){hide[h.dataset.ckh]=!hide[h.dataset.ckh];apply(CK.find(x=>x.k===h.dataset.ckh))}},true);
+ CK.forEach(d=>{const C=document.querySelector(d.c);if(!C)return;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;apply(d)})}).observe(C,{childList:true,subtree:d.k==='gr'})});
+ run();setTimeout(run,800)})();
 // ---------- 채광 ----------
 (()=>{const LI=document.getElementById('mnList');if(!LI)return;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
