@@ -87,6 +87,7 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','탐사 지도: 실제 게임 월드맵(확대 · 이동) 위에 데이터 큐브 70개 · 히든 퀘스트 시작 위치 핀 + 검색 · 남은 것만 보기 · 지역별 진행','map'],
  ['2026-11-29','데이터 큐브 「▶ 영상으로 위치 보기」: 윈스톤 · 레이단 · 킨바이 · 엑카루 큐브 17개 + 지역 영상 (유튜버 영상 해당 장면부터 바로 재생)','map'],
  ['2026-11-28','탐사 지도: 지역마다 큐브 · 히든 진행 배지, 지역을 누르면 히든 퀘스트 체크 · 보스(리젠) · 사냥터 · 광물까지, 약도의 큐브를 눌러 바로 체크','map'],
  ['2026-11-28','보스 타이머: 오염된 존재 · 엘핀스톤 리젠 주기표 + 「⚔ 방금 잡음」 한 번에 타이머','timer'],
@@ -1967,12 +1968,65 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vidb');if(!b)re
   if(L.length)h+='<ul style="margin-top:8px">'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   if(!CUBE[n]&&!MORE[n])h+='<p class="small mute" style="margin:6px 0 0">이 지역은 아직 확인 중이에요. 방송 · 영상으로 확인되는 대로 데이터 큐브 · 몬스터를 채워요.</p>';
   h+='<p class="small" style="margin:10px 0 0"><a href="/archive/">내 탐사 체크리스트에 기록하기 →</a></p>';document.getElementById('mpDet').innerHTML=h}
- S.onclick=e=>{const g=e.target.closest('.rg');if(g)det(+g.dataset.i)};S.onkeydown=e=>{if(e.key==='Enter'){const g=e.target.closest('.rg');if(g)det(+g.dataset.i)}};
+ window.__mpDet=det;S.onclick=e=>{const g=e.target.closest('.rg');if(g)det(+g.dataset.i)};S.onkeydown=e=>{if(e.key==='Enter'){const g=e.target.closest('.rg');if(g)det(+g.dataset.i)}};
  document.getElementById('mpDet').addEventListener('click',e=>{const q=e.target.closest('.hqk');if(q){let H={};try{H=JSON.parse(localStorage.getItem('tn_hq')||'{}')||{}}catch(x){}H.done=H.done||{};if(H.done[q.dataset.k])delete H.done[q.dataset.k];else H.done[q.dataset.k]=1;try{localStorage.setItem('tn_hq',JSON.stringify(H))}catch(x){}document.dispatchEvent(new CustomEvent('tnhq'));return}
   const b=e.target.closest('.cbk');if(!b)return;tnCube.set(b.dataset.r,+b.dataset.j,!tnCube.has(b.dataset.r,+b.dataset.j))});
  document.addEventListener('tncube',()=>{drawSvg();det(cur)});document.addEventListener('tnhq',()=>{drawSvg();det(cur)});
  fetch('/data/region.json').then(r=>r.json()).then(d=>{RJ=d;drawSvg();det(cur)}).catch(()=>{});
  let st=-1;try{const q=new URLSearchParams(location.search).get('r')||sessionStorage.getItem('tn_mpr');if(q){st=R.findIndex(r=>r[0]===q);sessionStorage.removeItem('tn_mpr')}}catch(e){}det(st>=0?st:1)})();
+// ---------- 실제 게임 월드맵 (줌 · 이동 · 큐브/히든 핀) ----------
+(()=>{const V=document.getElementById('rmView');if(!V)return;const Wl=document.getElementById('rmW'),PI=document.getElementById('rmPins'),TI=document.getElementById('rmTiles'),POP=document.getElementById('rmPop'),RG=document.getElementById('rmReg'),Q=document.getElementById('rmQ'),RES=document.getElementById('rmRes'),LAY=document.getElementById('rmLay');
+ const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let M=null,RJ=null,s=0.2,tx=0,ty=0,L={c:1,h:1,left:0},sel=null;const tl={};
+ const hqd=()=>{try{return (JSON.parse(localStorage.getItem('tn_hq')||'{}')||{}).done||{}}catch(e){return {}}};
+ const vw=()=>V.clientWidth,vh=()=>V.clientHeight;
+ const clamp=()=>{const w=M.w*s,h=M.h*s;tx=w<vw()?(vw()-w)/2:Math.min(0,Math.max(vw()-w,tx));ty=h<vh()?(vh()-h)/2:Math.min(0,Math.max(vh()-h,ty))};
+ let raf=0;const apply=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;clamp();Wl.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;Wl.style.setProperty('--is',Math.min(2.6,Math.max(0.55,0.62/s)).toFixed(3));V.classList.toggle('far',s<0.3);tiles()})};
+ function tiles(){if(s<0.55){TI.style.display='none';return}TI.style.display='';const T=M.tile,x0=Math.floor(-tx/s/T),y0=Math.floor(-ty/s/T),x1=Math.floor((vw()-tx)/s/T),y1=Math.floor((vh()-ty)/s/T);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=x+'_'+y;if(tl[k]||!M.ts.has(k))continue;const im=new Image();im.src='/img/map/real/t/'+k+'.webp';im.style.left=x*T+'px';im.style.top=y*T+'px';im.alt='';tl[k]=im;TI.appendChild(im)}}
+ const zoomAt=(f,cx,cy)=>{const ns=Math.min(2.5,Math.max(fitS()*0.9,s*f));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;apply()};
+ const fitS=()=>Math.min(vw()/M.w,vh()/M.h);
+ const fit=()=>{s=fitS();tx=(vw()-M.w*s)/2;ty=(vh()-M.h*s)/2;apply()};
+ const fly=(x,y,ns)=>{s=ns||Math.max(s,0.9);tx=vw()/2-x*s;ty=vh()/2-y*s;apply()};
+ const fitBox=b=>{const ns=Math.min(vw()/(b[2]-b[0]),vh()/(b[3]-b[1]),1.4);s=ns;tx=vw()/2-(b[0]+b[2])/2*s;ty=vh()/2-(b[1]+b[3])/2*s;apply()};
+ // 입력
+ const pts=new Map();let st=null,moved=0;
+ V.addEventListener('pointerdown',e=>{if(e.target.closest('.rmzoom,.rmpop'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;st={tx,ty,s,p:[...pts.values()].map(a=>[...a])};V.classList.add('drag')});
+ V.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P=[...pts.values()],r=V.getBoundingClientRect();
+  if(P.length===1&&st.p.length===1){const dx=P[0][0]-st.p[0][0],dy=P[0][1]-st.p[0][1];if(!moved&&Math.abs(dx)+Math.abs(dy)>5){moved=1;try{V.setPointerCapture(e.pointerId)}catch(x){}}if(!moved)return;tx=st.tx+dx;ty=st.ty+dy;apply()}
+  else if(P.length>=2&&st.p.length>=2){if(!moved){moved=1;try{pts.forEach((_,id)=>V.setPointerCapture(id))}catch(x){}}const d0=Math.hypot(st.p[0][0]-st.p[1][0],st.p[0][1]-st.p[1][1]),d1=Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1]);const c0=[(st.p[0][0]+st.p[1][0])/2-r.left,(st.p[0][1]+st.p[1][1])/2-r.top],c1=[(P[0][0]+P[1][0])/2-r.left,(P[0][1]+P[1][1])/2-r.top];const ns=Math.min(2.5,Math.max(fitS()*0.9,st.s*d1/d0));tx=c1[0]-(c0[0]-st.tx)*ns/st.s;ty=c1[1]-(c0[1]-st.ty)*ns/st.s;s=ns;apply()}});
+ const up=e=>{pts.delete(e.pointerId);if(!pts.size)V.classList.remove('drag');st={tx,ty,s,p:[...pts.values()].map(a=>[...a])}};V.addEventListener('pointerup',up);V.addEventListener('pointercancel',up);
+ V.addEventListener('wheel',e=>{if(!M)return;e.preventDefault();const r=V.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ V.addEventListener('dblclick',e=>{if(e.target.closest('.rp,.rmpop,.rmzoom'))return;const r=V.getBoundingClientRect();zoomAt(1.8,e.clientX-r.left,e.clientY-r.top)});
+ V.querySelector('.rmzoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.z==='fit'?fit():zoomAt(b.dataset.z==='in'?1.5:1/1.5,vw()/2,vh()/2)});
+ // 핀
+ function pins(){const D=hqd();let h='';
+  Object.entries(M.cubes).forEach(([r,cs])=>cs.forEach((p,j)=>{const ok=tnCube.has(r,j);h+=`<button type="button" class="rp c${ok?' ok':''}${!L.c||(L.left&&ok)?' hide':''}" data-r="${esc(r)}" data-j="${j}" style="left:${p[0]}px;top:${p[1]}px" aria-label="${esc(r)} 큐브 ${j+1}">${ok?'✓':j+1}</button>`}));
+  if(RJ)Object.entries(M.hq).forEach(([r,hs])=>hs.forEach((p,k)=>{const q=(RJ.r[r]||{h:[]}).h[k];if(!q)return;const ok=!!D[r+'|'+q[0]];h+=`<button type="button" class="rp h${ok?' ok':''}${!L.h||(L.left&&ok)?' hide':''}" data-r="${esc(r)}" data-k="${k}" style="left:${p[0]}px;top:${p[1]}px" aria-label="히든 퀘스트 ${esc(q[0])}"><span>🗝</span></button>`}));
+  PI.innerHTML=h;regs();if(sel)open(sel,1)}
+ function regs(){const D=hqd();RG.innerHTML=['바이란','노튼','윈스톤','킨바이','라인하르트','엑카루','레이단','알테스','벨두인','코크로 섬','크라임 숲','수아즈 협곡','레베카','지브라'].filter(r=>M.reg[r]).map(r=>{const ct=(M.cubes[r]||[]).length,cd=(M.cubes[r]||[]).filter((_,j)=>tnCube.has(r,j)).length;const hs=RJ&&RJ.r[r]?RJ.r[r].h:[],hd=hs.filter(q=>D[r+'|'+q[0]]).length;const done=cd>=ct&&hd>=hs.length;return `<button type="button" data-g="${esc(r)}" class="${done?'done':''}">${done?'✅ ':''}${esc(r)}<small>📦${cd}/${ct}${hs.length?' 🗝'+hd+'/'+hs.length:''}</small></button>`}).join('')}
+ function open(o,keep){sel=o;PI.querySelectorAll('.rp.sel').forEach(b=>b.classList.remove('sel'));let h='',r=o.r;
+  if(o.t==='c'){const j=o.j,ok=tnCube.has(r,j),d=String(CUBE[r][j]||'').replace(/<[^>]+>/g,'');const b=PI.querySelector(`.rp.c[data-r="${CSS.escape(r)}"][data-j="${j}"]`);if(b)b.classList.add('sel');
+   h=`<h4>📦 ${esc(r)} 데이터 큐브 ${j+1}</h4><p>${esc(d)}</p><div class="acts"><button type="button" class="tg${ok?' on':''}" data-tc="1">${ok?'✓ 찾음':'찾았어요 ✓'}</button>${window.cubeVid?cubeVid(r,j):''}</div>`}
+  else{const q=RJ.r[r].h[o.k],D=hqd(),ok=!!D[r+'|'+q[0]];const b=PI.querySelector(`.rp.h[data-r="${CSS.escape(r)}"][data-k="${o.k}"]`);if(b)b.classList.add('sel');
+   h=`<h4>🗝 ${esc(q[0])} <small class="mute">${esc(r)}${q[2]?' · Lv.'+q[2]:''}</small></h4><p>시작: ${esc(q[5]||'')}${q[4]?'<br>조건: '+esc(q[4]):''}</p><div class="acts"><button type="button" class="tg${ok?' on':''}" data-th="1">${ok?'✓ 완료':'완료했어요 ✓'}</button><a href="/hidden/">히든 퀘스트 전체 →</a></div>`}
+  POP.innerHTML='<button type="button" class="x" aria-label="닫기">✕</button>'+h;POP.hidden=false}
+ PI.addEventListener('click',e=>{const b=e.target.closest('.rp');if(!b||moved)return;e.stopPropagation();open(b.dataset.j!=null?{t:'c',r:b.dataset.r,j:+b.dataset.j}:{t:'h',r:b.dataset.r,k:+b.dataset.k})});
+ POP.addEventListener('click',e=>{if(e.target.closest('.x')){POP.hidden=true;sel=null;PI.querySelectorAll('.rp.sel').forEach(b=>b.classList.remove('sel'));return}
+  if(e.target.closest('[data-tc]')){tnCube.set(sel.r,sel.j,!tnCube.has(sel.r,sel.j));return}
+  if(e.target.closest('[data-th]')){const q=RJ.r[sel.r].h[sel.k];let H={};try{H=JSON.parse(localStorage.getItem('tn_hq')||'{}')||{}}catch(x){}H.done=H.done||{};const k=sel.r+'|'+q[0];if(H.done[k])delete H.done[k];else H.done[k]=1;try{localStorage.setItem('tn_hq',JSON.stringify(H))}catch(x){}document.dispatchEvent(new CustomEvent('tnhq'))}});
+ RG.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;fitBox(M.reg[b.dataset.g]);try{const i=['바이란','노튼','킨바이','윈스톤','라인하르트','엑카루','알테스','벨두인','레이단','수아즈 협곡','코크로 섬','크라임 숲','레베카','지브라'].indexOf(b.dataset.g);if(i>=0&&window.__mpDet)window.__mpDet(i)}catch(x){}});
+ LAY.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;L[b.dataset.l]=L[b.dataset.l]?0:1;b.classList.toggle('on',!!L[b.dataset.l]);pins()});
+ // 검색
+ let IX=[];function idx(){IX=[];Object.entries(M.places).forEach(([n,p])=>IX.push({n,sub:'장소',x:p[0],y:p[1]}));Object.entries(M.cubes).forEach(([r,cs])=>cs.forEach((p,j)=>IX.push({n:r+' 큐브 '+(j+1)+' · '+tnCube.name(r,j),sub:'큐브',x:p[0],y:p[1],o:{t:'c',r,j}})));if(RJ)Object.entries(M.hq).forEach(([r,hs])=>hs.forEach((p,k)=>{const q=(RJ.r[r]||{h:[]}).h[k];if(q)IX.push({n:q[0],sub:'히든 · '+r,x:p[0],y:p[1],o:{t:'h',r,k}})}))}
+ Q.addEventListener('input',()=>{const w=Q.value.trim();if(!w){RES.hidden=true;return}const A=IX.filter(i=>i.n.includes(w)).slice(0,12);RES.innerHTML=A.length?A.map((a,i)=>`<button type="button" data-i="${IX.indexOf(a)}">${esc(a.n)}<small>${esc(a.sub)}</small></button>`).join(''):'<p class="small mute" style="padding:8px 10px;margin:0">못 찾았어요</p>';RES.hidden=false});
+ RES.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=IX[+b.dataset.i];RES.hidden=true;Q.blur();fly(a.x,a.y,1.1);if(a.o)open(a.o)});
+ document.addEventListener('click',e=>{if(!e.target.closest('.rmsr'))RES.hidden=true});
+ document.addEventListener('tncube',()=>{if(M)pins()});document.addEventListener('tnhq',()=>{if(M)pins()});
+ window.addEventListener('resize',()=>{if(M)apply()});
+ const boot=()=>Promise.all([fetch('/data/wmap.json').then(r=>r.json()),fetch('/data/region.json').then(r=>r.json()).catch(()=>null)]).then(([m,rj])=>{M=m;RJ=rj;M.ts=new Set(M.tiles);const im=document.getElementById('rmBase');im.onload=()=>{document.getElementById('rmLoad').remove()};im.src='/img/map/real/half.webp';fit();pins();idx()}).catch(()=>{document.getElementById('rmLoad').textContent='지도를 못 불러왔어요. 새로고침해 주세요.'});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();boot()}},{rootMargin:'600px'});io.observe(V)}else boot();
+})();
 // ---------- 큐브 체크 그리드 ----------
 (function(){const G=document.getElementById('cbGrid');if(!G||typeof CUBE==='undefined')return;let F='all';
  const lv={};document.querySelectorAll('#arcList').length;
