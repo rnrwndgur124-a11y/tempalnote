@@ -43,6 +43,7 @@ const PAGES={
  lvplan:{t:'레벨별 할 일',d:'내 레벨에 맞는 사냥터 · 보스 · 열리는 기능',i:'i-guide',b:'new'},
  vote:{t:'이번 주 투표',d:'다들 뭐 키워? 무기 · 목표 클래스 투표',i:'i-crown',b:'new'},
  here:{t:'지금 여기 · 지역 할 일',d:'이 지역 남은 큐브 · 히든 · 보스 한 화면',i:'i-map',b:'new'},
+ faq:{t:'자주 묻는 질문',d:'쿠폰 · 튕김 · 점검 · 서버 · 비접속 모드',i:'i-guide',b:'new'},
  archive:{t:'탐사 · 아카이브',d:'데이터 큐브 · 히든 퀘스트 · 지역 달성도 체크리스트',i:'i-map'},
  prob:{t:'확률 총정리',d:'강화 · 축복 · 오버기어드 · 소환 · 잠재력 공식 확률',i:'i-anvil'},
  craft:{t:'제작 도감',d:'레시피 231종 · 재료 · 성공률 · 골드',i:'i-anvil'},
@@ -59,7 +60,7 @@ const PAGES={
 (()=>{try{let pv=sessionStorage.getItem('tn_prev');if(pv===null){pv=localStorage.getItem('tn_vd')||'';sessionStorage.setItem('tn_prev',pv)}window.__PREV=pv}catch(e){window.__PREV=''}})();
 (()=>{const P=window.PDATE;if(!P)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);for(const k in PAGES){if(PAGES[k].b==='new')delete PAGES[k].b;if(P[k]===td&&!PAGES[k].b)PAGES[k].b='new'}})();
 window.PAGES=PAGES;
-const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','streamers','vote','news','videos','official','roadmap','bm','about']}];
+const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
 const link=k=>`<a href="/${k}/" data-k="${k}">${med(PAGES[k].i,'sm')}<span>${PAGES[k].t}<small>${PAGES[k].d}</small></span></a>`;
 $('#menu').innerHTML=GROUPS.map((g,gi)=>`<div class="dd" data-g="${gi}"><button type="button" aria-haspopup="true">${g.n}</button><div class="ddm">${g.k.map(link).join('')}</div></div>`).join('');
 $('#drawer').innerHTML=GROUPS.map(g=>`<h4>${g.e}</h4>${g.k.map(link).join('')}`).join('');
@@ -87,6 +88,7 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','FAQ 페이지 새로: 쿠폰 입력 · 튕김 · 점검 · 비접속 모드 · 투클라 · 서버 추천 등 22개 질문 + 영상 그 장면 ▶','faq'],
  ['2026-11-29','데이터 큐브: 지브라 찾기 어려운 큐브 3곳 찾아가는 길 + ▶ 영상(유튜브 「체리킹」) — 지도 · 지금 여기 · 큐브 목록에 표시','archive'],
  ['2026-11-29','탐사 지도 2: 사냥터 아이콘을 누르면 몬스터 · 드롭 · 경험치 · 보스 · 큐브 · 히든 한 번에 + 보스 위치 핀 25 + 아이템 이름 검색 → 나오는 사냥터가 지도에 노랗게','map'],
  ['2026-11-29','탐사 지도: 실제 게임 월드맵(확대 · 이동) 위에 데이터 큐브 70개 · 히든 퀘스트 시작 위치 핀 + 검색 · 남은 것만 보기 · 지역별 진행','map'],
@@ -1927,6 +1929,12 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
  const boot=j=>{D=j;S.r=pick();put();chips();draw()};
  const load=()=>{if(D||loading)return;loading=true;fetch('/data/region.json').then(r=>r.json()).then(boot).catch(()=>{loading=false;BOX.innerHTML='<p class="mute small">자료를 못 불러왔어요. 새로고침해 주세요.</p>'})};
  if(/\/here/.test(location.pathname)||location.hash==='#here'||!('IntersectionObserver' in window))load();else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'1500px'});io.observe(BOX)}
+})();
+// ---------- 자주 묻는 질문 ----------
+(function(){const L=document.getElementById('fqList');if(!L)return;const Q=document.getElementById('fqQ'),CH=document.getElementById('fqCh'),N=document.getElementById('fqNone');let cat='';
+ const f=()=>{const w=(Q.value||'').trim();let n=0;L.querySelectorAll('.fq').forEach(d=>{const ok=(!cat||d.dataset.c===cat)&&(!w||d.textContent.includes(w));d.hidden=!ok;d.classList.toggle('hit',!!w&&ok);if(ok)n++;if(w&&ok&&n<=3)d.open=true});N.hidden=n>0};
+ Q.addEventListener('input',f);CH.addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;cat=b.dataset.fc;CH.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));f()});
+ const h=location.hash.match(/fq\d+/);if(h){const d=document.getElementById(h[0]);if(d)d.open=true}
 })();
 // ---------- 탐사 지도 ----------
 // ---------- 큐브 위치 영상 (유튜버 영상 해당 장면부터) ----------
