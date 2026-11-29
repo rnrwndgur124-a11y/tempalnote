@@ -4239,7 +4239,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
 (()=>{const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
  const $=id=>document.getElementById(id);if(!$('nmIn'))return;
- const SV=[['판미르',1],['하스터',1],['루나',1],['이사벨',1],['레가스',1],['라우엘',1],['그리드',0],['아이린',0],['루비',0],['유라',0],['후로이',0],['피아로',0],['토반',0],['파그마',0],['뮐러',0],['마드라칸',0],['아그너스',0],['휴렌트',0],['바사라',0]];
+ const SV=[['판미르',1],['하스터',1],['루나',1],['이사벨',1],['레가스',1],['라우엘',1],['그리드',0],['아이린',0],['루비',0],['유라',0],['후로이',0],['피아로',0],['토반',0],['파그마',0],['뮐러',0],['마드라',0],['칸',0],['아그너스',0],['휴렌트',0],['바사라',0]];
  const LOCK=['레가스','라우엘','루나','그리드'];
  $('nmSv').innerHTML=SV.map(([n,c])=>`<span class="${LOCK.includes(n)?'lk':'op'}">${LOCK.includes(n)?'🔒 ':'✅ '}${esc(n)}${c?' <small class="mute">크리에이터</small>':''}</span>`).join('');
  const chars=s=>Array.from(s);
@@ -4248,7 +4248,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   if(L>10){r.push(['no','글자 수 '+L+'자 — 10자까지만 돼요']);ok=false}else r.push(['ok','글자 수 '+L+'자 (1~10자)']);
   if(/^[0-9]/.test(n)){r.push(['no','숫자로 시작하면 안 돼요']);ok=false}
   if(/\s/.test(n)){r.push(['no','띄어쓰기는 안 돼요']);ok=false}
-  const bad=a.filter(c=>!/[가-힣a-zA-Z0-9ㄱ-ㅎㅏ-ㅣ]/.test(c));if(bad.length){r.push(['no','쓸 수 없는 글자: '+[...new Set(bad)].map(c=>c===' '?'(띄어쓰기)':c).join(' ')]);ok=false}
+  const bad=a.filter(c=>!/[가-힣a-zA-Z0-9ㄱ-ㅎㅏ-ㅣ\s]/.test(c));if(bad.length){r.push(['no','쓸 수 없는 글자: '+[...new Set(bad)].map(c=>c===' '?'(띄어쓰기)':c).join(' ')]);ok=false}
   const jamo=a.filter(c=>/[ㄱ-ㅎㅏ-ㅣ]/.test(c));if(jamo.length){r.push(['wa','낱자 '+[...new Set(jamo)].join(' ')+' — 막힐 수 있어요. 완성된 글자로 바꾸는 걸 추천']);warn=true}
   if(ok&&!/^[0-9]/.test(n)&&!bad.length)r.push(['ok','한글 · 영문 · 숫자만 썼어요']);
   if(/[a-zA-Z]/.test(n))r.push(['wa','대소문자는 같은 이름으로 쳐요 → 「'+n.toLowerCase()+'」와 같은 이름']);

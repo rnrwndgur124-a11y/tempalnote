@@ -1993,7 +1993,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   const hs=R.h.map(h=>({h,ok:!!H.done[r+'|'+h[0]],op:open(h,H)})).sort((a,b)=>(a.ok-b.ok)||((b.op===true)-(a.op===true))||(mk(a.h[1])||[0,0])[0]-(mk(b.h[1])||[0,0])[0]||(mk(a.h[1])||[0,0])[1]-(mk(b.h[1])||[0,0])[1]);
   const vis=x=>!S.left||!x.ok;const cL=cs.filter(vis),hL=hs.filter(vis);const cOk=cs.filter(x=>x.ok).length,hOk=hs.filter(x=>x.ok).length;
   const nx=RG.find(x=>{const t=stat(x);return t.tot&&t.done<t.tot&&x!==r});
-  let h=`<div class="hrhead"><div class="hrring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ffffff14" stroke-width="9"/><circle cx="48" cy="48" r="42" fill="none" stroke="${pct>=1?'#3fb96b':'#e2b04a'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .6s"/></svg><b>${Math.round(pct*100)}%<small>${s.done} / ${s.tot}</small></b></div><div style="flex:1;min-width:200px"><h2>${esc(r)}</h2><div class="small mute">📦 큐브 ${cOk}/${cs.length} · 🗝 히든 ${hOk}/${hs.length}${H.main||H.lv?` · 내 진행 ${H.main?'메인 '+esc(H.main):''}${H.main&&H.lv?' · ':''}${H.lv?'Lv.'+esc(H.lv):''}`:' · <a href="/hidden/">내 메인 퀘스트 넣기</a>'}</div><div class="hrtools" id="hrTools"><button type="button" data-t="left" class="on">✓ 남은 것만</button><button type="button" data-t="wl" class="">🔅 화면 켜두기</button><a class="btnlink ghost" href="/map/" data-mpr="바이란" style="padding:7px 12px;border-radius:99px;font-size:13px;min-height:0">🗺 지도</a></div></div></div>`;
+  let h=`<div class="hrhead"><div class="hrring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ffffff14" stroke-width="9"/><circle cx="48" cy="48" r="42" fill="none" stroke="${pct>=1?'#3fb96b':'#e2b04a'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .6s"/></svg><b>${Math.round(pct*100)}%<small>${s.done} / ${s.tot}</small></b></div><div style="flex:1;min-width:200px"><h2>${esc(r)}</h2><div class="small mute">📦 큐브 ${cOk}/${cs.length} · 🗝 히든 ${hOk}/${hs.length}${H.main||H.lv?` · 내 진행 ${H.main?'메인 '+esc(H.main):''}${H.main&&H.lv?' · ':''}${H.lv?'Lv.'+esc(H.lv):''}`:' · <a href="/hidden/">내 메인 퀘스트 넣기</a>'}</div><div class="hrtools" id="hrTools"></div></div></div>`;
   {const L=hs.filter(x=>!x.ok).map(x=>x.h);if(L.length){const ex=L.reduce((a,q)=>a+q[6],0),gd=L.reduce((a,q)=>a+(q[7]||0),0),cn=L.reduce((a,q)=>a+(q[8]||0),0),gf=[...new Set(L.flatMap(q=>q[9]||[]))];
    h+=`<div class="hrrw"><b>🎁 남은 히든 ${L.length}개 다 하면</b><div class="hrrwg"><span>EXP <b>${man(ex)}</b></span>${gd?`<span>골드 <b>${man(gd)}</b></span>`:''}${cn?`<span>코인 <b>${cn.toLocaleString()}</b></span>`:''}</div>${gf.length?`<div class="small" style="margin-top:4px;color:#cfd8e6">보상 아이템: ${gf.slice(0,6).map(esc).join(' · ')}${gf.length>6?' 외 '+(gf.length-6)+'종':''}</div>`:''}</div>`}}
   if(s.tot&&s.done>=s.tot)h+=`<div class="hrdone"><div class="big">🎉</div><b>${esc(r)} 탐사 완료!</b><span class="small mute">큐브 ${cs.length}개 · 히든 퀘스트 ${hs.length}개 전부 끝냈어요.</span>${nx?`<div style="margin-top:10px"><button type="button" class="btn" data-go="${esc(nx)}">다음 지역 ${esc(nx)} →</button></div>`:''}</div>`;
@@ -2055,7 +2055,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
 (()=>{const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
  const $=id=>document.getElementById(id);if(!$('nmIn'))return;
- const SV=[['판미르',1],['하스터',1],['루나',1],['이사벨',1],['레가스',1],['라우엘',1],['그리드',0],['아이린',0],['루비',0],['유라',0],['후로이',0],['피아로',0],['토반',0],['파그마',0],['뮐러',0],['마드라칸',0],['아그너스',0],['휴렌트',0],['바사라',0]];
+ const SV=[['판미르',1],['하스터',1],['루나',1],['이사벨',1],['레가스',1],['라우엘',1],['그리드',0],['아이린',0],['루비',0],['유라',0],['후로이',0],['피아로',0],['토반',0],['파그마',0],['뮐러',0],['마드라',0],['칸',0],['아그너스',0],['휴렌트',0],['바사라',0]];
  const LOCK=['레가스','라우엘','루나','그리드'];
  $('nmSv').innerHTML=SV.map(([n,c])=>`<span class="${LOCK.includes(n)?'lk':'op'}">${LOCK.includes(n)?'🔒 ':'✅ '}${esc(n)}${c?' <small class="mute">크리에이터</small>':''}</span>`).join('');
  const chars=s=>Array.from(s);
@@ -2064,7 +2064,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   if(L>10){r.push(['no','글자 수 '+L+'자 — 10자까지만 돼요']);ok=false}else r.push(['ok','글자 수 '+L+'자 (1~10자)']);
   if(/^[0-9]/.test(n)){r.push(['no','숫자로 시작하면 안 돼요']);ok=false}
   if(/\s/.test(n)){r.push(['no','띄어쓰기는 안 돼요']);ok=false}
-  const bad=a.filter(c=>!/[가-힣a-zA-Z0-9ㄱ-ㅎㅏ-ㅣ]/.test(c));if(bad.length){r.push(['no','쓸 수 없는 글자: '+[...new Set(bad)].map(c=>c===' '?'(띄어쓰기)':c).join(' ')]);ok=false}
+  const bad=a.filter(c=>!/[가-힣a-zA-Z0-9ㄱ-ㅎㅏ-ㅣ\s]/.test(c));if(bad.length){r.push(['no','쓸 수 없는 글자: '+[...new Set(bad)].map(c=>c===' '?'(띄어쓰기)':c).join(' ')]);ok=false}
   const jamo=a.filter(c=>/[ㄱ-ㅎㅏ-ㅣ]/.test(c));if(jamo.length){r.push(['wa','낱자 '+[...new Set(jamo)].join(' ')+' — 막힐 수 있어요. 완성된 글자로 바꾸는 걸 추천']);warn=true}
   if(ok&&!/^[0-9]/.test(n)&&!bad.length)r.push(['ok','한글 · 영문 · 숫자만 썼어요']);
   if(/[a-zA-Z]/.test(n))r.push(['wa','대소문자는 같은 이름으로 쳐요 → 「'+n.toLowerCase()+'」와 같은 이름']);
