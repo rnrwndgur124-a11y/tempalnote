@@ -89,6 +89,7 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','繁體中文(대만 · 홍콩 · 마카오 「裝備仔」) 페이지 3개: 攻略總整理 · 職業圖鑑 101種(대만 공식 직업 이름) · 台服活動整理','home'],
  ['2026-11-29','클래스 도감 55종 → 101종: 공식 소환 확률표의 노멀 24 · 레어 24 · 에픽 24 · 유니크 24 전부 + 지팡이 레전드리 「지공」 · 클래스마다 소환 확률 · 에픽 → 유니크 짝','weapons'],
  ['2026-11-29','클래스마다 따로 보는 페이지 53개(스킬 · MP · 쿨타임 · 능력치) + 등급별 · 무기별 목록 페이지','weapons'],
  ['2026-11-29','직업 추천 · 클래스 티어 글: 등급 차이, 스킬 배율 ÷ 쿨타임 보스 화력 순위, 사냥 · PvP · 파티 추천','weapons'],

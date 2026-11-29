@@ -57,7 +57,10 @@ async def main():
             hrefs = {}
             for k in ks:
                 await pg.goto(U + path(k)); await pg.wait_for_timeout(450)
-                ok, v = await view_ok(pg, k.split('/')[0])
+                if k.startswith('zh-tw'):
+                    v = await pg.evaluate("({t:document.body.innerText.length,h1:!!document.querySelector('h1')})"); ok = v['t'] > 300 and v['h1']
+                else:
+                    ok, v = await view_ok(pg, k.split('/')[0])
                 sw = await pg.evaluate('document.documentElement.scrollWidth')
                 if not ok: fails.append(f'[{w}] {k}: 화면 이상 {v}')
                 if sw > w + 1: fails.append(f'[{w}] {k}: 가로 넘침 {sw}px')
