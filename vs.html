@@ -41,7 +41,8 @@
 .keyb{margin:0 0 12px;padding:12px 14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;font-size:14.5px;color:#713F12}
 .keyb input{width:min(420px,100%);border:1px solid #FCD34D;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;margin:8px 8px 0 0;background:#fff}
 .warn{margin:10px 0 0;font-size:13.5px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:8px 12px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:1000px){.cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.col{flex:0 0 min(330px,78%);scroll-snap-align:start}.swh{display:block}}
 .lower{max-width:860px;margin:22px auto 0;text-align:center;padding-top:18px;border-top:1px dashed #DCDFEA}.lower .tabs{justify-content:center}.lower .pick{justify-content:center;margin-top:10px}
 .col.idle .cb{display:flex;align-items:center;justify-content:center}.col.idle .cb .st{margin:0}
 .col{background:#fff;border:1px solid var(--ln);border-radius:20px;display:flex;flex-direction:column;min-height:200px;overflow:hidden;transition:.2s}
@@ -268,6 +269,7 @@ function renderCols(keep){
  const ks=r?r.keys:s.on.slice();
  if(!r||!keep)order=ks.slice();
  const blind=!!(r&&r.blind);
+ $('#cols').style.setProperty('--n',String((r?r.keys:s.on).length));
  if(!r){$('#swh').hidden=s.on.length<2;$('#cols').innerHTML=s.on.map(k=>{const it=item(tab,k);return `<div class="col idle" data-k="${k}"><div class="ch"><i style="background:${it.c}"></i><div><b>${esc(it.n)}</b><small>${esc(it.co)}</small></div></div><div class="cb"><div class="st">${tab==='chat'?'질문하면 여기서 바로 답해요':tab==='img'?'여기에 그림이 나와요':tab==='vid'?'여기에 영상이 나와요':tab==='tts'?'여기서 목소리가 나와요':'여기에 노래가 나와요'}</div></div></div>`}).join('');return}
  $('#swh').hidden=false;
  $('#cols').innerHTML=(r?r.order:order).map((k,i)=>{const it=item(tab,k);const hide=blind&&!(r&&r.voted);
