@@ -46,6 +46,7 @@ const PAGES={
  faq:{t:'자주 묻는 질문',d:'쿠폰 · 튕김 · 점검 · 서버 · 비접속 모드',i:'i-guide',b:'new'},
  dungeon:{t:'던전',d:'골렘의 미궁 · 야탄 신전 · 뱀파이어 도시',i:'i-portal',b:'new'},
  name:{t:'캐릭터명 검사기',d:'닉네임 규칙 · 후보 · 생성 가능 서버',i:'i-check',b:'new'},
+ quests:{t:'메인 퀘스트 · 미션',d:'0~8막 164개 · 진행 % · 일일 미션 추천',i:'i-guide',b:'new'},
  archive:{t:'탐사 · 아카이브',d:'데이터 큐브 · 히든 퀘스트 · 지역 달성도 체크리스트',i:'i-map'},
  prob:{t:'확률 총정리',d:'강화 · 축복 · 오버기어드 · 소환 · 잠재력 공식 확률',i:'i-anvil'},
  craft:{t:'제작 도감',d:'레시피 231종 · 재료 · 성공률 · 골드',i:'i-anvil'},
@@ -62,7 +63,7 @@ const PAGES={
 (()=>{try{let pv=sessionStorage.getItem('tn_prev');if(pv===null){pv=localStorage.getItem('tn_vd')||'';sessionStorage.setItem('tn_prev',pv)}window.__PREV=pv}catch(e){window.__PREV=''}})();
 (()=>{const P=window.PDATE;if(!P)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);for(const k in PAGES){if(PAGES[k].b==='new')delete PAGES[k].b;if(P[k]===td&&!PAGES[k].b)PAGES[k].b='new'}})();
 window.PAGES=PAGES;
-const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','name','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
+const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','name','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','quests','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
 const link=k=>`<a href="/${k}/" data-k="${k}">${med(PAGES[k].i,'sm')}<span>${PAGES[k].t}<small>${PAGES[k].d}</small></span></a>`;
 $('#menu').innerHTML=GROUPS.map((g,gi)=>`<div class="dd" data-g="${gi}"><button type="button" aria-haspopup="true">${g.n}</button><div class="ddm">${g.k.map(link).join('')}</div></div>`).join('');
 $('#drawer').innerHTML=GROUPS.map(g=>`<h4>${g.e}</h4>${g.k.map(link).join('')}`).join('');
@@ -90,6 +91,9 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','확률 총정리에 「n번 하면 한 번이라도 뜰 확률 · 50/90/99% 필요 횟수 · 비용」 계산기 추가','prob'],
+ ['2026-11-29','채광에 「내 채광 기록」 추가: 캔 시간 · 횟수 · 판 값 → 시간당 수익을 자리별로 비교','mining'],
+ ['2026-11-29','메인 퀘스트 · 미션 진행 도우미 새로: 0~8막 164개 · 레벨 벽 · 진행 % · 내 레벨 일일 미션 추천','quests'],
  ['2026-11-29','캐릭터명 검사기 새로: 닉네임 규칙 확인 · 이름 후보 만들기 · 지금 만들 수 있는 서버 · 후보 메모','name'],
  ['2026-11-29','공식 확인 중인 현상 추가: 데이터 큐브가 안 보일 때 재접속하면 해결 — 탐사 지도 · 아카이브에도 안내','map'],
  ['2026-11-29','방문 통계 저장 횟수 줄임 (무료 한도 초과로 보스 타이머 공유 · 랭킹이 잠깐 멈추던 문제 예방)','home'],
@@ -949,7 +953,7 @@ tmRender();
  fetch('/data/drops.json').then(r=>r.json()).then(j=>{D=j;draw()}).catch(()=>{});
 })();
 /* 백업 */
-const BKU=['tn_crb','tn_dglv','tn_ck_tt','tn_ck_ac','tn_ck_pt','tn_ck_gr','tn_dc','tn_bp','tn_msn','tn_cube','tn_hq','tn_col','tn_core','tn_alc','tn_cmp','tn_att','tn_daily','tn_ach','tn_sv','tn_mail','tn_vote'],bkOk=k=>k&&(k.startsWith('dn-')||BKU.includes(k));
+const BKU=['tn_crb','tn_dglv','tn_ck_tt','tn_ck_ac','tn_ck_pt','tn_ck_gr','tn_dc','tn_bp','tn_msn','tn_cube','tn_hq','tn_col','tn_core','tn_alc','tn_cmp','tn_att','tn_daily','tn_ach','tn_sv','tn_mail','tn_vote','tn_hlog','tn_minelog','tn_names','tn_qs','tn_lv','tn_mine','tn_here','tn_grow','tn_mpr','tn_cpn'],bkOk=k=>k&&(k.startsWith('dn-')||BKU.includes(k));
 const bkKeys=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(bkOk(k))o[k]=localStorage.getItem(k)}}catch(e){}return o};
 const BKN={'dn-enh':'강화 기록','dn-calc':'계산기 입력','dn-gh':'갓 핸드 프리셋','dn-hw':'오늘의 숙제','dn-boss':'보스 타이머','dn-sched':'매일 일정표','dn-arc':'탐사 체크리스트','tn_hq':'히든 퀘스트 체크','tn_col':'수집 등록 표시','tn_core':'코어 점수','tn_alc':'연금 계산기','tn_cmp':'장비 비교'};
 function bkRender(){const o=bkKeys();const ks=Object.keys(o);$('#bkList').innerHTML=ks.length?'<ul class="facts" style="margin:0">'+ks.map(k=>{let n='';try{const v=JSON.parse(o[k]);n=Array.isArray(v)?v.length+'개':(v&&v.items?v.items.length+'개':(v&&v.done?Object.keys(v.done).length+'개':''))}catch(e){}return `<li>${BKN[k]||k} <span class="mute small">${n}</span></li>`}).join('')+'</ul>':'<p class="mute" style="margin:0">아직 저장된 기록이 없어요.</p>'}
@@ -1708,6 +1712,31 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   const h=e.target.closest('[data-ckh]');if(h){hide[h.dataset.ckh]=!hide[h.dataset.ckh];apply(CK.find(x=>x.k===h.dataset.ckh))}},true);
  CK.forEach(d=>{const C=document.querySelector(d.c);if(!C)return;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;apply(d)})}).observe(C,{childList:true,subtree:d.k==='gr'})});
  run();setTimeout(run,800)})();
+// ---------- 한 번이라도 뜰 확률 ----------
+(()=>{const $=id=>document.getElementById(id);if(!$('poCard'))return;
+ const n=(x,d=0)=>(+x).toLocaleString('ko-KR',{maximumFractionDigits:d});
+ const pc=x=>x>=0.9999?'99.99% 이상':x<0.0001?'0.01% 미만':n(x*100,2)+'%';
+ function run(){const p=Math.min(1,Math.max(0,(+$('poP').value||0)/100)),N=Math.max(1,Math.floor(+$('poN').value||1)),c=+$('poC').value||0,u=$('poU').value,O=$('poOut');
+  if(!p){O.innerHTML='<p class="small mute">확률을 넣어 주세요.</p>';return}
+  const at=1-Math.pow(1-p,N),need=q=>p>=1?1:Math.ceil(Math.log(1-q)/Math.log(1-p));const cost=k=>c?` · ${n(k*c)} ${u}`:'';
+  O.innerHTML=`<div><small>${n(N)}번 해서 한 번 이상</small><b>${pc(at)}</b><small>못 뜰 확률 ${pc(1-at)}</small></div><div><small>평균 기대 횟수</small><b>${n(1/p,1)}회</b><small>${c?n(c/p)+' '+u:'평균 성공 '+n(N*p,2)+'번'}</small></div><div><small>50%로 뜨려면</small><b>${n(need(.5))}회</b><small>${cost(need(.5)).slice(3)||'절반은 이 안에'}</small></div><div><small>90%로 뜨려면</small><b>${n(need(.9))}회</b><small>${cost(need(.9)).slice(3)||'10명 중 9명'}</small></div><div><small>99%로 뜨려면</small><b>${n(need(.99))}회</b><small>${cost(need(.99)).slice(3)||'100명 중 99명'}</small></div>`}
+ ['poP','poN','poC','poU'].forEach(id=>$(id).addEventListener('input',run));
+ $('poPre').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('poP').value=b.dataset.p;$('poC').value=b.dataset.c||'';$('poU').value=b.dataset.c?'다이아':'개';$('poPre').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
+ run()})();
+// ---------- 내 채광 기록 ----------
+(()=>{const $=id=>document.getElementById(id);if(!$('mlCard'))return;
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ld=()=>{try{return JSON.parse(localStorage.getItem('tn_minelog')||'[]')}catch(e){return []}};const sv=a=>{try{localStorage.setItem('tn_minelog',JSON.stringify(a))}catch(e){}};
+ const n=x=>Math.round(x).toLocaleString('ko-KR');const v=id=>+$(id).value||0;const S=$('mlS');
+ const fill=()=>{const src=$('mnSite');if(!src||!src.options.length||S.options.length>1)return;const cur=S.value;S.innerHTML=[...src.options].map(o=>`<option>${esc(o.textContent)}</option>`).join('');if(cur)S.value=cur;else S.value=src.options[src.selectedIndex]?src.options[src.selectedIndex].textContent:''};
+ S.addEventListener('focus',fill);S.addEventListener('pointerdown',fill);const src=$('mnSite');if(src)new MutationObserver(fill).observe(src,{childList:true});
+ function draw(){const A=ld();const O=$('mlOut');if(!A.length){O.innerHTML='<p class="small mute" style="margin:0">아직 기록이 없어요. 한 번 캐고 와서 넣어 보세요.</p>';return}
+  const by={};A.forEach(r=>{const k=r.s+'|'+r.u;const b=by[k]=by[k]||{s:r.s,u:r.u,m:0,n:0,v:0,c:0};b.m+=r.m;b.n+=r.n;b.v+=r.v;b.c++});
+  const rows=Object.values(by).sort((a,b)=>(b.v/b.m)-(a.v/a.m));const best=rows[0];
+  O.innerHTML=`${best&&best.v?`<p class="small" style="margin:0 0 8px">🏆 내 기록 1등: <b>${esc(best.s)}</b> — 시간당 <b>${n(best.v/best.m*60)} ${esc(best.u)}</b></p>`:''}<div class="scroll"><table class="ptbl"><thead><tr><th>자리</th><th class="n">기록</th><th class="n">시간당 횟수</th><th class="n">시간당 수익</th><th class="n">1회당</th></tr></thead><tbody>${rows.map(b=>`<tr><td>${esc(b.s||'(자리 안 고름)')}</td><td class="n">${b.c}번 · ${n(b.m)}분</td><td class="n">${n(b.n/b.m*60)}회</td><td class="n"><b>${n(b.v/b.m*60)}</b> ${esc(b.u)}</td><td class="n">${b.n?(b.v/b.n).toFixed(1):'—'}</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:6px 0 0">최근 기록: ${A.slice(-3).reverse().map(r=>`${new Date(r.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})} ${esc(r.s)} ${r.m}분 ${r.n}회`).join(' · ')}</p>`}
+ $('mlAdd').onclick=()=>{fill();const m=v('mlM');if(!m)return;const A=ld();A.push({s:S.value,m,n:v('mlN'),v:v('mlV'),u:$('mlU').value,t:Date.now()});sv(A.slice(-300));['mlM','mlN','mlV'].forEach(id=>$(id).value='');draw()};
+ $('mlClr').onclick=()=>{const b=$('mlClr');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{b.dataset.c='';b.textContent='기록 비우기'},3000);return}sv([]);b.dataset.c='';b.textContent='기록 비우기';draw()};
+ draw()})();
 // ---------- 채광 ----------
 (()=>{const LI=document.getElementById('mnList');if(!LI)return;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1993,7 +2022,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   const hs=R.h.map(h=>({h,ok:!!H.done[r+'|'+h[0]],op:open(h,H)})).sort((a,b)=>(a.ok-b.ok)||((b.op===true)-(a.op===true))||(mk(a.h[1])||[0,0])[0]-(mk(b.h[1])||[0,0])[0]||(mk(a.h[1])||[0,0])[1]-(mk(b.h[1])||[0,0])[1]);
   const vis=x=>!S.left||!x.ok;const cL=cs.filter(vis),hL=hs.filter(vis);const cOk=cs.filter(x=>x.ok).length,hOk=hs.filter(x=>x.ok).length;
   const nx=RG.find(x=>{const t=stat(x);return t.tot&&t.done<t.tot&&x!==r});
-  let h=`<div class="hrhead"><div class="hrring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ffffff14" stroke-width="9"/><circle cx="48" cy="48" r="42" fill="none" stroke="${pct>=1?'#3fb96b':'#e2b04a'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .6s"/></svg><b>${Math.round(pct*100)}%<small>${s.done} / ${s.tot}</small></b></div><div style="flex:1;min-width:200px"><h2>${esc(r)}</h2><div class="small mute">📦 큐브 ${cOk}/${cs.length} · 🗝 히든 ${hOk}/${hs.length}${H.main||H.lv?` · 내 진행 ${H.main?'메인 '+esc(H.main):''}${H.main&&H.lv?' · ':''}${H.lv?'Lv.'+esc(H.lv):''}`:' · <a href="/hidden/">내 메인 퀘스트 넣기</a>'}</div><div class="hrtools" id="hrTools"><button type="button" data-t="left" class="on">✓ 남은 것만</button><button type="button" data-t="wl" class="">🔅 화면 켜두기</button><a class="btnlink ghost" href="/map/" data-mpr="바이란" style="padding:7px 12px;border-radius:99px;font-size:13px;min-height:0">🗺 지도</a></div></div></div>`;
+  let h=`<div class="hrhead"><div class="hrring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ffffff14" stroke-width="9"/><circle cx="48" cy="48" r="42" fill="none" stroke="${pct>=1?'#3fb96b':'#e2b04a'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .6s"/></svg><b>${Math.round(pct*100)}%<small>${s.done} / ${s.tot}</small></b></div><div style="flex:1;min-width:200px"><h2>${esc(r)}</h2><div class="small mute">📦 큐브 ${cOk}/${cs.length} · 🗝 히든 ${hOk}/${hs.length}${H.main||H.lv?` · 내 진행 ${H.main?'메인 '+esc(H.main):''}${H.main&&H.lv?' · ':''}${H.lv?'Lv.'+esc(H.lv):''}`:' · <a href="/hidden/">내 메인 퀘스트 넣기</a>'}</div><div class="hrtools" id="hrTools"></div></div></div>`;
   {const L=hs.filter(x=>!x.ok).map(x=>x.h);if(L.length){const ex=L.reduce((a,q)=>a+q[6],0),gd=L.reduce((a,q)=>a+(q[7]||0),0),cn=L.reduce((a,q)=>a+(q[8]||0),0),gf=[...new Set(L.flatMap(q=>q[9]||[]))];
    h+=`<div class="hrrw"><b>🎁 남은 히든 ${L.length}개 다 하면</b><div class="hrrwg"><span>EXP <b>${man(ex)}</b></span>${gd?`<span>골드 <b>${man(gd)}</b></span>`:''}${cn?`<span>코인 <b>${cn.toLocaleString()}</b></span>`:''}</div>${gf.length?`<div class="small" style="margin-top:4px;color:#cfd8e6">보상 아이템: ${gf.slice(0,6).map(esc).join(' · ')}${gf.length>6?' 외 '+(gf.length-6)+'종':''}</div>`:''}</div>`}}
   if(s.tot&&s.done>=s.tot)h+=`<div class="hrdone"><div class="big">🎉</div><b>${esc(r)} 탐사 완료!</b><span class="small mute">큐브 ${cs.length}개 · 히든 퀘스트 ${hs.length}개 전부 끝냈어요.</span>${nx?`<div style="margin-top:10px"><button type="button" class="btn" data-go="${esc(nx)}">다음 지역 ${esc(nx)} →</button></div>`:''}</div>`;
@@ -2086,6 +2115,49 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   const ab=$('nmAdd');if(ab)ab.onclick=()=>add(n.trim());
   $('nmAlt').querySelectorAll('button').forEach(b=>b.onclick=()=>add(b.dataset.n))}
  $('nmIn').addEventListener('input',run);drawM();
+})();
+// ---------- 메인 퀘스트 · 미션 ----------
+(()=>{const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+ const $=id=>document.getElementById(id);if(!$('qsBody'))return;
+ const BIG=/소환권|선택 상자×1$|에픽|유니크|확정 상자|파괴 보호권|비급서|축복\/저주/;
+ const fmt=r=>r?r.split(',').map(x=>{const t=esc(x.replace(/×(\d+)$/,(m,n)=>' ×'+(+n).toLocaleString('ko-KR')));return BIG.test(x)&&!/경험치|골드/.test(x)?'<em>'+t+'</em>':t}).join(' · '):'';
+ let D=null,tab='main',Q='';const S=Object.assign({cur:null,lv:ls('tn_lv')||''},ls('tn_qs')||{});const put=()=>ls('tn_qs',{cur:S.cur});
+ let FLAT=[];
+ function now(){const b=$('qsNow');if(!D){b.innerHTML='';return}
+  const i=FLAT.findIndex(x=>x[2]===S.cur);
+  if(i<0){b.innerHTML='<div class="ch"><span class="med sm"><svg><use href="#i-check"/></svg></span><h3>지금 하는 메인 퀘스트를 눌러 주세요</h3></div><p class="small mute" style="margin:0">아래 목록에서 지금 진행 중인 퀘스트를 한 번 누르면, 남은 개수와 다음 레벨 벽 · 큰 보상을 계산해 드려요. 이 기기에만 저장돼요.</p>';return}
+  const pc=Math.round(i/FLAT.length*100),c=FLAT[i];
+  const gate=FLAT.slice(i).find(x=>/레벨 \d+ 달성|레벨 달성|캐릭터 레벨/.test(x[4])&&x[3]>0&&x!==c);
+  const big=FLAT.slice(i,i+40).filter(x=>x[5]&&/소환권|에픽 무기|에픽 방어구|파괴 보호권|유니크/.test(x[5])).slice(0,3);
+  b.innerHTML=`<div class="ch"><span class="med sm"><svg><use href="#i-check"/></svg></span><h3>지금: ${esc(c[2])} <small class="mute">${esc(c[1])}</small></h3></div>
+   <div class="qsbar"><i style="width:${pc}%"></i></div><p class="small" style="margin:0 0 6px"><b>${pc}%</b> 진행 · 메인 퀘스트 ${FLAT.length-i}개 남음</p>
+   ${gate?`<p class="small" style="margin:0 0 4px">🧱 다음 레벨 벽: <b>${esc(gate[2])}</b> — <b>Lv.${gate[3]}</b> 필요 (${FLAT.indexOf(gate)-i}개 뒤)</p>`:''}
+   ${big.length?`<p class="small" style="margin:0">🎁 곧 받을 큰 보상: ${big.map(x=>`<b>${esc(x[2])}</b> ${fmt(x[5].split(',').filter(y=>!/경험치|골드/.test(y)).join(','))}`).join(' / ')}</p>`:''}`}
+ function draw(){if(!D)return;const q=Q.trim().toLowerCase();const hit=(...a)=>!q||a.join(' ').toLowerCase().includes(q);let h='';
+  if(tab==='main'){const ci=FLAT.findIndex(x=>x[2]===S.cur);
+   D.main.forEach(([o,cn,qs])=>{const rows=qs.filter(x=>hit(x[0],x[2],x[3],cn));if(!rows.length)return;
+    const open=q||qs.some(x=>x[0]===S.cur)||(!FLAT.some(x=>x[2]===S.cur)&&o===1);
+    h+=`<details class="qsch" ${open?'open':''}><summary>${o-1}막 · ${esc(cn)}<small>${qs.length}개 · Lv.${qs[0][1]}~${qs[qs.length-1][1]}</small></summary>`+rows.map(x=>{const fi=FLAT.findIndex(f=>f[2]===x[0]);const gate=/레벨 \d+ 달성|레벨 달성|캐릭터 레벨/.test(x[2]);
+     return `<div class="qsq ${fi===ci?'cur':ci>=0&&fi<ci?'done':''} ${gate?'gate':''}" data-n="${esc(x[0])}"><b>${esc(x[0])}</b><span class="lv">Lv.${x[1]}${gate?' 벽':''}</span><span class="ob">${esc(x[2])}</span><span class="rw">${fmt(x[3])}</span></div>`}).join('')+'</details>'});
+  }else if(tab==='sub'){D.sub.forEach(([g,qs])=>{const rows=qs.filter(x=>hit(g,x[0],x[2],x[3]));if(!rows.length)return;
+    h+=`<details class="qsch" open><summary>${esc(g)}<small>${qs.length}개</small></summary>`+rows.map(x=>`<div class="qsq"><b>${esc(x[0])}</b><span class="lv">Lv.${x[1]}</span><span class="ob">${esc(x[2])}</span><span class="rw">${fmt(x[3])}</span></div>`).join('')+'</details>'})
+  }else{const lv=+S.lv||0;
+   h+=`<div class="qslv"><label class="small" for="qsLv"><b>내 레벨</b></label><input id="qsLv" type="number" min="1" max="99" value="${esc(S.lv)}" placeholder="예: 52"><span class="small mute">넣으면 받을 수 있는 미션만 밝게 + 일일 미션 추천</span></div>`;
+   ['일일 미션','주간 미션','차원 미션'].forEach(t=>{const rows=D.mis.filter(m=>m[0]===t&&hit(m[2],m[3],m[4],m[5],m[6],m[7]));if(!rows.length)return;
+    let rec='';if(t==='일일 미션'&&lv){const ok=rows.filter(m=>m[1]<=lv).sort((a,b)=>b[1]-a[1]).slice(0,4);if(ok.length)rec=`<p class="small" style="margin:0;padding:10px 14px;border-top:1px solid var(--line2)">⭐ <b>Lv.${lv} 추천</b>: ${ok.map(m=>esc(m[5]||m[2])).join(' · ')} — 레벨이 높은 사냥터 미션일수록 경험치가 커요</p>`}
+    h+=`<details class="qsch" open><summary>${t}<small>${rows.length}종</small></summary>${rec}`+rows.map(m=>`<div class="qsm ${lv?(m[1]<=lv?'ok':'no'):''}"><span class="lv">Lv.${m[1]}</span><b>${esc(m[2])}${m[4]?` <small class="mute">${esc(m[4])}${m[5]&&m[5]!==m[4]?' · '+esc(m[5]):''}</small>`:''}</b><span class="ob">${esc(m[3])}</span><span class="rw">${fmt(m[6])}${m[7]?' · '+m[7].split(' | ').map(v=>{const p=v.split(':');return p.length>1?`<b>${esc(p[0])}</b> ${fmt(p.slice(1).join(':'))}`:fmt(v)}).join(' / '):''}</span></div>`).join('')+'</details>'});
+  }
+  $('qsBody').innerHTML=h||'<p class="mute">찾는 퀘스트가 없어요.</p>';
+  $('qsBody').querySelectorAll('.qsq[data-n]').forEach(e=>e.onclick=()=>{S.cur=S.cur===e.dataset.n?null:e.dataset.n;put();now();draw()});
+  const li=$('qsLv');if(li)li.onchange=()=>{S.lv=li.value;ls('tn_lv',li.value);draw()}}
+ $('qsTab').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$('qsTab').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ $('qsQ').addEventListener('input',e=>{Q=e.target.value;draw()});
+ let started=false;const go=()=>{if(started)return;started=true;fetch('/data/quests.json').then(r=>r.json()).then(j=>{D=j;FLAT=[];j.main.forEach(([o,cn,qs])=>qs.forEach(x=>FLAT.push([o,cn,x[0],x[1],x[2],x[3]])));
+  const R=j.rules.map(r=>`${r[0]} 하루 ${r[1]}개`).join(' · ');if(R&&$('qsRules'))$('qsRules').textContent=j.rules.map(r=>`${r[0]}은 ${r[0]==='주간 미션'?'한 주에':'하루에'} ${r[1]}개`).join(', ')+'까지 받고 완료할 수 있어요.';
+  now();draw()}).catch(()=>{$('qsBody').innerHTML='<p class="mute">자료를 못 불러왔어요. 새로고침해 주세요.</p>'})};
+ const sec=document.querySelector('[data-v="quests"]');if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}}).observe(sec)}else go();
+ if(location.pathname.indexOf('/quests')===0||location.hash==='#quests')go();
 })();
 // ---------- 탐사 지도 ----------
 // ---------- 큐브 위치 영상 (유튜버 영상 해당 장면부터) ----------

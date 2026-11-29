@@ -315,6 +315,17 @@ label{font-weight:700;font-size:13.5px;display:block;margin-bottom:6px;color:#c9
 .nmm{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:#ffffff06;margin:0 0 6px}.nmm b{flex:1;font-size:16px}
 .nmm button{min-height:32px;padding:2px 10px;font-size:13px;border-radius:99px;box-shadow:none}
 .nmm.s1 b{color:#8fe3b2}.nmm.s2 b{text-decoration:line-through;opacity:.6}
+.qsnow{border-color:var(--gold)}.qsbar{height:12px;border-radius:99px;background:#ffffff10;overflow:hidden;margin:8px 0}.qsbar i{display:block;height:100%;background:linear-gradient(90deg,#c99a4e,#f6e2a8)}
+.qsch{border:1px solid var(--line2);border-radius:14px;margin:0 0 10px;overflow:hidden;background:#ffffff04}
+.qsch>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:8px;align-items:center;font-weight:800}.qsch>summary::-webkit-details-marker{display:none}
+.qsch>summary small{margin-left:auto;font-weight:600;color:var(--mut,#9aa6b8)}
+.qsq{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 14px;border-top:1px solid var(--line2);cursor:pointer}
+.qsq:hover{background:#ffffff06}.qsq b{font-size:15px}.qsq .lv{font-size:12.5px;font-weight:800;color:#ffd27a;align-self:start;white-space:nowrap}
+.qsq .ob{grid-column:1/-1;font-size:13.5px;color:#c9d3e3}.qsq .rw{grid-column:1/-1;font-size:12.5px;color:var(--mut,#9aa6b8)}.qsq .rw em{font-style:normal;color:#f6e2a8;font-weight:700}
+.qsq.done{opacity:.5}.qsq.cur{background:#f0b43c14;outline:2px solid var(--gold);outline-offset:-2px}.qsq.gate .lv{background:#ff8a5a22;color:#ffb08a;border-radius:99px;padding:1px 8px}
+.qsm{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 14px;border-top:1px solid var(--line2)}.qsm .lv{font-weight:800;color:#ffd27a;font-size:13px}.qsm b{font-size:15px}.qsm .ob{grid-column:2;font-size:13px;color:#c9d3e3}.qsm .rw{grid-column:2;font-size:12.5px;color:var(--mut,#9aa6b8)}
+.qsm.ok{background:#4fbf8a10}.qsm.no{opacity:.45}
+.qslv{display:flex;gap:8px;align-items:center;margin:0 0 10px}.qslv input{width:90px;font-size:18px;font-weight:800;padding:8px 10px;border-radius:12px;border:1px solid var(--line2);background:#ffffff08;color:inherit}
 @media(max-width:640px){.al2{grid-template-columns:1fr}.als{grid-template-columns:1fr 1fr}.als b{grid-column:1/-1}.als .alp{grid-column:1/-1;text-align:left}.gcrow{grid-template-columns:minmax(0,1fr) 58px 58px 34px}}
 .mdx{border-top:1px solid #ffffff10;padding:8px 0}.mdx summary{cursor:pointer;list-style-position:inside}.mdx summary b{color:var(--gold)}
 .sk details summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:700;margin-top:4px}
@@ -1516,6 +1527,9 @@ footer{border-top:1px solid #e3c27a33;background:#03070e;color:var(--mute);font-
   <div class="card" style="margin-bottom:14px"><div class="ch"><span class="med sm"><svg><use href="#i-calc"/></svg></span><h3>시간당 채광 계산기</h3></div>
     <div class="grrow"><div><label>지역 · 광물</label><select id="mnSite" style="min-width:260px"></select></div><div><label>광물 사이 이동 (초)</label><input id="mnMove" type="number" min="0" value="10" style="width:90px"></div><div><label>같이 캐는 사람</label><input id="mnPpl" type="number" min="1" value="1" style="width:80px"></div><div><label>1회 평균 판매가 (다이아)</label><input id="mnPr" type="number" min="0" placeholder="예: 30" style="width:120px"></div></div>
     <div class="grbig" id="mnOut"></div><p class="small mute" id="mnNote" style="margin:0"></p></div>
+  <div class="card" id="mlCard" style="margin-bottom:14px"><div class="ch"><span class="med sm"><svg><use href="#i-check"/></svg></span><h3>내 채광 기록 — 실제로 시간당 얼마나 벌었나</h3></div><p class="small mute" style="margin:0 0 8px">한 번 돌고 나서 <b>캔 시간 · 캔 횟수 · 판 값</b>을 넣으면 <b>시간당 횟수 · 시간당 수익</b>을 계산해, 어느 광물 자리가 제일 쏠쏠한지 내 기록으로 비교해 줘요. 이 브라우저에만 저장돼요(<a href="#backup">백업</a> 포함).</p>
+    <div class="grrow"><div><label for="mlS">지역 · 광물</label><select id="mlS" style="min-width:240px"><option value="">위 계산기와 같은 목록</option></select></div><div><label for="mlM">캔 시간(분)</label><input id="mlM" type="number" min="1" placeholder="예: 30" style="width:90px"></div><div><label for="mlN">캔 횟수</label><input id="mlN" type="number" min="0" placeholder="예: 95" style="width:90px"></div><div><label for="mlV">판 값 합계</label><input id="mlV" type="number" min="0" placeholder="예: 2400" style="width:110px"></div><div><label for="mlU">단위</label><select id="mlU"><option>다이아</option><option>골드</option></select></div></div>
+    <div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn" id="mlAdd">기록 추가</button><button type="button" class="btn ghost" id="mlClr">기록 비우기</button></div><div id="mlOut" style="margin-top:10px"></div></div>
   <div class="chips hqchips" id="mnReg"></div>
   <div id="mnList" style="margin-top:10px"></div>
   <div class="card" style="margin-top:16px"><div class="ch"><span class="med sm"><svg><use href="#i-guide"/></svg></span><h3>채광 알아 두기</h3></div>
@@ -1639,6 +1653,20 @@ footer{border-top:1px solid #e3c27a33;background:#03070e;color:var(--mute);font-
     </ul>
     <h3>ㄱ, ㅏ 같은 낱자도 돼요?</h3><p>공식 규칙에 낱자(자음 · 모음만) 허용 언급이 없고 실제로 막히는 경우가 많아서, 검사기에서는 <b>주의</b>로 표시해요. 완성된 글자(가~힣)로 만드는 게 안전해요.</p>
     <h3>이 검사기에서 통과하면 꼭 만들어져요?</h3><p>아니요. 규칙만 확인해요. <b>이미 누가 쓰는 이름인지</b>는 게임에서 만들어 봐야 알 수 있어요. 그래서 후보를 여러 개 준비해 두세요.</p>
+  </div>
+</div></div></section>
+<section class="view" data-v="quests"><div class="band pagetop"><div class="wrap" style="max-width:960px">
+  <div class="pk">QUESTS</div>
+  <div class="ph"><span class="med lg"><svg><use href="#i-guide"/></svg></span><h1 class="gt">메인 퀘스트 · 미션 진행 도우미</h1></div>
+  <p class="lead">메인 퀘스트 <b>0~8막 164개</b>, 서브 · 가이드 <b>31개</b>, 일일 · 주간 · 차원 미션을 한곳에 모았어요. 지금 하는 퀘스트를 <b>톡 눌러 표시</b>하면 <b>몇 % 왔는지 · 다음 레벨 벽 · 곧 받을 큰 보상</b>을 바로 알려 드려요.</p>
+  <div class="card qsnow" id="qsNow"></div>
+  <div class="chips qstab" id="qsTab" style="margin:14px 0 10px"><button type="button" data-t="main" class="on">메인 퀘스트</button><button type="button" data-t="mis">일일 · 주간 · 차원 미션</button><button type="button" data-t="sub">서브 · 가이드</button></div>
+  <input id="qsQ" type="search" placeholder="퀘스트 · 목표 · 보상 찾기 (예: 레벨 50, 소환권, 야탄 신전)" style="width:100%;margin-bottom:10px">
+  <div id="qsBody"><p class="mute small">불러오는 중…</p></div>
+  <div class="card faq" style="margin-top:16px"><h2>알아 두면 좋은 것</h2>
+    <h3>레벨이 모자라서 메인 퀘스트가 막혀요</h3><p>3-15(Lv.35), 3-27(Lv.40), 4-21(Lv.45), 5-15(Lv.50), 6-16(Lv.55), 7-17(Lv.60)처럼 <b>레벨 달성</b>이 목표인 퀘스트가 벽이에요. 그 전에 <a href="#hunt">사냥터</a>에서 레벨을 채우고, 일일 미션을 같이 돌리면 빨라요.</p>
+    <h3>차원 퀘스트도 해야 넘어가요</h3><p>3-27은 「차원: 다시 만난 세계」, 4-21은 「차원: 남겨진 불씨」, 6-16은 「차원: 차원 너머로」 완료가 조건이에요. 차원 퀘스트 진행 순서는 <a href="#hidden">히든 퀘스트</a>에서 찾아보세요.</p>
+    <h3>미션은 하루에 몇 개?</h3><p id="qsRules">일일 미션은 하루 8개, 주간 미션은 4개, 차원 미션은 5개까지 받고 완료할 수 있어요.</p>
   </div>
 </div></div></section>
 <section class="view" data-v="outfit"><div class="band pagetop"><div class="wrap">
@@ -1897,6 +1925,11 @@ footer{border-top:1px solid #e3c27a33;background:#03070e;color:var(--mute);font-
     <li>레전드리는 일반 소환엔 없어요. 고급 소환권(0.000036%) 또는 <b>유니크 합성</b>(포인트 4개로 12%, 실패 15번이면 확정)</li>
     <li>유니크 이상이 뜨면 <b>재소환</b> 최대 5번 — 유니크 600 → 1,200 → 1,800 → 2,400 … 다이아, <b>레전드리는 8,000 → 16,000 … 다이아</b>(첫 회 ≈17만 6천 원)</li>
   </ul><p class="small mute" style="margin:8px 0 0">지금 +몇에서 목표까지 장비 · 보호권이 몇 개 드는지는 <a href="#sim">강화 시뮬레이터</a>의 「목표 강화 계산기」, 한 단계씩은 <a href="#calc">강화 기대값 계산기</a> → 「공식 확률 불러오기」</p></div>
+  <div class="card" id="poCard" style="margin-bottom:14px;border-color:var(--gold)"><div class="ch"><span class="med sm"><svg><use href="#i-calc"/></svg></span><h3>n번 하면 한 번이라도 뜰 확률은? · 몇 번 해야 할까</h3></div>
+    <p class="small" style="margin:0 0 8px">확률 <b>p%</b>짜리를 <b>n번</b> 시도할 때 한 번 이상 성공할 확률, 그리고 50% · 90% · 99% 확률로 뜨려면 몇 번 필요한지 · 그때 비용을 계산해요. 아래 표의 아무 확률이나 넣어 보세요.</p>
+    <div class="chips" id="poPre" style="margin-bottom:8px"><button type="button" data-p="0.06" data-c="136.36">유니크 소환 0.06%</button><button type="button" data-p="0.97" data-c="136.36">에픽 이상 0.97%</button><button type="button" data-p="20">감정 20%</button><button type="button" data-p="12">유니크 합성 12%</button><button type="button" data-p="7">+10 강화 7%</button><button type="button" data-p="1">+12 강화 1%</button></div>
+    <div class="grrow"><div><label for="poP">성공 확률(%)</label><input id="poP" type="number" step="any" min="0" max="100" value="0.06" style="width:110px"></div><div><label for="poN">시도 횟수</label><input id="poN" type="number" min="1" value="1000" style="width:110px"></div><div><label for="poC">1회 비용 (선택)</label><input id="poC" type="number" step="any" min="0" value="136.36" style="width:110px"></div><div><label for="poU">단위</label><select id="poU"><option>다이아</option><option>골드</option><option>원</option><option>개</option></select></div></div>
+    <div class="grbig" id="poOut" style="margin-top:10px"></div><p class="small mute" style="margin:6px 0 0">계산식: 1 − (1 − p)ⁿ. 시도마다 확률이 똑같고 서로 영향이 없을 때 기준이에요(천장 · 마일리지 · 실패 누적 보너스는 빼고 계산). 소환 1회 136.36다이아 = 11회 1,500다이아 ÷ 11.</p></div>
   <div class="probg">
   <div class="card" style="border-color:#FFE81288"><div class="ch"><span class="med sm"><svg><use href="#i-coin"/></svg></span><h3>유니크 하나에 평균 얼마? — 과금 기대 비용</h3></div>
     <p class="small" style="margin:0 0 8px">다이아는 상점 어느 상품이든 <b>1개 22원</b>(150개 3,300원 ~ 4,500개 99,000원). 11회 소환 기준으로 <b>클래스 1회 = 3,000원</b>(1,500다이아 ÷ 11), <b>갓 핸드 1회 = 2,400원</b>(1,200다이아 ÷ 11).</p>
@@ -2230,6 +2263,7 @@ const PAGES={
  faq:{t:'자주 묻는 질문',d:'쿠폰 · 튕김 · 점검 · 서버 · 비접속 모드',i:'i-guide',b:'new'},
  dungeon:{t:'던전',d:'골렘의 미궁 · 야탄 신전 · 뱀파이어 도시',i:'i-portal',b:'new'},
  name:{t:'캐릭터명 검사기',d:'닉네임 규칙 · 후보 · 생성 가능 서버',i:'i-check',b:'new'},
+ quests:{t:'메인 퀘스트 · 미션',d:'0~8막 164개 · 진행 % · 일일 미션 추천',i:'i-guide',b:'new'},
  archive:{t:'탐사 · 아카이브',d:'데이터 큐브 · 히든 퀘스트 · 지역 달성도 체크리스트',i:'i-map'},
  prob:{t:'확률 총정리',d:'강화 · 축복 · 오버기어드 · 소환 · 잠재력 공식 확률',i:'i-anvil'},
  craft:{t:'제작 도감',d:'레시피 231종 · 재료 · 성공률 · 골드',i:'i-anvil'},
@@ -2246,7 +2280,7 @@ const PAGES={
 (()=>{try{let pv=sessionStorage.getItem('tn_prev');if(pv===null){pv=localStorage.getItem('tn_vd')||'';sessionStorage.setItem('tn_prev',pv)}window.__PREV=pv}catch(e){window.__PREV=''}})();
 (()=>{const P=window.PDATE;if(!P)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);for(const k in PAGES){if(PAGES[k].b==='new')delete PAGES[k].b;if(P[k]===td&&!PAGES[k].b)PAGES[k].b='new'}})();
 window.PAGES=PAGES;
-const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','name','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
+const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','name','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','quests','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
 const link=k=>`<a href="#${k}" data-k="${k}">${med(PAGES[k].i,'sm')}<span>${PAGES[k].t}<small>${PAGES[k].d}</small></span></a>`;
 $('#menu').innerHTML=GROUPS.map((g,gi)=>`<div class="dd" data-g="${gi}"><button type="button" aria-haspopup="true">${g.n}</button><div class="ddm">${g.k.map(link).join('')}</div></div>`).join('');
 $('#drawer').innerHTML=GROUPS.map(g=>`<h4>${g.e}</h4>${g.k.map(link).join('')}`).join('');
@@ -2274,6 +2308,9 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="#${k}">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','확률 총정리에 「n번 하면 한 번이라도 뜰 확률 · 50/90/99% 필요 횟수 · 비용」 계산기 추가','prob'],
+ ['2026-11-29','채광에 「내 채광 기록」 추가: 캔 시간 · 횟수 · 판 값 → 시간당 수익을 자리별로 비교','mining'],
+ ['2026-11-29','메인 퀘스트 · 미션 진행 도우미 새로: 0~8막 164개 · 레벨 벽 · 진행 % · 내 레벨 일일 미션 추천','quests'],
  ['2026-11-29','캐릭터명 검사기 새로: 닉네임 규칙 확인 · 이름 후보 만들기 · 지금 만들 수 있는 서버 · 후보 메모','name'],
  ['2026-11-29','공식 확인 중인 현상 추가: 데이터 큐브가 안 보일 때 재접속하면 해결 — 탐사 지도 · 아카이브에도 안내','map'],
  ['2026-11-29','방문 통계 저장 횟수 줄임 (무료 한도 초과로 보스 타이머 공유 · 랭킹이 잠깐 멈추던 문제 예방)','home'],
@@ -3133,7 +3170,7 @@ tmRender();
  fetch('/data/drops.json').then(r=>r.json()).then(j=>{D=j;draw()}).catch(()=>{});
 })();
 /* 백업 */
-const BKU=['tn_crb','tn_dglv','tn_ck_tt','tn_ck_ac','tn_ck_pt','tn_ck_gr','tn_dc','tn_bp','tn_msn','tn_cube','tn_hq','tn_col','tn_core','tn_alc','tn_cmp','tn_att','tn_daily','tn_ach','tn_sv','tn_mail','tn_vote'],bkOk=k=>k&&(k.startsWith('dn-')||BKU.includes(k));
+const BKU=['tn_crb','tn_dglv','tn_ck_tt','tn_ck_ac','tn_ck_pt','tn_ck_gr','tn_dc','tn_bp','tn_msn','tn_cube','tn_hq','tn_col','tn_core','tn_alc','tn_cmp','tn_att','tn_daily','tn_ach','tn_sv','tn_mail','tn_vote','tn_hlog','tn_minelog','tn_names','tn_qs','tn_lv','tn_mine','tn_here','tn_grow','tn_mpr','tn_cpn'],bkOk=k=>k&&(k.startsWith('dn-')||BKU.includes(k));
 const bkKeys=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(bkOk(k))o[k]=localStorage.getItem(k)}}catch(e){}return o};
 const BKN={'dn-enh':'강화 기록','dn-calc':'계산기 입력','dn-gh':'갓 핸드 프리셋','dn-hw':'오늘의 숙제','dn-boss':'보스 타이머','dn-sched':'매일 일정표','dn-arc':'탐사 체크리스트','tn_hq':'히든 퀘스트 체크','tn_col':'수집 등록 표시','tn_core':'코어 점수','tn_alc':'연금 계산기','tn_cmp':'장비 비교'};
 function bkRender(){const o=bkKeys();const ks=Object.keys(o);$('#bkList').innerHTML=ks.length?'<ul class="facts" style="margin:0">'+ks.map(k=>{let n='';try{const v=JSON.parse(o[k]);n=Array.isArray(v)?v.length+'개':(v&&v.items?v.items.length+'개':(v&&v.done?Object.keys(v.done).length+'개':''))}catch(e){}return `<li>${BKN[k]||k} <span class="mute small">${n}</span></li>`}).join('')+'</ul>':'<p class="mute" style="margin:0">아직 저장된 기록이 없어요.</p>'}
@@ -3892,6 +3929,31 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   const h=e.target.closest('[data-ckh]');if(h){hide[h.dataset.ckh]=!hide[h.dataset.ckh];apply(CK.find(x=>x.k===h.dataset.ckh))}},true);
  CK.forEach(d=>{const C=document.querySelector(d.c);if(!C)return;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;apply(d)})}).observe(C,{childList:true,subtree:d.k==='gr'})});
  run();setTimeout(run,800)})();
+// ---------- 한 번이라도 뜰 확률 ----------
+(()=>{const $=id=>document.getElementById(id);if(!$('poCard'))return;
+ const n=(x,d=0)=>(+x).toLocaleString('ko-KR',{maximumFractionDigits:d});
+ const pc=x=>x>=0.9999?'99.99% 이상':x<0.0001?'0.01% 미만':n(x*100,2)+'%';
+ function run(){const p=Math.min(1,Math.max(0,(+$('poP').value||0)/100)),N=Math.max(1,Math.floor(+$('poN').value||1)),c=+$('poC').value||0,u=$('poU').value,O=$('poOut');
+  if(!p){O.innerHTML='<p class="small mute">확률을 넣어 주세요.</p>';return}
+  const at=1-Math.pow(1-p,N),need=q=>p>=1?1:Math.ceil(Math.log(1-q)/Math.log(1-p));const cost=k=>c?` · ${n(k*c)} ${u}`:'';
+  O.innerHTML=`<div><small>${n(N)}번 해서 한 번 이상</small><b>${pc(at)}</b><small>못 뜰 확률 ${pc(1-at)}</small></div><div><small>평균 기대 횟수</small><b>${n(1/p,1)}회</b><small>${c?n(c/p)+' '+u:'평균 성공 '+n(N*p,2)+'번'}</small></div><div><small>50%로 뜨려면</small><b>${n(need(.5))}회</b><small>${cost(need(.5)).slice(3)||'절반은 이 안에'}</small></div><div><small>90%로 뜨려면</small><b>${n(need(.9))}회</b><small>${cost(need(.9)).slice(3)||'10명 중 9명'}</small></div><div><small>99%로 뜨려면</small><b>${n(need(.99))}회</b><small>${cost(need(.99)).slice(3)||'100명 중 99명'}</small></div>`}
+ ['poP','poN','poC','poU'].forEach(id=>$(id).addEventListener('input',run));
+ $('poPre').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('poP').value=b.dataset.p;$('poC').value=b.dataset.c||'';$('poU').value=b.dataset.c?'다이아':'개';$('poPre').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
+ run()})();
+// ---------- 내 채광 기록 ----------
+(()=>{const $=id=>document.getElementById(id);if(!$('mlCard'))return;
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ld=()=>{try{return JSON.parse(localStorage.getItem('tn_minelog')||'[]')}catch(e){return []}};const sv=a=>{try{localStorage.setItem('tn_minelog',JSON.stringify(a))}catch(e){}};
+ const n=x=>Math.round(x).toLocaleString('ko-KR');const v=id=>+$(id).value||0;const S=$('mlS');
+ const fill=()=>{const src=$('mnSite');if(!src||!src.options.length||S.options.length>1)return;const cur=S.value;S.innerHTML=[...src.options].map(o=>`<option>${esc(o.textContent)}</option>`).join('');if(cur)S.value=cur;else S.value=src.options[src.selectedIndex]?src.options[src.selectedIndex].textContent:''};
+ S.addEventListener('focus',fill);S.addEventListener('pointerdown',fill);const src=$('mnSite');if(src)new MutationObserver(fill).observe(src,{childList:true});
+ function draw(){const A=ld();const O=$('mlOut');if(!A.length){O.innerHTML='<p class="small mute" style="margin:0">아직 기록이 없어요. 한 번 캐고 와서 넣어 보세요.</p>';return}
+  const by={};A.forEach(r=>{const k=r.s+'|'+r.u;const b=by[k]=by[k]||{s:r.s,u:r.u,m:0,n:0,v:0,c:0};b.m+=r.m;b.n+=r.n;b.v+=r.v;b.c++});
+  const rows=Object.values(by).sort((a,b)=>(b.v/b.m)-(a.v/a.m));const best=rows[0];
+  O.innerHTML=`${best&&best.v?`<p class="small" style="margin:0 0 8px">🏆 내 기록 1등: <b>${esc(best.s)}</b> — 시간당 <b>${n(best.v/best.m*60)} ${esc(best.u)}</b></p>`:''}<div class="scroll"><table class="ptbl"><thead><tr><th>자리</th><th class="n">기록</th><th class="n">시간당 횟수</th><th class="n">시간당 수익</th><th class="n">1회당</th></tr></thead><tbody>${rows.map(b=>`<tr><td>${esc(b.s||'(자리 안 고름)')}</td><td class="n">${b.c}번 · ${n(b.m)}분</td><td class="n">${n(b.n/b.m*60)}회</td><td class="n"><b>${n(b.v/b.m*60)}</b> ${esc(b.u)}</td><td class="n">${b.n?(b.v/b.n).toFixed(1):'—'}</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:6px 0 0">최근 기록: ${A.slice(-3).reverse().map(r=>`${new Date(r.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})} ${esc(r.s)} ${r.m}분 ${r.n}회`).join(' · ')}</p>`}
+ $('mlAdd').onclick=()=>{fill();const m=v('mlM');if(!m)return;const A=ld();A.push({s:S.value,m,n:v('mlN'),v:v('mlV'),u:$('mlU').value,t:Date.now()});sv(A.slice(-300));['mlM','mlN','mlV'].forEach(id=>$(id).value='');draw()};
+ $('mlClr').onclick=()=>{const b=$('mlClr');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{b.dataset.c='';b.textContent='기록 비우기'},3000);return}sv([]);b.dataset.c='';b.textContent='기록 비우기';draw()};
+ draw()})();
 // ---------- 채광 ----------
 (()=>{const LI=document.getElementById('mnList');if(!LI)return;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4270,6 +4332,49 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   const ab=$('nmAdd');if(ab)ab.onclick=()=>add(n.trim());
   $('nmAlt').querySelectorAll('button').forEach(b=>b.onclick=()=>add(b.dataset.n))}
  $('nmIn').addEventListener('input',run);drawM();
+})();
+// ---------- 메인 퀘스트 · 미션 ----------
+(()=>{const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+ const $=id=>document.getElementById(id);if(!$('qsBody'))return;
+ const BIG=/소환권|선택 상자×1$|에픽|유니크|확정 상자|파괴 보호권|비급서|축복\/저주/;
+ const fmt=r=>r?r.split(',').map(x=>{const t=esc(x.replace(/×(\d+)$/,(m,n)=>' ×'+(+n).toLocaleString('ko-KR')));return BIG.test(x)&&!/경험치|골드/.test(x)?'<em>'+t+'</em>':t}).join(' · '):'';
+ let D=null,tab='main',Q='';const S=Object.assign({cur:null,lv:ls('tn_lv')||''},ls('tn_qs')||{});const put=()=>ls('tn_qs',{cur:S.cur});
+ let FLAT=[];
+ function now(){const b=$('qsNow');if(!D){b.innerHTML='';return}
+  const i=FLAT.findIndex(x=>x[2]===S.cur);
+  if(i<0){b.innerHTML='<div class="ch"><span class="med sm"><svg><use href="#i-check"/></svg></span><h3>지금 하는 메인 퀘스트를 눌러 주세요</h3></div><p class="small mute" style="margin:0">아래 목록에서 지금 진행 중인 퀘스트를 한 번 누르면, 남은 개수와 다음 레벨 벽 · 큰 보상을 계산해 드려요. 이 기기에만 저장돼요.</p>';return}
+  const pc=Math.round(i/FLAT.length*100),c=FLAT[i];
+  const gate=FLAT.slice(i).find(x=>/레벨 \d+ 달성|레벨 달성|캐릭터 레벨/.test(x[4])&&x[3]>0&&x!==c);
+  const big=FLAT.slice(i,i+40).filter(x=>x[5]&&/소환권|에픽 무기|에픽 방어구|파괴 보호권|유니크/.test(x[5])).slice(0,3);
+  b.innerHTML=`<div class="ch"><span class="med sm"><svg><use href="#i-check"/></svg></span><h3>지금: ${esc(c[2])} <small class="mute">${esc(c[1])}</small></h3></div>
+   <div class="qsbar"><i style="width:${pc}%"></i></div><p class="small" style="margin:0 0 6px"><b>${pc}%</b> 진행 · 메인 퀘스트 ${FLAT.length-i}개 남음</p>
+   ${gate?`<p class="small" style="margin:0 0 4px">🧱 다음 레벨 벽: <b>${esc(gate[2])}</b> — <b>Lv.${gate[3]}</b> 필요 (${FLAT.indexOf(gate)-i}개 뒤)</p>`:''}
+   ${big.length?`<p class="small" style="margin:0">🎁 곧 받을 큰 보상: ${big.map(x=>`<b>${esc(x[2])}</b> ${fmt(x[5].split(',').filter(y=>!/경험치|골드/.test(y)).join(','))}`).join(' / ')}</p>`:''}`}
+ function draw(){if(!D)return;const q=Q.trim().toLowerCase();const hit=(...a)=>!q||a.join(' ').toLowerCase().includes(q);let h='';
+  if(tab==='main'){const ci=FLAT.findIndex(x=>x[2]===S.cur);
+   D.main.forEach(([o,cn,qs])=>{const rows=qs.filter(x=>hit(x[0],x[2],x[3],cn));if(!rows.length)return;
+    const open=q||qs.some(x=>x[0]===S.cur)||(!FLAT.some(x=>x[2]===S.cur)&&o===1);
+    h+=`<details class="qsch" ${open?'open':''}><summary>${o-1}막 · ${esc(cn)}<small>${qs.length}개 · Lv.${qs[0][1]}~${qs[qs.length-1][1]}</small></summary>`+rows.map(x=>{const fi=FLAT.findIndex(f=>f[2]===x[0]);const gate=/레벨 \d+ 달성|레벨 달성|캐릭터 레벨/.test(x[2]);
+     return `<div class="qsq ${fi===ci?'cur':ci>=0&&fi<ci?'done':''} ${gate?'gate':''}" data-n="${esc(x[0])}"><b>${esc(x[0])}</b><span class="lv">Lv.${x[1]}${gate?' 벽':''}</span><span class="ob">${esc(x[2])}</span><span class="rw">${fmt(x[3])}</span></div>`}).join('')+'</details>'});
+  }else if(tab==='sub'){D.sub.forEach(([g,qs])=>{const rows=qs.filter(x=>hit(g,x[0],x[2],x[3]));if(!rows.length)return;
+    h+=`<details class="qsch" open><summary>${esc(g)}<small>${qs.length}개</small></summary>`+rows.map(x=>`<div class="qsq"><b>${esc(x[0])}</b><span class="lv">Lv.${x[1]}</span><span class="ob">${esc(x[2])}</span><span class="rw">${fmt(x[3])}</span></div>`).join('')+'</details>'})
+  }else{const lv=+S.lv||0;
+   h+=`<div class="qslv"><label class="small" for="qsLv"><b>내 레벨</b></label><input id="qsLv" type="number" min="1" max="99" value="${esc(S.lv)}" placeholder="예: 52"><span class="small mute">넣으면 받을 수 있는 미션만 밝게 + 일일 미션 추천</span></div>`;
+   ['일일 미션','주간 미션','차원 미션'].forEach(t=>{const rows=D.mis.filter(m=>m[0]===t&&hit(m[2],m[3],m[4],m[5],m[6],m[7]));if(!rows.length)return;
+    let rec='';if(t==='일일 미션'&&lv){const ok=rows.filter(m=>m[1]<=lv).sort((a,b)=>b[1]-a[1]).slice(0,4);if(ok.length)rec=`<p class="small" style="margin:0;padding:10px 14px;border-top:1px solid var(--line2)">⭐ <b>Lv.${lv} 추천</b>: ${ok.map(m=>esc(m[5]||m[2])).join(' · ')} — 레벨이 높은 사냥터 미션일수록 경험치가 커요</p>`}
+    h+=`<details class="qsch" open><summary>${t}<small>${rows.length}종</small></summary>${rec}`+rows.map(m=>`<div class="qsm ${lv?(m[1]<=lv?'ok':'no'):''}"><span class="lv">Lv.${m[1]}</span><b>${esc(m[2])}${m[4]?` <small class="mute">${esc(m[4])}${m[5]&&m[5]!==m[4]?' · '+esc(m[5]):''}</small>`:''}</b><span class="ob">${esc(m[3])}</span><span class="rw">${fmt(m[6])}${m[7]?' · '+m[7].split(' | ').map(v=>{const p=v.split(':');return p.length>1?`<b>${esc(p[0])}</b> ${fmt(p.slice(1).join(':'))}`:fmt(v)}).join(' / '):''}</span></div>`).join('')+'</details>'});
+  }
+  $('qsBody').innerHTML=h||'<p class="mute">찾는 퀘스트가 없어요.</p>';
+  $('qsBody').querySelectorAll('.qsq[data-n]').forEach(e=>e.onclick=()=>{S.cur=S.cur===e.dataset.n?null:e.dataset.n;put();now();draw()});
+  const li=$('qsLv');if(li)li.onchange=()=>{S.lv=li.value;ls('tn_lv',li.value);draw()}}
+ $('qsTab').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$('qsTab').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ $('qsQ').addEventListener('input',e=>{Q=e.target.value;draw()});
+ let started=false;const go=()=>{if(started)return;started=true;fetch('/data/quests.json').then(r=>r.json()).then(j=>{D=j;FLAT=[];j.main.forEach(([o,cn,qs])=>qs.forEach(x=>FLAT.push([o,cn,x[0],x[1],x[2],x[3]])));
+  const R=j.rules.map(r=>`${r[0]} 하루 ${r[1]}개`).join(' · ');if(R&&$('qsRules'))$('qsRules').textContent=j.rules.map(r=>`${r[0]}은 ${r[0]==='주간 미션'?'한 주에':'하루에'} ${r[1]}개`).join(', ')+'까지 받고 완료할 수 있어요.';
+  now();draw()}).catch(()=>{$('qsBody').innerHTML='<p class="mute">자료를 못 불러왔어요. 새로고침해 주세요.</p>'})};
+ const sec=document.querySelector('[data-v="quests"]');if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}}).observe(sec)}else go();
+ if(location.pathname.indexOf('/quests')===0||location.hash==='#quests')go();
 })();
 // ---------- 탐사 지도 ----------
 // ---------- 큐브 위치 영상 (유튜버 영상 해당 장면부터) ----------
