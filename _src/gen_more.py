@@ -276,3 +276,56 @@ sm = os.path.join(OUT, 'sitemap.xml'); t = open(sm, encoding='utf-8').read()
 add = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>0.6</priority></url>\n' for u in urls if f'<loc>{u}</loc>' not in t)
 t = t.replace('</urlset>', add + '</urlset>'); open(sm, 'w', encoding='utf-8').write(t)
 print('more pages:', len(urls))
+
+# ---------- 사냥터 · 던전 95 ----------
+HX = {g[0]: {m[0]: m for m in g[3]} for g in json.load(open(SRC + 'data/huntxp.json', encoding='utf-8'))['g']}
+bslug = {slug(b[0]) for b in D['bosses']}
+def gpath(g):
+    s = slug(g[0])
+    return '/drops/' + (s + '-사냥터' if s in bslug else s) + '/'
+gp = []
+for gi, g in enumerate(D['grounds']):
+    name, reg, kind, ms = g[:4]
+    if not ms: continue
+    lv = [m[1] for m in ms if m[1]]
+    lvs = (f'Lv.{min(lv)}' + (f'~{max(lv)}' if max(lv) > min(lv) else '')) if lv else ''
+    com = set(ms[0][2])
+    for m in ms[1:]: com &= set(m[2])
+    comD = set(ms[0][3])
+    for m in ms[1:]: comD &= set(m[3])
+    key = lambda i: (RK.get(IT[i][1], 9), IT[i][0])
+    comL = sorted((i for i in com if i < len(IT)), key=key)
+    top = [IT[i] for i in comL if IT[i][1] in ('레전드리', '유니크', '에픽')]
+    xp = HX.get(name, {})
+    mrows = []
+    for m in sorted(ms, key=lambda m: m[1] or 0):
+        ex = sorted((i for i in m[2] if i not in com and i < len(IT)), key=key)
+        x = xp.get(m[0])
+        mrows.append([e(m[0]), m[1] or '', (f'{x[2]:,}' if x else ''), ' · '.join(e(IT[i][0]) for i in ex[:8]) + (f' 외 {len(ex) - 8}' if len(ex) > 8 else '') or '—'])
+    kt = '던전' if kind == 'dungeon' else '사냥터'
+    same = [x for x in D['grounds'] if x[1] == reg and x is not g and x[3]]
+    title = f'템빨 {name} — {reg} {kt} {lvs} · 몬스터 {len(ms)}종 · 드롭 · 경험치'
+    desc = (f'템빨 오버기어드 {reg} {name}({kt}, {lvs}) 몬스터 {len(ms)}종의 레벨 · 경험치와 드롭. 모든 몬스터 공통 전리품 {len(comL)}종'
+            + (': ' + ', '.join(x[0] for x in top[:4]) if top else '') + ', 몬스터마다 따로 나오는 아이템까지.')
+    card = (f'<div class="hqs"><p class="bc"><a href="/">대장간노트</a> › <a href="/drops/">드롭 찾기</a> › {e(reg)} › {e(name)}</p>'
+            f'<h1 class="gt" style="font-size:24px;margin:0 0 6px">{e(name)} 몬스터 · 드롭</h1>'
+            f'<p><b>{e(reg)}</b> · {kt} · {lvs} · 몬스터 {len(ms)}종</p>'
+            + f'<h2>몬스터 {len(ms)}종</h2>' + tbl(['몬스터', '레벨', '경험치', '공통 외 추가 드롭'], mrows)
+            + (f'<h2>여기 몬스터 전부에서 나오는 것 {len(comL)}종</h2><p>' + ' · '.join(f'{e(IT[i][0])}<small class="note">({e(IT[i][1])})</small>' for i in comL) + '</p>' if comL else '')
+            + (f'<h2>차원에서 추가로</h2><p>' + ' · '.join(e(IT[i][0]) for i in sorted(comD) if i < len(IT)) + '</p>' if comD else '')
+            + '<p class="act"><a href="/hunt/">⚔️ 레벨별 사냥터 경험치 비교 →</a>　<a href="/map/">🗺 월드맵 →</a></p>'
+            + (f'<p class="note" style="margin:8px 0 4px">{e(reg)}의 다른 곳</p><div class="rel">' + ''.join(f'<a href="{e(quote(gpath(x)))}">{e(x[0])}</a>' for x in same) + '</div>' if same else '') + '</div>')
+    faq = [{"@type": "Question", "name": f'템빨 {name} 몇 레벨 사냥터?', "acceptedAnswer": {"@type": "Answer", "text": f'{reg} {kt}, 몬스터 {lvs}'}}]
+    if top: faq.append({"@type": "Question", "name": f'{name} 드롭템은?', "acceptedAnswer": {"@type": "Answer", "text": ', '.join(f'{x[0]}({x[1]})' for x in top[:8])}})
+    page('drops', DA, gpath(g), title, desc, card, [crumbs([('대장간노트', '/'), ('드롭 찾기', '/drops/'), (name, gpath(g))]), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}],
+         'window.DROPG=' + json.dumps(name, ensure_ascii=False))
+    gp.append((name, gpath(g)))
+p = os.path.join(OUT, 'drops', 'index.html'); s = open(p, encoding='utf-8').read()
+if 'aria-label="사냥터 페이지"' not in s:
+    blk = '<nav class="hqs" aria-label="사냥터 페이지" style="padding:10px 14px"><div class="rel">' + ''.join(f'<a href="{e(quote(u))}">📍 {e(n)}</a>' for n, u in gp) + '</div></nav>'
+    s = s.replace('<nav class="hqs" aria-label="세부 페이지"', blk + '<nav class="hqs" aria-label="세부 페이지"', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+t = open(sm, encoding='utf-8').read()
+add = ''.join(f'  <url><loc>{BASE + quote(u)}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>0.5</priority></url>\n' for _, u in gp if f'<loc>{BASE + quote(u)}</loc>' not in t)
+t = t.replace('</urlset>', add + '</urlset>'); open(sm, 'w', encoding='utf-8').write(t)
+print('ground pages:', len(gp))
