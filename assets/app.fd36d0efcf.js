@@ -2144,7 +2144,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vidb');if(!b)re
  function ipop(n){const gs=gwith(n);const bs=(DR.bosses||[]).filter(b=>[...(b[6]||[]),...(b[7]||[])].some(i=>itn(i)[0]===n)).map(b=>b[0]);
   return `<h4>🔎 ${esc(n)}</h4><p class="small" style="margin:0 0 6px">나오는 사냥터 <b>${gs.length}곳</b> — 지도에 노랗게 표시했어요${bs.length?`<br>보스 ${bs.length}: ${bs.slice(0,8).map(esc).join(' · ')}${bs.length>8?' 외 '+(bs.length-8):''}`:''}</p><div class="dl">${gs.slice(0,30).map(g=>`<span><a href="#" data-og="${esc(g)}">Lv.${(M.grounds[g]||[0,0,'?'])[2]} ${esc(g)}</a></span>`).join('')}</div><div class="acts"><a href="/drops/" data-drq="${esc(n)}">드롭 찾기에서 보기 →</a></div>`}
  const gwith=n=>{const ix=DR.items.map((t,i)=>t[0]===n?i:-1).filter(i=>i>=0);return (DR.grounds||[]).filter(g=>M.grounds[g[0]]&&g[3].some(m=>[...(m[2]||[]),...(m[3]||[])].some(i=>ix.includes(i)))).map(g=>g[0]).sort((a,b)=>M.grounds[a][2]-M.grounds[b][2])};
- function open(o,keep){sel=o;PI.querySelectorAll('.rp.sel').forEach(b=>b.classList.remove('sel'));let h='',r=o.r;
+ function open(o,keep){if(!M||!RJ){boot1().then(()=>{if(M&&RJ)open(o,keep)});return}sel=o;PI.querySelectorAll('.rp.sel').forEach(b=>b.classList.remove('sel'));let h='',r=o.r;
   if(o.t==='g'||o.t==='b'||o.t==='i'){if(!DR){ldr().then(()=>{if(sel===o)open(o,1)});POP.innerHTML='<p class="small mute" style="margin:0">불러오는 중…</p>';POP.hidden=false;return}h=o.t==='g'?gpop(o.n):o.t==='b'?bpop(M.bosses[o.k]):ipop(o.n);if(o.t==='g'){const b=PI.querySelector(`.rp.g[data-g="${CSS.escape(o.n)}"]`);if(b)b.classList.add('sel')}}
   else if(o.t==='c'){const j=o.j,ok=tnCube.has(r,j),d=String(CUBE[r][j]||'').replace(/<[^>]+>/g,'');const b=PI.querySelector(`.rp.c[data-r="${CSS.escape(r)}"][data-j="${j}"]`);if(b)b.classList.add('sel');
    h=`<h4>📦 ${esc(r)} 데이터 큐브 ${j+1}</h4><p>${esc(d)}</p><div class="acts"><button type="button" class="tg${ok?' on':''}" data-tc="1">${ok?'✓ 찾음':'찾았어요 ✓'}</button>${window.cubeVid?cubeVid(r,j):''}</div>`}
@@ -2177,7 +2177,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vidb');if(!b)re
  if(isPip){document.documentElement.classList.add('pip');const W=document.getElementById('rmWrap');document.body.prepend(W);[...document.body.children].forEach(c=>{if(c!==W&&!/^(SCRIPT|STYLE|LINK|svg)$/i.test(c.tagName))c.style.display='none'});if(PB)PB.remove()}
  else if(PB)PB.onclick=async()=>{const u='/map/?pip=1';try{if(window.documentPictureInPicture){const w=await documentPictureInPicture.requestWindow({width:480,height:560});w.document.body.style.margin='0';const f=w.document.createElement('iframe');f.src=u;f.style.cssText='border:0;width:100vw;height:100vh;display:block';w.document.body.append(f);return}}catch(e){}window.open(u,'tnpip','width=480,height=600')};
  window.addEventListener('storage',e=>{if(M&&(e.key==='tn_cube'||e.key==='tn_hq'))try{pins()}catch(x){}});
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();boot()}},{rootMargin:'600px'});io.observe(V)}else boot();
+ let bootP=null;const boot1=()=>bootP||(bootP=boot().then(()=>{if(!RJ)return fetch('/data/region.json').then(r=>r.json()).then(j=>{RJ=j}).catch(()=>{})}));
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();boot1()}},{rootMargin:'600px'});io.observe(V)}else boot1();
 })();
 // ---------- 큐브 체크 그리드 ----------
 (function(){const G=document.getElementById('cbGrid');if(!G||typeof CUBE==='undefined')return;let F='all';
