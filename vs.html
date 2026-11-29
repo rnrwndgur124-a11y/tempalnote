@@ -41,8 +41,10 @@
 .keyb{margin:0 0 12px;padding:12px 14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;font-size:14.5px;color:#713F12}
 .keyb input{width:min(420px,100%);border:1px solid #FCD34D;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;margin:8px 8px 0 0;background:#fff}
 .warn{margin:10px 0 0;font-size:13.5px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:8px 12px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px}
-.col{background:#fff;border:1px solid var(--ln);border-radius:20px;display:flex;flex-direction:column;min-height:240px;overflow:hidden;transition:.2s}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.lower{max-width:860px;margin:22px auto 0;text-align:center;padding-top:18px;border-top:1px dashed #DCDFEA}.lower .tabs{justify-content:center}.lower .pick{justify-content:center;margin-top:10px}
+.col.idle .cb{display:flex;align-items:center;justify-content:center}.col.idle .cb .st{margin:0}
+.col{background:#fff;border:1px solid var(--ln);border-radius:20px;display:flex;flex-direction:column;min-height:200px;overflow:hidden;transition:.2s}
 .col.win{border-color:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.25),0 18px 40px rgba(245,158,11,.18)}
 .ch{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--ln)}
 .ch i{width:12px;height:12px;border-radius:50%;flex:none}
@@ -74,22 +76,22 @@
 .faq{margin-top:36px}.faq h2{font-size:24px;letter-spacing:-.6px;margin:0 0 12px}
 .faq details{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px 18px;margin:0 0 10px}.faq summary{font-weight:700;cursor:pointer}.faq details p{margin:8px 0 0;color:var(--sub);font-size:15.5px}
 .hero5{max-width:860px;margin:0 auto;text-align:center}
-.hero5 h1{font-size:40px;letter-spacing:-1.5px;line-height:1.25;margin:8px 0 6px;font-weight:800}
+.hero5 .vh{font-size:40px;letter-spacing:-1.5px;line-height:1.25;margin:8px 0 6px;font-weight:800}
 .hero5 .sub{color:var(--sub);font-size:16.5px;margin:0 0 16px}
-.hero5 .tabs{justify-content:center}.hero5 .tabs button{padding:7px 14px;font-size:14.5px;border-radius:99px}
+.lower .tabs button{padding:7px 14px;font-size:14.5px;border-radius:99px}
 .ask{text-align:left}
 .sbox{display:flex;gap:8px;align-items:flex-end}
 .sbox textarea{flex:1;min-height:58px!important;border-radius:16px!important}
 .sbox .btn{padding:16px 22px;font-size:17px;border-radius:16px;flex:none}
-.hero5 .pick{justify-content:center;margin:14px 0 0}.hero5 .pick label{font-size:14px;padding:6px 12px 6px 9px}
+.lower .pick label{font-size:14px;padding:6px 12px 6px 9px}
 .hero5 .acct{margin:12px auto 0;justify-content:center;flex-wrap:wrap;border:0;box-shadow:none;background:none;padding:0;font-size:14px;color:var(--sub)}
 .hero5 .acct small{display:inline;font-size:13.5px}
 .lk{border:0;background:none;color:var(--brand);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;padding:4px 6px}
-.more{display:inline-block;text-align:left}.more summary{cursor:pointer;font-weight:700;color:#3A4058;font-size:14px;list-style:none;padding:4px 8px;border-radius:10px}.more summary::-webkit-details-marker{display:none}.more[open] summary{background:var(--bg2)}
-.more[open]{display:block;width:100%}.more .row{justify-content:center;margin:10px auto 0;background:var(--bg2);border-radius:16px;padding:12px 14px;gap:8px 16px}
+.acct .more{display:inline-block;text-align:left;margin-top:0}.acct .more summary{cursor:pointer;font-weight:700;color:#3A4058;font-size:14px;list-style:none;padding:4px 8px;border-radius:10px}.more summary::-webkit-details-marker{display:none}.acct .more[open] summary{background:var(--bg2)}
+.acct .more[open]{display:block;width:100%}.acct .more .row{justify-content:center;margin:10px auto 0;background:var(--bg2);border-radius:16px;padding:12px 14px;gap:8px 16px}
 .how{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .how div{background:#fff;border:1px dashed #D5D8E6;border-radius:18px;padding:20px;text-align:center;color:var(--sub);font-size:15px}.how b{display:block;font-size:30px;margin-bottom:6px}
-@media(max-width:760px){.hero5 h1{font-size:27px}.hero5 .sub{font-size:14.5px;margin-bottom:12px}.sbox .btn{padding:14px 14px}.how{grid-template-columns:1fr;flex:1 0 100%}.hero5 .tabs{justify-content:flex-start}.ex{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.ex button{flex:none}}
+@media(max-width:760px){.hero5 .vh{font-size:27px}.hero5 .sub{font-size:14.5px;margin-bottom:12px}.sbox .btn{padding:14px 14px}.how{grid-template-columns:1fr;flex:1 0 100%}.lower .tabs{justify-content:flex-start}.ex{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.ex button{flex:none}}
 .note{margin-top:14px;font-size:13px;color:var(--mut)}
 .qq{margin:14px 0 10px;padding:8px 12px;border-radius:12px;background:var(--brandbg);color:var(--brand);font-weight:700;font-size:14.5px}
 .swh[hidden]{display:none!important}.swh{display:none;margin:12px 0 -6px;font-size:13px;color:var(--mut);text-align:center}
@@ -99,20 +101,22 @@
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/logo.svg" alt=""><span>AI만렙</span></a><nav><a href="/learn/">AI 강의</a><a href="/news/">AI 뉴스</a><a href="/tools/">AI 도구</a><a href="/vs/" class="on">AI 대결</a><a href="/words/">AI 용어 사전</a><a href="/#chat">AI 채팅</a></nav></div></header>
 <main class="vs"><div class="wrap">
 <div class="hero5">
- <h1>AI 5개한테 <span class="grad">한 번에</span> 물어보세요</h1>
+ <h1 class="vh">AI 5개한테 <span class="grad">한 번에</span> 물어보세요</h1>
  <p class="sub">ChatGPT · Claude · Gemini · Grok · DeepSeek가 동시에 답하고, 더 나은 답에 투표해요</p>
- <div class="tabs" id="tabs"></div>
+ 
  <div class="ask" id="ask">
   <div class="keyb" id="keyb" hidden>🎵 <b>노래는 내 Google 키로 만들어요.</b> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 키를 무료로 받아 붙여넣으세요. 키는 이 브라우저 안에서만 쓰여요.<br><input id="gkey" type="password" autocomplete="off" placeholder="Google(Gemini) 키 붙여넣기"><label class="opt" style="display:inline-flex"><input type="checkbox" id="gsave"> 이 브라우저에 기억</label></div>
   <div class="sbox"><textarea id="q" rows="2" maxlength="3000"></textarea><button class="btn" id="go">⚔️ 묻기</button></div>
   <div class="ex" id="ex"></div>
  </div>
- <div class="pick" id="pick"></div>
+ 
+ 
+ 
  <div class="acct" id="acct"><span><b id="who">로그인 전</b> · <small id="quota">구글 계정으로 1초 로그인 · 이용료 0원</small></span><button class="lk" id="login">로그인</button><details class="more"><summary>⚙️ 설정</summary><div class="row" id="opts"></div></details></div>
- <div class="warn" id="warn" hidden></div>
 </div>
 <div class="bar2"><button class="btn gh" id="stop" hidden>멈추기</button><button class="btn gh" id="card" hidden>📸 결과 카드 저장</button><span class="msg" id="msg"></span></div>
 <div class="swh" id="swh" hidden>← 옆으로 넘겨서 AI끼리 비교하세요 →</div><div class="cols" id="cols"></div>
+<div class="lower"><div class="tabs" id="tabs"></div><div class="pick" id="pick"></div><div class="warn" id="warn" hidden></div></div>
 
 <div class="board">
  <div class="bd"><h2>🏆 내 승부 기록</h2><p id="bdsub">투표할 때마다 쌓여요. 이 브라우저에만 저장됩니다.</p><div id="score"></div><div class="row"><button class="btn gh" id="share">결과 문장 복사</button><button class="btn gh" id="reset">기록 지우기</button><span class="msg" id="smsg" style="font-size:13.5px;color:var(--mut)"></span></div></div>
@@ -153,7 +157,7 @@ const T={
    {k:'gemini',n:'Gemini',co:'Google',c:'#4285F4',re:/gemini/i,fp:/^(gemini|google)$/i,cheap:['gemini-4-hydrogen','gemini-3.5-flash-lite'],top:['gemini-4-carbon','gemini-4-argon']},
    {k:'grok',n:'Grok',co:'xAI',c:'#111827',re:/grok/i,fp:/^(xai|x-ai)$/i,cheap:['grok-4.20-0309-non-reasoning','grok-4.6'],top:['grok-4.7']},
    {k:'deepseek',n:'DeepSeek',co:'DeepSeek',c:'#4D6BFE',re:/deepseek/i,fp:/^deepseek$/i,cheap:['deepseek-flash'],top:['deepseek-v4-pro']}],
-  on:['gpt','claude','gemini']},
+  on:['gpt','claude','gemini','grok','deepseek']},
  img:{n:'이미지',s:'5개',ph:'그리고 싶은 장면을 적어 주세요',
   ex:['비 오는 밤 서울 골목을 걷는 고양이, 실사','만렙 찍은 용사가 왕관 쓰고 웃는 모습, 3D 캐릭터','한국 분식집 메뉴판 포스터, 떡볶이·김밥','우주 정거장에서 라면 먹는 우주비행사'],
   items:[
@@ -191,7 +195,7 @@ const T={
 const ORDER=['chat','img','vid','tts','song'];
 const GO={chat:'묻기',img:'그리기',vid:'만들기',tts:'읽기',song:'작곡'};
 let tab=ls('vs_tab');if(!T[tab])tab='chat';
-const st={};ORDER.forEach(t=>{let on=null;try{on=JSON.parse(ls('vs_on_'+t)||'null')}catch(e){}st[t]={on:Array.isArray(on)&&on.length?on:T[t].on.slice(),q:'',sel:{},round:null}});
+const st={};ORDER.forEach(t=>{let on=null;try{on=JSON.parse(ls('vs_on2_'+t)||'null')}catch(e){}st[t]={on:Array.isArray(on)&&on.length?on:T[t].on.slice(),q:'',sel:{},round:null}});
 let opts={blind:ls('vs_blind')==='1',short:ls('vs_short')!=='0',tier:ls('vs_tier')||'cheap',test:ls('vs_test')==='1',ar:ls('vs_ar')||'1:1'};
 let REC={};try{REC=JSON.parse(ls('vs_rec')||'{}')||{}}catch(e){REC={}}
 let HIST=[];try{HIST=JSON.parse(ls('vs_hist')||'[]')||[]}catch(e){HIST=[]}
@@ -232,7 +236,7 @@ function renderTabs(){
 function renderPick(){
  const s=st[tab];
  $('#pick').innerHTML=T[tab].items.map(it=>`<label class="${s.on.includes(it.k)?'':'off'}"><input type="checkbox" data-k="${it.k}" ${s.on.includes(it.k)?'checked':''}><i style="background:${it.c}"></i>${esc(it.n)}</label>`).join('');
- $('#pick').querySelectorAll('input').forEach(c=>c.onchange=()=>{if(running){c.checked=!c.checked;return}const k=c.dataset.k;if(c.checked){if(!s.on.includes(k))s.on.push(k)}else{if(s.on.length<=1){c.checked=true;flash('하나는 켜 둬야 해요');return}s.on=s.on.filter(x=>x!==k)}s.on.sort((a,b)=>T[tab].items.findIndex(i=>i.k===a)-T[tab].items.findIndex(i=>i.k===b));lset('vs_on_'+tab,JSON.stringify(s.on));renderPick();renderCols();updWarn()});
+ $('#pick').querySelectorAll('input').forEach(c=>c.onchange=()=>{if(running){c.checked=!c.checked;return}const k=c.dataset.k;if(c.checked){if(!s.on.includes(k))s.on.push(k)}else{if(s.on.length<=1){c.checked=true;flash('하나는 켜 둬야 해요');return}s.on=s.on.filter(x=>x!==k)}s.on.sort((a,b)=>T[tab].items.findIndex(i=>i.k===a)-T[tab].items.findIndex(i=>i.k===b));lset('vs_on2_'+tab,JSON.stringify(s.on));renderPick();renderCols();updWarn()});
 }
 function renderOpts(){
  const o=[];
@@ -264,7 +268,7 @@ function renderCols(keep){
  const ks=r?r.keys:s.on.slice();
  if(!r||!keep)order=ks.slice();
  const blind=!!(r&&r.blind);
- if(!r){$('#cols').innerHTML='<div class="how"><div><b>✍️</b>질문을 쓰고 '+esc(GO[tab])+'를 누르면</div><div><b>⚡</b>켜 둔 AI '+s.on.length+'개가 동시에 답해요</div><div><b>🏆</b>제일 나은 답에 투표하면 승부 기록이 쌓여요</div></div>';$('#swh').hidden=true;return}
+ if(!r){$('#swh').hidden=s.on.length<2;$('#cols').innerHTML=s.on.map(k=>{const it=item(tab,k);return `<div class="col idle" data-k="${k}"><div class="ch"><i style="background:${it.c}"></i><div><b>${esc(it.n)}</b><small>${esc(it.co)}</small></div></div><div class="cb"><div class="st">${tab==='chat'?'질문하면 여기서 바로 답해요':tab==='img'?'여기에 그림이 나와요':tab==='vid'?'여기에 영상이 나와요':tab==='tts'?'여기서 목소리가 나와요':'여기에 노래가 나와요'}</div></div></div>`}).join('');return}
  $('#swh').hidden=false;
  $('#cols').innerHTML=(r?r.order:order).map((k,i)=>{const it=item(tab,k);const hide=blind&&!(r&&r.voted);
   let sel='';
@@ -433,18 +437,18 @@ function act(a,k){const r=st[tab].round;if(!r)return;
    HIST.unshift({t:tab,q:r.q.slice(0,80),w:k,n:r.keys,b:r.blind?1:0,d:Date.now()});HIST=HIST.slice(0,30);lset('vs_hist',JSON.stringify(HIST))}
   renderCols(true);renderScore();$('#card').hidden=false;const it=item(tab,k);$('#msg').textContent=(r.blind?'정체 공개! ':'')+it.n+' 승리 🏆'+(r.test?' (연습 모드라 기록엔 안 남아요)':'');
  }}
-function renderScore(){
+function renderScore(){if(!$('#score'))return;
  const rec=REC[tab]||{},its=T[tab].items,tot=its.reduce((a,i)=>a+(rec[i.k]||0),0);
  $('#bdsub').textContent=T[tab].n+' 대결 '+tot+'판 · 투표할 때마다 쌓여요. 이 브라우저에만 저장됩니다.';
  const mx=Math.max(1,...its.map(i=>rec[i.k]||0));
  $('#score').innerHTML=its.slice().sort((a,b)=>(rec[b.k]||0)-(rec[a.k]||0)).map(i=>`<div class="sc"><b>${esc(i.n)}</b><div class="tr"><i style="width:${(rec[i.k]||0)/mx*100}%;background:${i.c}"></i></div><em>${rec[i.k]||0}승</em></div>`).join('');
  $('#hist').innerHTML=HIST.length?HIST.map(h=>{const it=item(h.t,h.w);return `<div><b>${esc(T[h.t]?T[h.t].n:'')} · ${esc(it?it.n:h.w)} 승</b>${h.b?' <small>(블라인드)</small>':''}<br><small>${esc(h.q)} · ${new Date(h.d).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></div>`}).join(''):'<div style="color:var(--mut)">아직 대결 기록이 없어요.</div>';
 }
-$('#share').onclick=()=>{const rec=REC[tab]||{},its=T[tab].items.slice().sort((a,b)=>(rec[b.k]||0)-(rec[a.k]||0));const tot=its.reduce((a,i)=>a+(rec[i.k]||0),0);
+if($('#share'))$('#share').onclick=()=>{const rec=REC[tab]||{},its=T[tab].items.slice().sort((a,b)=>(rec[b.k]||0)-(rec[a.k]||0));const tot=its.reduce((a,i)=>a+(rec[i.k]||0),0);
  if(!tot){$('#smsg').textContent='먼저 투표해 주세요';return}
  const t='AI 대결 · '+T[tab].n+' '+tot+'판 결과: '+its.filter(i=>rec[i.k]).map(i=>i.n+' '+rec[i.k]+'승').join(', ')+' → aimanleb.com/vs/';
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('#smsg').textContent='복사했어요'})};
-let rs=0;$('#reset').onclick=()=>{if(!rs){rs=1;$('#reset').textContent='한 번 더 누르면 지워져요';setTimeout(()=>{rs=0;$('#reset').textContent='기록 지우기'},3000);return}rs=0;delete REC[tab];HIST=HIST.filter(h=>h.t!==tab);lset('vs_rec',JSON.stringify(REC));lset('vs_hist',JSON.stringify(HIST));$('#reset').textContent='기록 지우기';renderScore();$('#smsg').textContent='지웠어요'};
+let rs=0;if($('#reset'))$('#reset').onclick=()=>{if(!rs){rs=1;$('#reset').textContent='한 번 더 누르면 지워져요';setTimeout(()=>{rs=0;$('#reset').textContent='기록 지우기'},3000);return}rs=0;delete REC[tab];HIST=HIST.filter(h=>h.t!==tab);lset('vs_rec',JSON.stringify(REC));lset('vs_hist',JSON.stringify(HIST));$('#reset').textContent='기록 지우기';renderScore();$('#smsg').textContent='지웠어요'};
 async function drawCard(){
  const r=st[tab].round;if(!r||!r.voted)return;try{await document.fonts.ready}catch(e){}
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
