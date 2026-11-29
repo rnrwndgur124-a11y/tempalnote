@@ -69,7 +69,7 @@ for q in QS:
         used[k] = 1
     paths[id(q)] = f'/hidden/{slug(q[0])}/{s}/'
 
-CSS = ('<style>.hqs{border:1px solid var(--gold);border-radius:16px;background:#0d1626;padding:16px 16px 12px;margin:0 0 16px}'
+CSS = ('<style>.hqs ol.stp{margin:4px 0 2px;padding-left:20px;font-size:13.5px}.hqs ol.stp li{margin:1px 0}.hqs{border:1px solid var(--gold);border-radius:16px;background:#0d1626;padding:16px 16px 12px;margin:0 0 16px}'
        '.hqs h2{margin:0 0 6px;font-size:21px}.hqs .bc{font-size:12.5px;color:var(--mute);margin:0 0 8px}.hqs .bc a{color:inherit}'
        '.hqs .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hqs .meta span{font-size:12.5px;padding:3px 9px;border-radius:10px;background:#ffffff10}'
        '.hqs ol{margin:0 0 8px;padding-left:20px}.hqs ol li{margin:0 0 10px;line-height:1.65}.hqs ol b{font-size:15px}'
@@ -101,6 +101,12 @@ def crumbs(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + quote(u)} for i, (n, u) in enumerate(items)]}
 
 
+def MODE(m):
+    a = {'o': '원래 차원에서 진행', 'a': '어느 차원에서든 진행', 'd': '다른 차원에서 진행(차원 이동 뒤)'}.get((m or ' ')[0], '')
+    b = {'t': '퀘스트 추적창에서 완료', 'z': '목표를 채우면 자동 완료'}.get((m or '  ')[1:2], '')
+    return ' · '.join(x for x in (a, b) if x)
+
+
 urls = []
 for rg, qs in by_region.items():
     rpath = f'/hidden/{slug(rg)}/'
@@ -119,14 +125,16 @@ for rg, qs in by_region.items():
             cs = conds(st[2]); sp = st[3]
             li += (f'<li><b>{e(st[0])}</b><br>시작: {e(sp[0])}' + (f' — {e(sp[1])}' if sp[1] else '')
                    + (f'<br>조건: {e(" · ".join(cs))}' if cs else '')
+                   + (('<br><b>진행 순서</b><ol class="stp">' + ''.join(f'<li>{e(x[0])}' + (f' <small class="mute">— {e(x[1])}</small>' if len(x) > 1 and x[1] else '') + '</li>' for x in st[5]) + '</ol>') if len(st) > 5 and st[5] else '')
+                   + (f'<br><small class="mute">⚙ {MODE(st[6])}</small>' if len(st) > 6 and st[6] else '')
                    + (f'<br><span class="rw">보상: {e(reward(st[4]))}</span>' if reward(st[4]) else '') + '</li>')
         rel = [x for x in qs if x is not q][:14]
         relh = ''.join(f'<a href="{e(quote(paths[id(x)]))}">{e(x[1])}</a>' for x in rel)
         when = mq(mreq) + ' 이후' if mreq else '처음부터'
-        title = f'템빨 히든퀘스트 「{name}」 — {rg} 시작 위치 · 조건 · 보상'
+        title = f'템빨 히든퀘스트 「{name}」 — {rg} 시작 위치 · 조건 · 진행 순서 · 보상'
         desc = (f'템빨: 오버기어드 {rg} 히든 퀘스트 「{name}」({len(steps)}단계): {when} 열림. '
                 + (f'{start[0]}' + (f' — {start[1]}' if start[1] else '') + '에서 시작. ' if start[0] else '')
-                + f'단계별 조건과 보상(경험치 {num(tot[0])}' + (f' · 템빨 코인 {num(tot[2])}' if tot[2] else '') + ')을 정리했어요.')
+                + f'단계별 조건 · 진행 순서 · 보상(경험치 {num(tot[0])}' + (f' · 템빨 코인 {num(tot[2])}' if tot[2] else '') + ')을 정리했어요.')
         card = (f'<div class="hqs"><p class="bc"><a href="/">대장간노트</a> › <a href="/hidden/">히든 퀘스트</a> › <a href="{e(quote(rpath))}">{e(rg)}</a></p>'
                 f'<h1 class="gt" style="font-size:24px;margin:0 0 6px">「{e(name)}」 히든 퀘스트</h1>'
                 f'<div class="meta"><span>📍 {e(rg)}</span><span>🔓 {e(when)}</span><span>{len(steps)}단계</span>'
@@ -137,17 +145,22 @@ for rg, qs in by_region.items():
                 + '<p class="small mute" style="margin:10px 0 0">아래에서 내 메인 퀘스트 진행을 넣으면 지금 할 수 있는 히든 퀘스트만 골라 볼 수 있어요. 깬 퀘스트는 체크하면 이 기기에 저장돼요.</p></div>')
         ld = [crumbs([('대장간노트', '/'), ('히든 퀘스트', '/hidden/'), (rg, rpath), (name, path)]),
               {"@context": "https://schema.org", "@type": "HowTo", "name": f'템빨 히든 퀘스트 「{name}」 하는 법', "description": desc,
-               "step": [{"@type": "HowToStep", "name": st[0], "text": (st[3][0] + (' — ' + st[3][1] if st[3][1] else '') + (' / 조건: ' + ' · '.join(conds(st[2])) if st[2] else ''))} for st in steps]}]
+               "step": [{"@type": "HowToStep", "name": st[0], "text": (st[3][0] + (' — ' + st[3][1] if st[3][1] else '') + (' / 조건: ' + ' · '.join(conds(st[2])) if st[2] else '') + (' / 진행: ' + ' → '.join(x[0] for x in st[5]) if len(st) > 5 and st[5] else ''))} for st in steps]}]
         urls.append(page(path, title, desc, card, ld))
     # 지역 페이지
     rows = ''.join(f'<li><a href="{e(quote(paths[id(q)]))}"><b>{e(q[1])}</b></a> <small class="mute">· {e(mq(q[2]) + " 이후" if q[2] else "처음부터")} · {len(q[4])}단계'
                    + (f' · 시작 {e(q[4][0][3][0])}' if q[4] and q[4][0][3][0] else '') + '</small></li>' for q in qs)
     cl = ''.join(f'<li>{i + 1}. {re.sub(r"<[^>]+>", "", c)}</li>' for i, c in enumerate(cubes))
+    rt = [sum((st[4][i] or 0) for q in qs for st in q[4]) for i in range(4)]
+    nst = sum(len(st[5]) for q in qs for st in q[4] if len(st) > 5 and st[5])
+    ndim = sum(1 for q in qs for st in q[4] if len(st) > 6 and (st[6] or ' ')[0] == 'd')
+    rsum = (f'<p class="small" style="margin:4px 0 10px">{e(rg)} 히든을 전부 깨면 <b>경험치 {num(rt[0])}</b> · 골드 {num(rt[1])}' + (f' · <b>템빨 코인 {num(rt[2])}</b>' if rt[2] else '') + (f' · 탐험의 증표 {rt[3]}' if rt[3] else '')
+            + f'. 진행 순서 {nst}개를 단계마다 적었어요' + (f' · 다른 차원에서만 되는 퀘스트 {ndim}개' if ndim else '') + '.</p>')
     title = f'템빨 {rg} 히든퀘스트 {len(qs)}개' + (' · 데이터 큐브 5곳 위치' if cubes else '') + ' — 시작 위치 · 보상'
     desc = f'템빨: 오버기어드 {rg} 히든 퀘스트 {len(qs)}개를 열리는 순서대로 정리' + (f'하고, {rg} 데이터 큐브 {len(cubes)}곳이 어느 사냥터에 있는지 월드맵과 함께 보여 줘요.' if cubes else '했어요.')
     card = (f'<div class="hqs"><p class="bc"><a href="/">대장간노트</a> › <a href="/hidden/">히든 퀘스트</a> › {e(rg)}</p>'
             f'<h1 class="gt" style="font-size:24px;margin:0 0 6px">{e(rg)} 히든 퀘스트 {len(qs)}개' + (' · 데이터 큐브' if cubes else '') + '</h1>'
-            f'<ol style="list-style:none;padding-left:0">{rows}</ol>'
+            + rsum + f'<ol style="list-style:none;padding-left:0">{rows}</ol>'
             + (f'<h3 style="margin:12px 0 6px;font-size:16px">📦 {e(rg)} 데이터 큐브 {len(cubes)}곳</h3><ul style="margin:0 0 8px;padding-left:18px">{cl}</ul>' if cubes else '')
             + f'<div class="act"><a href="/map/?r={e(quote(rg))}">🗺 월드맵에서 {e(rg)} 보기 (큐브 · 히든 위치 체크) →</a><a href="/archive/">탐사 · 아카이브 →</a></div></div>')
     ld = [crumbs([('대장간노트', '/'), ('히든 퀘스트', '/hidden/'), (rg, rpath)]),
