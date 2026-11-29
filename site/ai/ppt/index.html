@@ -517,6 +517,7 @@ const gk=ls('vs_gkey');if(gk){$('#gkey').value=gk;$('#gsave').checked=true}
 const PR=window.PRESET||null;
 if(PR){try{if(PR.t&&T[PR.t])tab=PR.t;if(PR.ex)T[tab].ex=PR.ex;if(PR.ph)T[tab].ph=PR.ph;if(PR.ai){const a=PR.ai.filter(k=>item(tab,k));if(a.length)st[tab].on=a}}catch(e){}}
 function buildForm(){const box=$('#pform');if(!box||!PR||!PR.form)return;
+ $('.sbox').hidden=true;$('.exr').hidden=true;
  box.innerHTML='<div class="pf">'+PR.form.map(f=>{const id='pf_'+f.k;let inp;
   if(f.type==='select')inp=`<select class="sel" id="${id}">${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
   else if(f.type==='textarea')inp=`<textarea id="${id}" rows="4" placeholder="${esc(f.ph||'')}"></textarea>`;
@@ -524,6 +525,7 @@ function buildForm(){const box=$('#pform');if(!box||!PR||!PR.form)return;
   return `<label class="${f.type==='textarea'?'wide':''}"><span>${esc(f.label)}</span>${inp}</label>`}).join('')+`<button class="btn" id="pfgo">${esc(PR.btn||'⚔️ AI들에게 물어보기')}</button></div>`;
  $('#pfgo').onclick=()=>{const v={};let miss='';PR.form.forEach(f=>{const e=document.getElementById('pf_'+f.k);v[f.k]=(e&&e.value||'').trim();if(f.req&&!v[f.k]&&!miss)miss=f.label});
   if(miss){flash(miss+' 칸을 채워 주세요');return}
+  $('.sbox').hidden=false;
   $('#q').value=PR.tpl.replace(/\{(\w+)\}/g,(m,k)=>v[k]||'모름');$('#q').dispatchEvent(new Event('input'));$('#go').click()}}
 let Q0='';try{const u=new URLSearchParams(location.search);const qt=u.get('t');if(qt&&T[qt]){tab=qt}Q0=(u.get('q')||'').trim().slice(0,3000);if(Q0)st[tab].q=Q0;const ai=(u.get('ai')||'').split(',').filter(k=>item(tab,k));if(ai.length)st[tab].on=ai}catch(e){}
 render();buildForm();
