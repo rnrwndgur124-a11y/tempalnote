@@ -189,6 +189,8 @@ def class_pages():
         links = ''
         if fr: links += f'<p>짝 에픽 (스킬 3개 계승): {link(fr)}</p>'
         if up: links += f'<p>상위 유니크: {link(up)}</p>'
+        if c.get('vsrc'):
+            v = c['vsrc']; links += f'<p class="note">스킬 · 능력치 출처: <a href="https://www.youtube.com/watch?v={v[0]}&amp;t={v[1]}s" target="_blank" rel="noopener">{e(v[2])} 방송 영상 ({v[1]//3600}:{v[1]%3600//60:02d}:{v[1]%60:02d})</a>에서 확인한 게임 화면</p>'
         role = c.get('role') or ''
         if role.startswith('상위 유니크'): role = ''
         # 설명문
