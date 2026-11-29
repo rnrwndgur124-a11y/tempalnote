@@ -57,7 +57,7 @@ PAGES = {
  'about':   ('사이트 소개 | 템빨 : 대장간노트', '대장간노트는 템빨: 오버기어드를 즐기는 팬이 만든 비공식 공략 · 계산기 사이트예요. 운영 원칙, 정보 출처, 업데이트 방식과 문의 방법을 소개합니다.'),
 }
 _kst = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
-PAGES['coupons'] = (f'템빨 쿠폰 — 오버기어드 쿠폰 코드 ({_kst.month}월 {_kst.day}일 확인) · 입력 방법 · 사전등록 보상 · 이벤트', PAGES['coupons'][1])
+PAGES['coupons'] = (f'템빨 쿠폰 THANKYOUSTORENO1 — 오버기어드 쿠폰 코드 ({_kst.month}월 {_kst.day}일 확인) · 입력 방법 · 사전등록 보상', '템빨 오버기어드 쿠폰 코드 THANKYOUSTORENO1(12/9까지, 강화 확정 상자 20 · 경험치 물약 6 등) 공식 확인. 게임 안 · 홈페이지 쿠폰 입력 방법(아이폰은 홈페이지), 회원 코드 찾는 법, 사전등록 보상, 웹툰 단행본 쿠폰, SOOP 드롭스.')
 PAGES['hidden'] = ('템빨 히든퀘스트(히든퀘) 156개 공략 — 시작 조건 · 위치 지도 · 보상', PAGES['hidden'][1])
 KEYS = [k for k in PAGES if k != 'home']
 

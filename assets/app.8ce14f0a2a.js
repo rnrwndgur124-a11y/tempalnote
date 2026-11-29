@@ -89,6 +89,10 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','템빨 공략 모음 28편 새로 — 쿠폰 입력 · 무과금 · 강화 확률 · 레벨업 · 소환 확률 · 서버 추천 · 보스 리젠 · 오버기어드 · 갓 핸드 · 펫 · 칭호 · 차원 · 8주 미션 등','starter'],
+ ['2026-11-29','칭호 72종마다 따로 보는 페이지 (얻는 법 · 장착 · 보유 효과 · 같은 분류 비교)','titles'],
+ ['2026-11-29','서버 생성 제한 공지 반영 (레가스 · 라우엘 · 루나 · 그리드), 쿠폰 입력 방법 공식 안내대로 수정','streamers'],
+ ['2026-11-29','새 공식 쿠폰 THANKYOUSTORENO1 (12/9까지) — 강화 확정 상자 20 등, 넣는 법 · 주의할 점','coupons'],
  ['2026-11-29','첫 화면이 가벼워졌어요 — 기능 카드 그림 1MB → 0.35MB','home'],
  ['2026-11-29','사냥터 · 던전 95곳마다 따로 보는 페이지 — 몬스터 레벨 · 경험치 · 공통 전리품 · 몬스터별 추가 드롭','drops'],
  ['2026-11-29','성장 계산기 탭 11개를 따로 보는 페이지(차원 카드 · 도안 · 왕실 무기고 · 펫 · 몬스터 도감 · 잠재력 · 스킬 강화 · 무기 개조 · 갓 핸드 · 오버기어드 슬롯 · 콘텐츠 해금)','growth'],
@@ -1274,7 +1278,7 @@ try{initScene()}catch(e){}
   draw()}
 })();
 // 쿠폰 마지막 확인 시각 (아침 업데이트 때 LASTCHK 를 바꾼다)
-const LASTCHK='2026-11-29T08:47:00+09:00';
+const LASTCHK='2026-11-29T13:40:00+09:00';
 document.querySelectorAll('.lastchk').forEach(e=>{const t=new Date(Date.parse(LASTCHK)+9*36e5),n=new Date(Date.now()+9*36e5),kd=x=>Math.floor(x/864e5),dd=kd(n)-kd(t),h=t.getUTCHours(),m=t.getUTCMinutes();e.textContent=(dd===0?'오늘':dd===1?'어제':(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일')+' '+(h<12?'오전 ':'오후 ')+((h%12)||12)+'시'+(m?' '+m+'분':'')});
 // 남은 기간 자동 계산 (한국 날짜 기준)
 document.querySelectorAll('.dleft').forEach(e=>{const kd=t=>Math.floor((t+9*36e5)/864e5),d=kd(Date.parse(e.dataset.end+'T00:00:00+09:00'))-kd(Date.now());e.textContent=d<0?'(끝남)':d===0?'(오늘 새벽 마감)':'(남은 기간 '+d+'일)';if(d<=2)e.style.color='#f3a26a'});
