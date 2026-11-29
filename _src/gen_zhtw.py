@@ -211,12 +211,12 @@ _sp = _iu.spec_from_file_location('gzt', SRC + 'gen_zhtw_tools.py'); _m = _iu.mo
 urls += _m.build_tools(globals())
 
 # 한국어 대응 페이지에 hreflang
-for ko, zh in [('weapons', '/zh-tw/classes/'), ('coupons', '/zh-tw/events/'), ('starter', '/zh-tw/')]:
-    p = os.path.join(OUT, ko, 'index.html')
+for ko, zh in [('weapons', '/zh-tw/classes/'), ('coupons', '/zh-tw/events/'), ('starter', '/zh-tw/'), ('', '/zh-tw/'), ('enhance', '/zh-tw/enhance/'), ('trade', '/zh-tw/trade/')]:
+    p = os.path.join(OUT, ko, 'index.html') if ko else os.path.join(OUT, 'index.html')
     if not os.path.exists(p): continue
     t = open(p, encoding='utf-8').read()
     if 'hreflang="zh-Hant-TW"' not in t:
-        t = t.replace('</head>', f'<link rel="alternate" hreflang="zh-Hant-TW" href="{BASE}{zh}"><link rel="alternate" hreflang="ko" href="{BASE}/{ko}/"></head>', 1)
+        t = t.replace('</head>', f'<link rel="alternate" hreflang="zh-Hant-TW" href="{BASE}{zh}"><link rel="alternate" hreflang="ko" href="{BASE}/{ko + '/' if ko else ''}"><link rel="alternate" hreflang="x-default" href="{BASE}/{ko + '/' if ko else ''}"></head>', 1)
         open(p, 'w', encoding='utf-8').write(t)
 sm = os.path.join(OUT, 'sitemap.xml'); t = open(sm, encoding='utf-8').read()
 add = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>0.7</priority></url>\n' for u in urls if f'<loc>{u}</loc>' not in t)
