@@ -98,26 +98,57 @@
 .swh[hidden]{display:none!important}.swh{display:none;margin:12px 0 -6px;font-size:13px;color:var(--mut);text-align:center}
 @media(max-width:900px){.board{grid-template-columns:1fr}}
 @media(max-width:760px){.vs{padding:20px 0 50px}.vsh h1{font-size:30px}.acct{margin-left:0;width:100%}.acct .sp{flex:1}.cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;-webkit-overflow-scrolling:touch}.col{flex:0 0 86%;scroll-snap-align:start}.cb{max-height:60vh}.swh{display:block}}
+
+/* === 정리된 화면 === */
+.hero5{max-width:900px}
+.hero5 .vh{font-size:36px}
+.ask{padding:14px;border-radius:24px}
+.seg{display:flex;gap:4px;background:var(--bg2);border-radius:14px;padding:4px;margin:0 0 12px;overflow-x:auto}
+.seg button{flex:1;min-width:max-content;border:0;background:none;border-radius:11px;padding:9px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--tx);box-shadow:0 2px 8px rgba(15,18,34,.08)}
+.sbox{align-items:stretch}
+.sbox textarea{min-height:56px!important;font-size:17px!important;padding:15px 16px!important}
+.sbox .btn{min-width:110px}
+.exr{display:flex;align-items:center;gap:6px;margin-top:10px;overflow:hidden}.exr .ex{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.exr .ex::-webkit-scrollbar{display:none}
+.exr .ex button,.exr #fol label{flex:none}
+#fol:empty{display:none}#fol label{display:inline-flex;align-items:center;gap:6px;background:var(--brandbg);color:var(--brand);font-weight:800;font-size:13.5px;border-radius:99px;padding:6px 12px;cursor:pointer;white-space:nowrap}#fol input{accent-color:var(--brand)}
+.tool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 2px 0;text-align:left}
+.tool .pick{margin:0;flex:1;justify-content:flex-start;gap:6px}
+.tool .pick label{font-size:14px;padding:6px 12px 6px 9px;gap:6px;border-radius:99px}
+.tool .pick label:before{content:'✓';font-size:12px;font-weight:900;color:var(--brand)}.tool .pick label.off:before{content:'';}
+.tr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.stat{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;margin-right:2px}.stat b{font-size:13.5px}.stat small{font-size:12px;color:var(--mut)}
+.pill{border:1px solid var(--ln);background:#fff;color:#3A4058;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:#c9cde0;background:var(--bg2)}.pill.pri{background:var(--tx);color:#fff;border-color:var(--tx)}.pill.pri:hover{background:var(--brand);border-color:var(--brand)}
+#login{background:var(--brand);color:#fff;border-color:var(--brand)}#login.out{background:#fff;color:#3A4058;border-color:var(--ln)}
+.opts{margin:10px 0 0;background:#fff;border:1px solid var(--ln);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;text-align:left}
+.opts[hidden]{display:none}
+.bar2{max-width:900px;margin:16px auto 0;display:flex;align-items:center;gap:8px;justify-content:center;min-height:38px}
+.bar2 .msg{font-weight:700;color:var(--tx);font-size:15px}
+.cf{gap:6px}.cf button,.cf a{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;color:#3A4058;cursor:pointer;text-decoration:none}
+.cf .vt{background:#F59E0B;border-color:#F59E0B;color:#fff}.cf .vt:hover{background:#D97706;border-color:#D97706}
+@media(max-width:760px){.hero5 .vh{font-size:26px}.seg button{font-size:14px;padding:8px 10px}.sbox .btn{min-width:0;padding:0 16px}.tool{flex-direction:column;align-items:stretch}.tool .pick{justify-content:center}.tr{margin:0 auto}.stat{align-items:center}}
 </style></head><body>
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/logo.svg" alt=""><span>AI만렙</span></a><nav><a href="/learn/">AI 강의</a><a href="/news/">AI 뉴스</a><a href="/tools/">AI 도구</a><a href="/vs/" class="on">AI 대결</a><a href="/words/">AI 용어 사전</a><a href="/#chat">AI 채팅</a></nav></div></header>
 <main class="vs"><div class="wrap">
 <div class="hero5">
  <h1 class="vh">AI 5개한테 <span class="grad">한 번에</span> 물어보세요</h1>
- <p class="sub">ChatGPT · Claude · Gemini · Grok · DeepSeek가 동시에 답하고, 더 나은 답에 투표해요</p>
- 
+ <p class="sub">동시에 답이 나오면, 제일 나은 답에 투표하세요</p>
  <div class="ask" id="ask">
+  <div class="seg" id="tabs" role="tablist"></div>
   <div class="keyb" id="keyb" hidden>🎵 <b>노래는 내 Google 키로 만들어요.</b> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 키를 무료로 받아 붙여넣으세요. 키는 이 브라우저 안에서만 쓰여요.<br><input id="gkey" type="password" autocomplete="off" placeholder="Google(Gemini) 키 붙여넣기"><label class="opt" style="display:inline-flex"><input type="checkbox" id="gsave"> 이 브라우저에 기억</label></div>
-  <div class="sbox"><textarea id="q" rows="2" maxlength="3000"></textarea><button class="btn" id="go">⚔️ 묻기</button></div>
-  <div class="ex" id="ex"></div>
+  <div class="sbox"><textarea id="q" rows="1" maxlength="3000" aria-label="질문"></textarea><button class="btn" id="go">⚔️ 묻기</button></div>
+  <div class="exr"><span id="fol"></span><div class="ex" id="ex"></div></div>
  </div>
- 
- 
- 
- <div class="acct" id="acct"><span><b id="who">로그인 전</b> · <small id="quota">구글 계정으로 1초 로그인 · 이용료 0원</small></span><button class="lk" id="login">로그인</button><details class="more"><summary>⚙️ 설정</summary><div class="row" id="opts"></div></details></div>
+ <div class="tool">
+  <div class="pick" id="pick" aria-label="대결할 AI 고르기"></div>
+  <div class="tr"><span class="stat"><b id="who">로그인 전</b><small id="quota">구글 계정으로 1초 로그인 · 무료</small></span><button class="pill" id="login">로그인</button><button class="pill" id="setb" aria-expanded="false">⚙️ 설정</button></div>
+ </div>
+ <div class="opts" id="opts" hidden></div>
+ <div class="warn" id="warn" hidden></div>
 </div>
-<div class="bar2"><button class="btn gh" id="stop" hidden>멈추기</button><button class="btn gh" id="card" hidden>📸 결과 카드 저장</button><span class="msg" id="msg"></span></div>
+<div class="bar2"><span class="msg" id="msg"></span><button class="pill" id="stop" hidden>■ 멈추기</button><button class="pill pri" id="card" hidden>📸 결과 카드 저장</button></div>
 <div class="swh" id="swh" hidden>← 옆으로 넘겨서 AI끼리 비교하세요 →</div><div class="cols" id="cols"></div>
-<div class="lower"><div class="tabs" id="tabs"></div><div class="pick" id="pick"></div><div class="warn" id="warn" hidden></div></div>
 
 <div class="board">
  <div class="bd"><h2>🏆 내 승부 기록</h2><p id="bdsub">투표할 때마다 쌓여요. 이 브라우저에만 저장됩니다.</p><div id="score"></div><div class="row"><button class="btn gh" id="share">결과 문장 복사</button><button class="btn gh" id="reset">기록 지우기</button><span class="msg" id="smsg" style="font-size:13.5px;color:var(--mut)"></span></div></div>
@@ -195,6 +226,7 @@ const T={
 };
 const ORDER=['chat','img','vid','tts','song'];
 const GO={chat:'묻기',img:'그리기',vid:'만들기',tts:'읽기',song:'작곡'};
+const TI={chat:'💬',img:'🖼️',vid:'🎬',tts:'🔊',song:'🎵'};
 let tab=ls('vs_tab');if(!T[tab])tab='chat';
 const st={};ORDER.forEach(t=>{let on=null;try{on=JSON.parse(ls('vs_on2_'+t)||'null')}catch(e){}st[t]={on:Array.isArray(on)&&on.length?on:T[t].on.slice(),q:'',sel:{},round:null}});
 let opts={blind:ls('vs_blind')==='1',short:ls('vs_short')!=='0',tier:ls('vs_tier')||'cheap',test:ls('vs_test')==='1',ar:ls('vs_ar')||'1:1'};
@@ -231,7 +263,7 @@ function modelOf(t,it){
 
 /* ---------- 화면 ---------- */
 function renderTabs(){
- $('#tabs').innerHTML=ORDER.map(t=>`<button data-t="${t}" class="${t===tab?'on':''}">${T[t].n}<small>${T[t].s}</small></button>`).join('');
+ $('#tabs').innerHTML=ORDER.map(t=>`<button role="tab" aria-selected="${t===tab}" data-t="${t}" class="${t===tab?'on':''}">${TI[t]} ${T[t].n}</button>`).join('');
  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(running)return;st[tab].q=$('#q').value;tab=b.dataset.t;lset('vs_tab',tab);render()});
 }
 function renderPick(){
@@ -242,7 +274,7 @@ function renderPick(){
 function renderOpts(){
  const o=[];
  o.push(`<label class="opt"><input type="checkbox" id="oblind" ${opts.blind?'checked':''}> 이름 가리고 고르기 (A·B·C로 표시)</label>`);
- if(tab==='chat'&&st.chat.round&&!st.chat.round.stopped&&!running&&Object.values(st.chat.round.res).some(x=>x.ok))o.push(`<label class="opt" style="color:var(--brand);font-weight:700"><input type="checkbox" id="ocont"> ↪ 앞 대화에 이어서 묻기${st.chat.round.turn>1?' ('+st.chat.round.turn+'번째)':''}</label>`);
+ $('#fol').innerHTML=(tab==='chat'&&st.chat.round&&!st.chat.round.stopped&&!running&&Object.values(st.chat.round.res).some(x=>x.ok))?`<label><input type="checkbox" id="ocont"> ↪ 이어서 묻기${st.chat.round.turn>1?' ('+st.chat.round.turn+'번째)':''}</label>`:'';
  if(tab==='chat'){o.push(`<label class="opt"><input type="checkbox" id="oshort" ${opts.short?'checked':''}> 짧게 답하기</label>`);o.push(`<select class="sel" id="otier"><option value="cheap" ${opts.tier==='cheap'?'selected':''}>빠른 AI (무료로 오래 써요)</option><option value="top" ${opts.tier==='top'?'selected':''}>가장 똑똑한 AI (빨리 닳아요)</option></select>`)}
  if(tab==='img')o.push(`<select class="sel" id="oar"><option value="1:1">정사각형 1:1</option><option value="16:9">가로 16:9 (유튜브)</option><option value="9:16">세로 9:16 (쇼츠)</option></select>`);
  if(tab!=='song')o.push(`<label class="opt"><input type="checkbox" id="otest" ${opts.test?'checked':''}> 체험 화면 (진짜 AI 대신 샘플)</label>`);
@@ -285,14 +317,14 @@ function renderCols(keep){
 }
 function foot(k,res){
  const r=st[tab].round;if(!r||!res)return'';let h='';
- if(res.ok&&!r.voted)h+=`<button class="vt" data-act="vote" data-k="${k}">🏆 이게 낫다</button>`;
+ if(res.ok&&!r.voted)h+=`<button class="vt" data-act="vote" data-k="${k}">🏆 이 답이 최고</button>`;
  if(res.ok&&tab==='chat')h+=`<button data-act="copy" data-k="${k}">복사</button>`;
  if(res.ok&&res.url)h+=`<a href="${esc(res.url)}" target="_blank" rel="noopener" download>저장</a>`;
  return h;
 }
-function render(){renderTabs();renderPick();renderOpts();updWarn();$('#go').textContent='⚔️ '+GO[tab];
+function render(){renderTabs();renderPick();renderOpts();updWarn();$('#go').textContent='⚔️ '+GO[tab];$('#q').style.height='';
  $('#q').placeholder=T[tab].ph;$('#q').value=st[tab].q||'';
- $('#ex').innerHTML=T[tab].ex.map(x=>`<button>${esc(x)}</button>`).join('');
+ $('#ex').innerHTML=T[tab].ex.slice(0,4).map(x=>`<button>${esc(x)}</button>`).join('');
  $('#ex').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;$('#q').focus();$('#go').click()});
  $('#keyb').hidden=tab!=='song';$('#q').maxLength=tab==='tts'?3000:4000;
  renderCols(true);renderScore();
@@ -327,8 +359,8 @@ function errMsg(e){
 async function refreshAcct(){
  const p=P();if(!p){$('#who').textContent='연결 실패';$('#quota').textContent='Puter를 불러오지 못했어요. 새로고침해 주세요.';$('#login').disabled=true;return}
  let on=false;try{on=p.auth.isSignedIn()}catch(e){}
- if(!on){$('#who').textContent='로그인 전';$('#quota').textContent='구글 계정으로 1초 로그인 · 사이트 이용료 0원';$('#login').textContent='로그인';return}
- $('#login').textContent='로그아웃';
+ if(!on){$('#who').textContent='로그인 전';$('#quota').textContent='구글 계정으로 1초 로그인 · 무료';$('#login').textContent='로그인';$('#login').classList.remove('out');return}
+ $('#login').textContent='로그아웃';$('#login').classList.add('out');
  try{const u=await p.auth.getUser();$('#who').textContent=(u&&u.username?u.username:'로그인됨')+' 님'}catch(e){$('#who').textContent='로그인됨'}
  $('#quota').textContent='이번 달 사용량 확인 중…';
  try{const m=await p.auth.getMonthlyUsage();const a=m&&(m.allowanceInfo||m.allowance_info||m);const tot=a&&(a.monthUsageAllowance??a.month_usage_allowance??a.allowance),rem=a&&(a.remaining??a.remaining_allowance);
@@ -474,6 +506,7 @@ async function drawCard(){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aimanleb-ai-battle.png';document.body.appendChild(a);a.click();a.remove();flash('결과 카드를 저장했어요');
 }
 $('#card').onclick=drawCard;
+$('#setb').onclick=()=>{const o=$('#opts');o.hidden=!o.hidden;$('#setb').setAttribute('aria-expanded',String(!o.hidden));$('#setb').classList.toggle('pri',!o.hidden)};
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('#go').click()}});
 $('#q').addEventListener('input',()=>{const q=$('#q');q.style.height='auto';q.style.height=Math.min(220,q.scrollHeight+2)+'px'});
 const gk=ls('vs_gkey');if(gk){$('#gkey').value=gk;$('#gsave').checked=true}
