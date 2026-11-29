@@ -45,6 +45,7 @@ const PAGES={
  here:{t:'지금 여기 · 지역 할 일',d:'이 지역 남은 큐브 · 히든 · 보스 한 화면',i:'i-map',b:'new'},
  faq:{t:'자주 묻는 질문',d:'쿠폰 · 튕김 · 점검 · 서버 · 비접속 모드',i:'i-guide',b:'new'},
  dungeon:{t:'던전',d:'골렘의 미궁 · 야탄 신전 · 뱀파이어 도시',i:'i-portal',b:'new'},
+ name:{t:'캐릭터명 검사기',d:'닉네임 규칙 · 후보 · 생성 가능 서버',i:'i-check',b:'new'},
  archive:{t:'탐사 · 아카이브',d:'데이터 큐브 · 히든 퀘스트 · 지역 달성도 체크리스트',i:'i-map'},
  prob:{t:'확률 총정리',d:'강화 · 축복 · 오버기어드 · 소환 · 잠재력 공식 확률',i:'i-anvil'},
  craft:{t:'제작 도감',d:'레시피 231종 · 재료 · 성공률 · 골드',i:'i-anvil'},
@@ -61,7 +62,7 @@ const PAGES={
 (()=>{try{let pv=sessionStorage.getItem('tn_prev');if(pv===null){pv=localStorage.getItem('tn_vd')||'';sessionStorage.setItem('tn_prev',pv)}window.__PREV=pv}catch(e){window.__PREV=''}})();
 (()=>{const P=window.PDATE;if(!P)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);for(const k in PAGES){if(PAGES[k].b==='new')delete PAGES[k].b;if(P[k]===td&&!PAGES[k].b)PAGES[k].b='new'}})();
 window.PAGES=PAGES;
-const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
+const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','name','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
 const link=k=>`<a href="/${k}/" data-k="${k}">${med(PAGES[k].i,'sm')}<span>${PAGES[k].t}<small>${PAGES[k].d}</small></span></a>`;
 $('#menu').innerHTML=GROUPS.map((g,gi)=>`<div class="dd" data-g="${gi}"><button type="button" aria-haspopup="true">${g.n}</button><div class="ddm">${g.k.map(link).join('')}</div></div>`).join('');
 $('#drawer').innerHTML=GROUPS.map(g=>`<h4>${g.e}</h4>${g.k.map(link).join('')}`).join('');
@@ -89,6 +90,8 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-11-29','캐릭터명 검사기 새로: 닉네임 규칙 확인 · 이름 후보 만들기 · 지금 만들 수 있는 서버 · 후보 메모','name'],
+ ['2026-11-29','공식 확인 중인 현상 추가: 데이터 큐브가 안 보일 때 재접속하면 해결 — 탐사 지도 · 아카이브에도 안내','map'],
  ['2026-11-29','방문 통계 저장 횟수 줄임 (무료 한도 초과로 보스 타이머 공유 · 랭킹이 잠깐 멈추던 문제 예방)','home'],
  ['2026-11-29','쿠폰 「✅ 썼어요」 체크 · 첫 화면 공식 소식 4개 · 사냥터 「내 사냥 기록」(시간당 경험치 % · 골드 비교)','hunt'],
  ['2026-11-29','히든 퀘스트 214단계마다 진행 순서 615개 · 진행 방식(원래/다른 차원 · 완료 방법) 추가 — 목록 · 퀘스트 페이지 · 지도 팝업 · 검색까지','hidden'],
@@ -728,6 +731,7 @@ const ST_LIVE_AT='11월 28일 저녁 6시 50분';
  $('#stChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.v;[...$('#stChips').children].forEach(x=>x.classList.toggle('on',x===b));draw()});
  $('#stQ').addEventListener('input',draw);draw()})();
 const ISSUES=[
+ ['콘텐츠','특정 위치에서 데이터 큐브가 가끔 안 보임 (11/29 등록)','확인 중','<b>캐릭터 선택 화면</b>으로 갔다가 다시 접속하면 정상으로 보여요. 곧 수정 예정 (공식 안내)'],
  ['시스템','스케줄 모드를 시작하면 가진 수량과 상관없이 「자동 구매 설정 수량 전체」 값으로 골드 부족 팝업이 떠서 진행 안 됨','확인 중','수정 전까지 <b>자동 구매 수량을 가진 골드에 맞게 줄여서</b> 쓰세요 (공식 안내)'],
  ['시스템','거래소 [거래 내역] 탭을 열면 가끔 멈추고 거래소 메뉴가 닫힘 (11/27 등록)','확인 중','<b>재접속</b>하면 거래소 · 거래 내역 정상 (공식 안내)'],
  ['시스템','거래소 판매 시 수수료가 정상 적용되지 않는 현상','27일 점검 수정','11/27 점검에서 수정됐고, 26일 0시 ~ 점검 전 거래로 <b>덜 정산된 돈은 캐릭터 우편으로 지급 완료</b> — <b>12월 3일(목) 밤 11:59</b>까지 받으세요'],
@@ -740,8 +744,9 @@ const ISSUES=[
  ['편의성','iOS 27.2 이상에서 게임 속 글자 일부가 영어로 표시','확인 중','수정 예정'],
  ['기타','일부 구글 계정 로그인 시 「액세스 차단」 팝업','해결','출시 직후 몰림 때문이었고 지금은 해소'],
 ];
-const ISSUE_AT='11월 29일 오전 8시 기준';
+const ISSUE_AT='11월 29일 오후 9시 50분 기준';
 const NEWS=[
+ ['11.29','확인 중: 데이터 큐브가 가끔 안 보이는 현상','특정 위치에서 큐브가 안 보이면 <b>캐릭터 선택 화면에 다녀오면</b> 다시 보여요. 곧 수정 예정(공식 확인 중인 현상) · <a href="/map/">탐사 지도</a>'],
  ['11.29 12:20','공식 쿠폰 THANKYOUSTORENO1 (구글 플레이 매출 1위 기념)','12월 9일(수) 밤 11:59까지 계정당 1번 — 강화 확정 상자 20 · 일반 보석 재료 확정 상자 10 · 경험치 물약 6 · 연금 확정 상자 5 · 베니스의 행운 상자 1. 안드로이드 · PC는 게임 안 환경설정 → 계정 → 쿠폰 등록, 아이폰은 홈페이지 → <a href="/coupons/">넣는 법</a>'],
  ['11.28 20:30','서버 안정화 · 대기열 완화 조치','11/28(토) 오후 8시 30분쯤 서버 안정화와 접속 대기열 완화 조치를 마쳤어요. 남은 불편은 계속 확인 중이라고 해요'],
  ['11.28 17:48','비정상 이용 계정 18,885개 보호조치','운영정책에 따라 <b>18,885개 계정</b>에 보호조치. 정상적으로 하던 중 걸렸다면 <b>본인 인증</b>을 마치면 다시 접속할 수 있어요(도용 예방 목적으로도 걸릴 수 있음)'],
@@ -1299,7 +1304,7 @@ try{initScene()}catch(e){}
   draw()}
 })();
 // 쿠폰 마지막 확인 시각 (아침 업데이트 때 LASTCHK 를 바꾼다)
-const LASTCHK='2026-11-29T13:40:00+09:00';
+const LASTCHK='2026-11-29T21:50:00+09:00';
 document.querySelectorAll('.lastchk').forEach(e=>{const t=new Date(Date.parse(LASTCHK)+9*36e5),n=new Date(Date.now()+9*36e5),kd=x=>Math.floor(x/864e5),dd=kd(n)-kd(t),h=t.getUTCHours(),m=t.getUTCMinutes();e.textContent=(dd===0?'오늘':dd===1?'어제':(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일')+' '+(h<12?'오전 ':'오후 ')+((h%12)||12)+'시'+(m?' '+m+'분':'')});
 // 남은 기간 자동 계산 (한국 날짜 기준)
 document.querySelectorAll('.dleft').forEach(e=>{const kd=t=>Math.floor((t+9*36e5)/864e5),d=kd(Date.parse(e.dataset.end+'T00:00:00+09:00'))-kd(Date.now());e.textContent=d<0?'(끝남)':d===0?'(오늘 새벽 마감)':'(남은 기간 '+d+'일)';if(d<=2)e.style.color='#f3a26a'});
@@ -2045,6 +2050,42 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
  V.addEventListener('click',e=>{const a=e.target.closest('[data-drq]');if(a)try{sessionStorage.setItem('tn_drq',a.dataset.drq)}catch(x){}});
  const go=()=>Promise.all([fetch('/data/huntxp.json').then(r=>r.json()),fetch('/data/drops.json').then(r=>r.json())]).then(([h,d])=>{H=h;D=d;render()}).catch(()=>{V.innerHTML='<p class="mute small">자료를 못 불러왔어요. 새로고침해 주세요.</p>'});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});io.observe(V)}else go();
+})();
+// ---------- 캐릭터명 검사기 ----------
+(()=>{const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+ const $=id=>document.getElementById(id);if(!$('nmIn'))return;
+ const SV=[['판미르',1],['하스터',1],['루나',1],['이사벨',1],['레가스',1],['라우엘',1],['그리드',0],['아이린',0],['루비',0],['유라',0],['후로이',0],['피아로',0],['토반',0],['파그마',0],['뮐러',0],['마드라칸',0],['아그너스',0],['휴렌트',0],['바사라',0]];
+ const LOCK=['레가스','라우엘','루나','그리드'];
+ $('nmSv').innerHTML=SV.map(([n,c])=>`<span class="${LOCK.includes(n)?'lk':'op'}">${LOCK.includes(n)?'🔒 ':'✅ '}${esc(n)}${c?' <small class="mute">크리에이터</small>':''}</span>`).join('');
+ const chars=s=>Array.from(s);
+ function check(n){const a=chars(n),r=[];let ok=true,warn=false;
+  const L=a.length;if(!L)return null;
+  if(L>10){r.push(['no','글자 수 '+L+'자 — 10자까지만 돼요']);ok=false}else r.push(['ok','글자 수 '+L+'자 (1~10자)']);
+  if(/^[0-9]/.test(n)){r.push(['no','숫자로 시작하면 안 돼요']);ok=false}
+  if(/\s/.test(n)){r.push(['no','띄어쓰기는 안 돼요']);ok=false}
+  const bad=a.filter(c=>!/[가-힣a-zA-Z0-9ㄱ-ㅎㅏ-ㅣ]/.test(c));if(bad.length){r.push(['no','쓸 수 없는 글자: '+[...new Set(bad)].map(c=>c===' '?'(띄어쓰기)':c).join(' ')]);ok=false}
+  const jamo=a.filter(c=>/[ㄱ-ㅎㅏ-ㅣ]/.test(c));if(jamo.length){r.push(['wa','낱자 '+[...new Set(jamo)].join(' ')+' — 막힐 수 있어요. 완성된 글자로 바꾸는 걸 추천']);warn=true}
+  if(ok&&!/^[0-9]/.test(n)&&!bad.length)r.push(['ok','한글 · 영문 · 숫자만 썼어요']);
+  if(/[a-zA-Z]/.test(n))r.push(['wa','대소문자는 같은 이름으로 쳐요 → 「'+n.toLowerCase()+'」와 같은 이름']);
+  return {ok,warn,r}}
+ function alts(n){const base=chars(n).filter(c=>/[가-힣a-zA-Z0-9]/.test(c)).join('').replace(/^[0-9]+/,'');if(!base)return[];
+  const suf=['님','왕','짱','킹','이','씨','7','77','99','01','X','Z'],pre=['더','찐','진','그','큰','작은'];const out=new Set();
+  suf.forEach(x=>out.add(base+x));pre.forEach(x=>out.add(x+base));
+  return [...out].filter(x=>chars(x).length<=10&&x!==n).slice(0,14)}
+ const M=ls('tn_names')||[];const putM=()=>{ls('tn_names',M);drawM()};
+ function drawM(){$('nmMemo').innerHTML=M.length?M.map((m,i)=>`<div class="nmm s${m.s||0}"><b>${esc(m.n)}</b><button type="button" data-i="${i}" data-s="1">✅ 만들었음</button><button type="button" data-i="${i}" data-s="2">❌ 이미 있음</button><button type="button" data-i="${i}" data-d="1">지우기</button></div>`).join(''):'<p class="small mute" style="margin:0">아래 후보나 검사한 이름 옆 「＋ 메모」를 누르면 여기 모여요.</p>';
+  $('nmMemo').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.dataset.d)M.splice(i,1);else M[i].s=M[i].s==+b.dataset.s?0:+b.dataset.s;putM()})}
+ function add(n){if(!n||M.some(m=>m.n.toLowerCase()===n.toLowerCase()))return;M.unshift({n,s:0});if(M.length>40)M.pop();putM()}
+ function run(){const n=$('nmIn').value;const L=chars(n).length;$('nmLen').textContent=L+'/10';$('nmLen').className='nmlen'+(L>10?' bad':'');
+  const c=check(n);if(!c){$('nmRes').innerHTML='';$('nmAlt').innerHTML='';return}
+  const head=c.ok?(c.warn?'<div class="wa nmbig">⚠️ 규칙상 가능하지만 주의할 점이 있어요</div>':'<div class="ok nmbig">✅ 규칙에 맞는 이름이에요</div>'):'<div class="no nmbig">❌ 이 이름은 만들 수 없어요</div>';
+  $('nmRes').innerHTML=head+c.r.map(([k,t])=>`<div class="${k}">${k==='ok'?'✅':k==='no'?'❌':'⚠️'} <span>${esc(t)}</span></div>`).join('')+(c.ok?`<div><button type="button" class="ghost" id="nmAdd" style="min-height:34px;padding:2px 12px;font-size:13px">＋ 메모에 넣기</button><span class="small mute" style="margin-left:6px">누가 이미 쓰는지는 게임에서 만들어 봐야 알아요</span></div>`:'');
+  const A=alts(n).filter(x=>check(x).ok);
+  $('nmAlt').innerHTML=A.length?`<p class="small" style="margin:0 0 6px"><b>이미 있으면 이런 후보는 어때요?</b> 누르면 메모에 넣어요</p><div class="chips">${A.map(x=>`<button type="button" data-n="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:'';
+  const ab=$('nmAdd');if(ab)ab.onclick=()=>add(n.trim());
+  $('nmAlt').querySelectorAll('button').forEach(b=>b.onclick=()=>add(b.dataset.n))}
+ $('nmIn').addEventListener('input',run);drawM();
 })();
 // ---------- 탐사 지도 ----------
 // ---------- 큐브 위치 영상 (유튜버 영상 해당 장면부터) ----------
