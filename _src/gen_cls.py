@@ -1,0 +1,296 @@
+"""클래스마다 · 등급마다 · 무기마다 검색용 정적 페이지와 직업 추천 글을 만든다.
+/weapons/<클래스>/   클래스 하나 (등급 · 무기 · 능력치 · 스킬 MP · 쿨타임 · 짝 클래스 · 소환 확률)
+/weapons/<등급>/     등급 목록 (레전드리 · 유니크 · 에픽 · 레어 · 노멀)
+/weapons/<무기>/     무기 계열 목록 (대검 · 활 · 지팡이 · 바이블)
+/weapons/추천/       직업 추천 · 클래스 티어 (스킬 설명 수치로 계산한 용도별 순위)
+틀은 이미 만들어진 /weapons/index.html 을 쓰고, 위쪽에 정적 카드를 끼워 넣는다. sitemap.xml 에도 추가."""
+import json, os, re, sys, html, datetime
+from urllib.parse import quote
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/site'
+BASE = 'https://tempalnote.com'
+S = open('/home/claude/tempal/index.html', encoding='utf-8').read()
+a = S.find('const CLS=') + len('const CLS=')
+CLS, _ = json.JSONDecoder().raw_decode(S[a:])
+TPL = open(os.path.join(OUT, 'weapons', 'index.html'), encoding='utf-8').read()
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
+e = lambda x: html.escape(str(x if x is not None else ''), quote=True)
+TIERS = ['레전드리', '유니크', '에픽', '레어', '노멀']
+WEPS = ['대검', '활', '지팡이', '바이블']
+byn = {c['n']: c for c in CLS}
+byid = {c['id']: c for c in CLS}
+
+
+def slug(s):
+    return re.sub(r'[\s/·:,()\[\]「」<>?#%&"\']+', '-', s.strip()).strip('-')
+
+
+def cpath(c):
+    return f'/weapons/{slug(c["n"])}/'
+
+
+def pct(p):
+    if p is None: return ''
+    s = f'{p:.6f}'.rstrip('0').rstrip('.')
+    return s + '%'
+
+
+CSS = ('<style>.hqs{border:1px solid var(--gold);border-radius:16px;background:#0d1626;padding:16px 16px 12px;margin:0 0 16px}'
+       '.hqs h2{margin:14px 0 8px;font-size:18px}.hqs h3{margin:12px 0 6px;font-size:16px}.hqs .bc{font-size:12.5px;color:var(--mute);margin:0 0 8px}.hqs .bc a{color:inherit}'
+       '.hqs .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hqs .meta span{font-size:12.5px;padding:3px 9px;border-radius:10px;background:#ffffff10}'
+       '.hqs .sk2{display:grid;gap:8px;margin:6px 0}.hqs .sk2>div{border:1px solid var(--line2);border-radius:12px;padding:9px 11px;line-height:1.6}'
+       '.hqs .sk2 b{font-size:15px}.hqs .sk2 small{color:var(--mute)}.hqs .sk2 .mc{color:#ffd27a;font-size:13px}'
+       '.hqs table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.hqs th,.hqs td{border-bottom:1px solid var(--line2);padding:6px 6px;text-align:left;vertical-align:top}'
+       '.hqs th{color:var(--mute);font-weight:700}.hqs .st4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.hqs .st4 div{text-align:center;background:#ffffff0c;border-radius:10px;padding:6px}'
+       '.hqs .st4 small{display:block;color:var(--mute);font-size:11.5px}.hqs .rel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}'
+       '.hqs .rel a{font-size:12.5px;padding:4px 10px;border-radius:12px;border:1px solid var(--line2);text-decoration:none}'
+       '.hqs .act{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}.hqs .act a{font-size:13px;font-weight:800}'
+       '.hqs .im{float:right;width:120px;height:150px;margin:0 0 8px 12px;border-radius:12px;background:#0006 center/cover no-repeat;border:1px solid var(--line2)}'
+       '.hqs ol,.hqs ul{padding-left:20px;line-height:1.7;margin:4px 0 8px}.hqs .note{font-size:12.5px;color:var(--mute)}</style>')
+ANC = '<div class="ph"><span class="med lg"><svg><use href="#w-sword"/></svg></span><h1 class="gt">클래스 도감</h1></div>'
+
+
+def page(path, title, desc, card, ld, img=None):
+    s = TPL
+    url = BASE + quote(path)
+    s = re.sub(r'<title>.*?</title>', f'<title>{e(title)}</title>', s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', s, count=1)
+    s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{e(title)}">', s, count=1)
+    s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{e(desc)}">', s, count=1)
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s, count=1)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s, count=1)
+    s = s.replace('</head>', CSS + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script></head>', 1)
+    assert ANC in s, 'anchor'
+    s = s.replace(ANC, card + ANC.replace('<h1 class="gt">', '<h2 class="gt" style="font-size:22px">').replace('</h1>', '</h2>'), 1)
+    d = os.path.join(OUT, path.strip('/'))
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
+    return url
+
+
+def crumbs(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + quote(u)} for i, (n, u) in enumerate(items)]}
+
+
+def link(c, extra=''):
+    return f'<a href="{e(quote(cpath(c)))}">{e(c["n"])}{extra}</a>' if c['tier'] in ('레전드리', '유니크', '에픽') else f'<a href="{e(quote("/weapons/" + c["tier"] + "/"))}">{e(c["n"])}</a>'
+
+
+def skills_html(c):
+    out = ''
+    for s in c.get('sk') or []:
+        if not s: continue
+        mc = f'<div class="mc">MP {s["mp"]} · 재사용 {s["cd"]}초</div>' if s.get('mp') else ''
+        src = f' · {e(s["src"])}에게서 계승' if s.get('src') and s['src'] != c['n'] else ''
+        out += f'<div><b>{e(s["n"])}</b> <small>{e(s["g"])} · {e(s["kind"])}{(" · " + e(s["tag"])) if s.get("tag") else ""}{src}</small><br>{e(s["d"])}{mc}</div>'
+    return out
+
+
+# ---------- 스킬 수치로 용도 점수 ----------
+def metrics(c):
+    m = {'burst': 0.0, 'cc': 0, 'aoe': 0, 'party': 0, 'surv': 0, 'mob': 0, 'top': None}
+    for s in c.get('sk') or []:
+        if not s: continue
+        d = s['d']
+        if s['kind'] == '액티브' and s.get('cd'):
+            for p in re.findall(r'공격력의 (\d+)% 피해', d):
+                v = int(p) / s['cd']
+                m['burst'] += v
+                if not m['top'] or v > m['top'][1]: m['top'] = (s['n'], v, int(p), s['cd'])
+        if re.search(r'기절|속박|교화|끌어당|둔화|경직|공격 속도를 \d+%.*감소', d): m['cc'] += 1
+        if re.search(r'다수 적|여러 (발|번)|반경|범위 내|주변', d) and '공격력의' in d: m['aoe'] += 1
+        if re.search(r'파티원|아군', d): m['party'] += 1
+        if re.search(r'피해 감소|방어력이 \d+|방어력이 \d+ 증가|HP를 \d+% 회복|HP의 \d+%를 즉시 회복|무적|타겟팅 불가|최대 HP', d): m['surv'] += 1
+        if '몬스터' in d: m['mob'] += 1
+    return m
+
+
+def tier_pages():
+    urls = []
+    for t in TIERS:
+        L = [c for c in CLS if c['tier'] == t]
+        rows = ''
+        for w in (WEPS if t != '레전드리' else WEPS + ['전 무기']):
+            g = [c for c in L if c['w'] == w]
+            if not g: continue
+            rows += f'<tr><td><b>{e(w)}</b></td><td>' + ' · '.join(link(c) for c in g) + '</td></tr>'
+        if t in ('레어', '노멀'):
+            stl = [c for c in L if c.get('st')]
+            st = ''
+            if stl:
+                st = '<h2>능력치 (게임 화면)</h2><table><thead><tr><th>클래스</th><th>무기</th><th>근력 · 민첩 · 지력 · 체력</th><th>추가 능력치</th></tr></thead><tbody>' + ''.join(
+                    f'<tr><td>{e(c["n"])}</td><td>{e(c["w"])}</td><td>{" · ".join(str(x) for x in c["st"]["base"])}</td><td>{e(", ".join(a + " " + b for a, b in c["st"]["ex"]))}</td></tr>' for c in stl) + '</tbody></table>'
+            body = (f'<p>{t} 클래스는 클래스 스킬이 없어요. ' + ('이름 앞말로 성격이 정해져요: <b>무명</b>=공격 · <b>중급</b>=명중·회피 · <b>능숙한</b>=생존.' if t == '레어' else '이름 앞말(<b>견습 · 풋내기 · 초급</b>)만 다르고 소환에서 가장 많이 나와요. 보통 합성 재료로 써요.') + '</p>' + st)
+        else:
+            body = '<p class="note">클래스 이름을 누르면 스킬 · MP · 쿨타임 · 능력치 페이지로 가요.</p>'
+        pr = [c.get('p') for c in L if c.get('p') is not None]
+        prs = f'<p>공식 확률표 기준 클래스 소환 1장당 {t} 한 종 확률은 {pct(min(pr))}' + (f' ~ {pct(max(pr))}' if max(pr) != min(pr) else '') + f'이고, {t} 전체는 {pct(sum(pr))}예요. <a href="/prob/">확률표 전체 →</a></p>' if pr else ''
+        title = f'템빨 {t} 클래스 {len(L)}종 — 무기별 목록' + (' · 스킬 · MP · 쿨타임' if t in ('레전드리', '유니크', '에픽') else ' · 능력치')
+        desc = f'템빨: 오버기어드 {t} 클래스 {len(L)}종을 대검 · 활 · 지팡이 · 바이블 무기별로 정리했어요. ' + ('클래스마다 스킬 설명과 MP · 쿨타임, 짝 클래스, 공식 소환 확률을 볼 수 있어요.' if t in ('레전드리', '유니크', '에픽') else '클래스 스킬이 없는 대신 능력치와 소환 확률을 비교해 보세요.')
+        path = f'/weapons/{t}/'
+        card = (f'<div class="hqs"><p class="bc"><a href="/">대장간노트</a> › <a href="/weapons/">클래스 도감</a> › {e(t)}</p>'
+                f'<h1 class="gt" style="font-size:24px;margin:0 0 6px">템빨 {e(t)} 클래스 {len(L)}종</h1>'
+                f'<table><thead><tr><th>무기</th><th>클래스</th></tr></thead><tbody>{rows}</tbody></table>{prs}{body}'
+                '<div class="rel">' + ''.join(f'<a href="{e(quote("/weapons/" + x + "/"))}">{e(x)} 클래스</a>' for x in TIERS if x != t)
+                + ''.join(f'<a href="{e(quote("/weapons/" + w + "/"))}">{e(w)} 클래스</a>' for w in WEPS) + '<a href="/weapons/%EC%B6%94%EC%B2%9C/">직업 추천 · 클래스 티어</a></div></div>')
+        ld = [crumbs([('대장간노트', '/'), ('클래스 도감', '/weapons/'), (f'{t} 클래스', path)]),
+              {"@context": "https://schema.org", "@type": "ItemList", "name": f'템빨 {t} 클래스', "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "name": c['n'], **({"url": BASE + quote(cpath(c))} if t in ('레전드리', '유니크', '에픽') else {})} for i, c in enumerate(L)]}]
+        urls.append(page(path, title, desc, card, ld))
+    for w in WEPS:
+        L = [c for c in CLS if c['w'] == w]
+        rows = ''.join(f'<tr><td><b class="T-{e(t)}">{e(t)}</b></td><td>' + ' · '.join(link(c) for c in L if c['tier'] == t) + '</td></tr>' for t in TIERS)
+        lg = next((c for c in L if c['tier'] == '레전드리'), None)
+        pairs = ''.join(f'<li>{link(byn[c["from"]])} → {link(c)}</li>' for c in L if c['tier'] == '유니크' and c.get('from') in byn)
+        title = f'템빨 {w} 클래스 총정리 — 레전드리 {lg["n"] if lg else ""} · 유니크 · 에픽 스킬'
+        desc = f'템빨: 오버기어드 {w} 계열 클래스 {len(L)}종(레전드리 {lg["n"] if lg else "-"}, 유니크 6 · 에픽 6 · 레어 6 · 노멀 6)과 에픽 → 유니크 짝, 클래스별 스킬 · MP · 쿨타임을 정리했어요.'
+        path = f'/weapons/{w}/'
+        card = (f'<div class="hqs"><p class="bc"><a href="/">대장간노트</a> › <a href="/weapons/">클래스 도감</a> › {e(w)}</p>'
+                f'<h1 class="gt" style="font-size:24px;margin:0 0 6px">템빨 {e(w)} 클래스 {len(L)}종</h1>'
+                f'<table><thead><tr><th>등급</th><th>클래스</th></tr></thead><tbody>{rows}</tbody></table>'
+                f'<h2>에픽 → 유니크 짝 (유니크는 짝 에픽의 스킬 3개를 이어받아요)</h2><ul>{pairs}</ul>'
+                '<div class="rel">' + ''.join(f'<a href="{e(quote("/weapons/" + x + "/"))}">{e(x)} 클래스</a>' for x in WEPS if x != w)
+                + '<a href="/weapons/%EC%B6%94%EC%B2%9C/">직업 추천 · 클래스 티어</a><a href="/quiz/">무기 추천 테스트</a></div></div>')
+        ld = [crumbs([('대장간노트', '/'), ('클래스 도감', '/weapons/'), (f'{w} 클래스', path)])]
+        urls.append(page(path, title, desc, card, ld))
+    return urls
+
+
+def class_pages():
+    urls = []
+    for c in CLS:
+        if c['tier'] not in ('레전드리', '유니크', '에픽'): continue
+        path = cpath(c)
+        sk = [s for s in (c.get('sk') or []) if s]
+        up = byid.get(c.get('up')) if c.get('up') else None
+        fr = byn.get(c.get('from')) if c.get('from') else None
+        st = c.get('st')
+        stat = ''
+        if st and len(st.get('base') or []) == 4:
+            stat = '<div class="st4">' + ''.join(f'<div><small>{k}</small><b>{v}</b></div>' for k, v in zip(['근력', '민첩', '지력', '체력'], st['base'])) + '</div>'
+            stat += '<p class="note">' + ' · '.join(f'{e(a)} {e(b)}' for a, b in st['ex']) + '</p>'
+        im = f'<div class="im" style="background-image:url(/img/cls/{c["id"]}.webp)" role="img" aria-label="{e(c["n"])} 외형"></div>' if c.get('img') else ''
+        prob = []
+        if c.get('p') is not None: prob.append(f'클래스 소환 {pct(c["p"])}')
+        if c.get('ph') is not None: prob.append(f'고급 클래스 소환권 {pct(c["ph"])}')
+        act = [s for s in sk if s['kind'] == '액티브']
+        if c['n'] == '초월자':
+            skb = '<p>초월자는 레전드리 4종(서사시의 마검사 · 궁성 · 교황 · 지공)의 스킬을 모두 써요. 무기를 바꾸면 그 무기의 레전드리 스킬로 바뀌어요.</p>'
+        elif sk:
+            skb = f'<div class="sk2">{skills_html(c)}</div>'
+        else:
+            skb = ('<p>이 클래스의 스킬 창은 아직 공식 홈페이지나 공개 영상에서 확인된 화면이 없어 모으는 중이에요. '
+                   + (f'유니크는 짝 에픽 <b>{e(fr["n"])}</b>의 스킬 3개를 이어받으니 그쪽 스킬부터 확인해 보세요. ' if fr and fr.get('sk') else '')
+                   + (f'상위 유니크는 <b>{e(up["n"])}</b>예요. ' if up else '')
+                   + '스킬 창 화면을 보내 주시면 바로 올려요.</p><div class="act"><a href="/contact/">📸 스킬 창 제보하기 →</a></div>')
+        meta = f'<span class="T-{e(c["tier"])}">{e(c["tier"])}</span><span>{e(c["w"])}</span>' + (f'<span>스킬 {len(sk)}개</span>' if sk else '') + ''.join(f'<span>{e(p)}</span>' for p in prob)
+        rel = [x for x in CLS if x['w'] == c['w'] and x['tier'] in ('레전드리', '유니크', '에픽') and x is not c]
+        links = ''
+        if fr: links += f'<p>짝 에픽 (스킬 3개 계승): {link(fr)}</p>'
+        if up: links += f'<p>상위 유니크: {link(up)}</p>'
+        role = c.get('role') or ''
+        if role.startswith('상위 유니크'): role = ''
+        # 설명문
+        if sk:
+            parts = []
+            for s in act[:3]:
+                parts.append(f'{s["n"]}(MP {s["mp"]} · {s["cd"]}초)')
+            desc = (f'템빨: 오버기어드 {c["tier"]} {c["w"]} 클래스 {c["n"]} 스킬 {len(sk)}개 정리. ' + (role + '. ' if role else '')
+                    + ('액티브 ' + ', '.join(parts) + ' ' if parts else '') + '능력치와 짝 클래스, 공식 소환 확률까지.')
+        else:
+            desc = (f'템빨: 오버기어드 {c["tier"]} {c["w"]} 클래스 {c["n"]} 정보: ' + (f'짝 에픽 {fr["n"]}, ' if fr else '') + (f'상위 유니크 {up["n"]}, ' if up else '')
+                    + ('공식 소환 확률 ' + ', '.join(prob) + '. ' if prob else '') + '스킬 창은 확인되는 대로 추가해요.')
+        title = f'템빨 {c["n"]} 스킬 — {c["tier"]} {c["w"]} 클래스 ' + ('MP · 쿨타임 · 능력치' if sk else '정보 · 짝 클래스 · 소환 확률')
+        faq = []
+        if act:
+            faq.append({"@type": "Question", "name": f'템빨 {c["n"]} 스킬 MP와 쿨타임은?', "acceptedAnswer": {"@type": "Answer", "text": ' / '.join(f'{s["n"]}: MP {s["mp"]}, 재사용 {s["cd"]}초' for s in act)}})
+        if fr or up:
+            faq.append({"@type": "Question", "name": f'{c["n"]}의 짝 클래스는?', "acceptedAnswer": {"@type": "Answer", "text": (f'짝 에픽은 {fr["n"]}이고 그 스킬 3개를 이어받아요.' if fr else '') + (f'상위 유니크는 {up["n"]}예요.' if up else '')}})
+        if prob:
+            faq.append({"@type": "Question", "name": f'{c["n"]} 소환 확률은?', "acceptedAnswer": {"@type": "Answer", "text": '넥슨 공식 확률표 기준 1장당 ' + ', '.join(prob) + '.'}})
+        card = (f'<div class="hqs">{im}<p class="bc"><a href="/">대장간노트</a> › <a href="/weapons/">클래스 도감</a> › <a href="{e(quote("/weapons/" + c["tier"] + "/"))}">{e(c["tier"])}</a> › {e(c["n"])}</p>'
+                f'<h1 class="gt" style="font-size:24px;margin:0 0 6px">{e(c["n"])} 스킬 · 정보</h1>'
+                f'<div class="meta">{meta}</div>' + (f'<p style="margin:0 0 6px;color:var(--champ)">{e(role)}</p>' if role else '') + stat
+                + f'<h2 style="clear:both">클래스 스킬</h2>{skb}{links}'
+                + f'<div class="act"><a href="/weapons/?c={e(c["id"])}">🖼 도감에서 게임 원본 화면 보기 →</a><a href="/weapons/%EC%B6%94%EC%B2%9C/">용도별 직업 추천 →</a><a href="/sim/">소환 시뮬레이터 →</a></div>'
+                + f'<p class="note" style="margin:10px 0 4px">같은 {e(c["w"])} 클래스</p><div class="rel">' + ''.join(link(x) for x in rel) + '</div></div>')
+        ld = [crumbs([('대장간노트', '/'), ('클래스 도감', '/weapons/'), (f'{c["tier"]} 클래스', f'/weapons/{c["tier"]}/'), (c['n'], path)])]
+        if faq: ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
+        urls.append(page(path, title, desc, card, ld))
+    return urls
+
+
+def reco_page():
+    L = [c for c in CLS if c['tier'] in ('레전드리', '유니크') and c.get('sk')]
+    M = {c['n']: metrics(c) for c in L}
+
+    def rank(key, n=6, tie=None):
+        r = sorted(L, key=lambda c: (-M[c['n']][key], -(M[c['n']][tie] if tie else 0), TIERS.index(c['tier'])))
+        return [c for c in r if M[c['n']][key] > 0][:n]
+    burst = rank('burst', 8)
+    rowb = ''.join(f'<tr><td>{i + 1}</td><td>{link(c)} <small class="T-{e(c["tier"])}">{e(c["tier"])}</small></td><td>{e(c["w"])}</td><td>{M[c["n"]]["burst"]:.1f}</td><td>{e(M[c["n"]]["top"][0])} {M[c["n"]]["top"][2]}% / {M[c["n"]]["top"][3]}초</td></tr>' for i, c in enumerate(burst))
+
+    def mini(key, label, tie=None):
+        r = rank(key, 6, tie)
+        return f'<h3>{label}</h3><ol>' + ''.join(f'<li>{link(c)} <small class="mute">({e(c["w"])} · {e(c.get("role") or "")})</small></li>' for c in r) + '</ol>'
+    hunt = sorted([c for c in L if M[c['n']]['aoe'] or M[c['n']]['mob']], key=lambda c: (-(M[c['n']]['aoe'] * 2 + M[c['n']]['mob'] * 2 + M[c['n']]['burst'] / 10), TIERS.index(c['tier'])))[:6]
+    pvp = sorted([c for c in L if M[c['n']]['cc']], key=lambda c: (-(M[c['n']]['cc'] * 2 + M[c['n']]['surv'] + M[c['n']]['burst'] / 10), TIERS.index(c['tier'])))[:6]
+    sup = sorted([c for c in L if M[c['n']]['party']], key=lambda c: (-M[c['n']]['party'], TIERS.index(c['tier'])))[:6]
+    li = lambda r: '<ol>' + ''.join(f'<li>{link(c)} <small class="mute">({e(c["w"])} · {e(c.get("role") or "")})</small></li>' for c in r) + '</ol>'
+    tierrow = ''.join(f'<tr><td><b class="T-{t}">{t}</b></td><td>{v}</td></tr>' for t, v in [
+        ('초월자', '공격 속도 70% · 시전 속도 50% · 레전드리 4종 스킬 전부'),
+        ('레전드리', '공격 속도 60% · 시전 속도 40% · 스킬 9개 (공통 패시브 불사)'),
+        ('유니크', '공격 속도 43% · 시전 속도 27% · 스킬 5개 (자기 2 + 짝 에픽 3)'),
+        ('에픽', '공격 속도 28% · 시전 속도 15% · 스킬 3개'),
+        ('레어', '공격 속도 16% · 시전 속도 7% · 클래스 스킬 없음'),
+        ('노멀', '클래스 스킬 없음 · 합성 재료')])
+    nosk = [c for c in CLS if c['tier'] in ('레전드리', '유니크') and not c.get('sk') and c['n'] != '초월자']
+    title = '템빨 직업 추천 · 클래스 티어 — 용도별(사냥 · 보스 · PvP · 파티) 순위와 등급 차이'
+    desc = ('템빨: 오버기어드 클래스 티어와 직업 추천. 등급(레전드리 · 유니크 · 에픽) 능력치 차이, 스킬 설명 수치로 계산한 보스 단일 화력 순위, '
+            '사냥(광역) · PvP(제어) · 파티 지원 추천 클래스, 처음 무기 고르는 기준까지 한 페이지에.')
+    path = '/weapons/추천/'
+    vids = [(v, t, ch) for v, t, ch, cat in re.findall(r'\["([\w-]{11})", "([^"]*(?:직업|클래스)[^"]*)", "([^"]+)", "[^"]*", "[^"]*", "([^"]+)"\]', S) if cat != '원작']
+    vh = ''.join(f'<li><a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{e(t)}</a> <small class="mute">— {e(ch)}</small></li>' for v, t, ch in vids[:4])
+    card = ('<div class="hqs"><p class="bc"><a href="/">대장간노트</a> › <a href="/weapons/">클래스 도감</a> › 직업 추천</p>'
+            '<h1 class="gt" style="font-size:24px;margin:0 0 6px">템빨 직업 추천 · 클래스 티어</h1>'
+            f'<p class="note">{TODAY.month}월 {TODAY.day}일 기준 · 게임 스킬 창에 적힌 수치만으로 계산했어요. 장비 · 갓 핸드 · 스킬 강화에 따라 실제 체감은 달라요.</p>'
+            '<h2>1. 등급 티어 — 등급이 곧 성능</h2><p>템빨은 같은 무기 안에서 <b>등급 차이가 직업 차이보다 훨씬 커요</b>. 에픽에서 유니크로만 올라가도 공격 속도가 15%p 오르고 스킬이 3개에서 5개로 늘어요. 그래서 “어떤 직업이 1티어냐”보다 <b>지금 가진 가장 높은 등급</b>을 끼는 게 먼저예요.</p>'
+            f'<table><thead><tr><th>등급</th><th>클래스 공통 차이 (게임 화면)</th></tr></thead><tbody>{tierrow}</tbody></table>'
+            '<h2>2. 보스 단일 화력 순위 (스킬 배율 ÷ 쿨타임)</h2><p class="note">액티브 공격 스킬의 “공격력의 N% 피해”를 재사용 시간으로 나눠 더한 값이에요. 숫자가 클수록 같은 시간에 스킬로 넣는 피해가 커요(평타 · 버프 효과 제외).</p>'
+            f'<table><thead><tr><th>#</th><th>클래스</th><th>무기</th><th>초당 배율 %</th><th>가장 센 스킬</th></tr></thead><tbody>{rowb}</tbody></table>'
+            '<h2>3. 용도별 추천</h2>'
+            '<h3>🌾 사냥 · 쌀먹 (광역 · 몬스터 추가 피해)</h3>' + li(hunt)
+            + '<h3>⚔ PvP · 공성 (기절 · 속박 · 교화 + 생존기)</h3>' + li(pvp)
+            + '<h3>🛡 파티 · 레이드 지원 (파티원 버프 · 회복)</h3>' + li(sup)
+            + '<h2>4. 처음이라면 — 무기부터 고르는 기준</h2><ul>'
+            '<li><b>대검</b>: 맨 앞에서 버티며 기절로 끊는 근접. 레전드리 서사시의 마검사(최대 HP 2,025 · 기절 스킬 3개).</li>'
+            '<li><b>활</b>: 거리 두고 단일 화력. 레전드리 궁성. 위 화력 순위 상위권이 대부분 활이고, 유니크 6종 스킬이 모두 공개돼 있어요.</li>'
+            '<li><b>지팡이</b>: 공식 무기 소개 기준 화상 · 동상 · 감전을 거는 광역 마법. 레전드리 지공. 유니크 스킬은 아직 공개 화면이 적어 모으는 중이에요.</li>'
+            '<li><b>바이블</b>: 힐 · 버프 · 해제 서포터. 레전드리 교황. 파티 · 레이드에서 자리가 보장돼요.</li></ul>'
+            '<p>클래스는 소환으로 얻고 같은 등급을 합성해 위 등급을 노려요. 유니크는 짝 에픽의 스킬 3개를 그대로 이어받으니, 노리는 유니크의 짝 에픽 스킬부터 확인해 두세요.</p>'
+            + (f'<h2>5. 아직 스킬이 공개되지 않은 클래스</h2><p>{" · ".join(link(c) for c in nosk)} — 스킬 창 화면이 확인되는 대로 순위에 넣을게요.</p>' if nosk else '')
+            + (f'<h2>영상으로 더 보기</h2><ul>{vh}</ul>' if vh else '')
+            + '<div class="act"><a href="/quiz/">🎯 질문 5개로 내 무기 찾기 →</a><a href="/sim/">🎰 소환 · 합성 시뮬레이터 →</a><a href="/vote/">📊 다들 무슨 클래스 키워? 투표 →</a></div>'
+            '<div class="rel">' + ''.join(f'<a href="{e(quote("/weapons/" + x + "/"))}">{e(x)} 클래스</a>' for x in WEPS + TIERS[:3]) + '</div></div>')
+    faq = [{"@type": "Question", "name": "템빨 클래스 티어는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": '등급 순서가 곧 성능이에요: 초월자 > 레전드리 > 유니크 > 에픽 > 레어 > 노멀. 레전드리는 공격 속도 60% · 스킬 9개, 유니크는 43% · 스킬 5개, 에픽은 28% · 스킬 3개예요.'}},
+           {"@type": "Question", "name": "보스 잡기 좋은 템빨 직업은?", "acceptedAnswer": {"@type": "Answer", "text": '스킬 배율 ÷ 쿨타임 기준 ' + ', '.join(c['n'] for c in burst[:3]) + ' 순으로 높아요.'}},
+           {"@type": "Question", "name": "템빨 사냥(쌀먹)용 직업 추천은?", "acceptedAnswer": {"@type": "Answer", "text": '광역 공격과 몬스터 추가 피해가 있는 ' + ', '.join(c['n'] for c in hunt[:3]) + '이(가) 좋아요.'}}]
+    ld = [crumbs([('대장간노트', '/'), ('클래스 도감', '/weapons/'), ('직업 추천 · 클래스 티어', path)]),
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}]
+    return [page(path, title, desc, card, ld)]
+
+
+urls = class_pages() + tier_pages() + reco_page()
+# 도감 대표 페이지에 링크 (크롤러가 따라갈 수 있게)
+wp = os.path.join(OUT, 'weapons', 'index.html'); s = open(wp, encoding='utf-8').read()
+if 'aria-label="클래스별 페이지"' not in s:
+    chips = ''.join(f'<a href="{e(quote(cpath(c)))}">{e(c["n"])}</a>' for c in CLS if c['tier'] in ('레전드리', '유니크', '에픽'))
+    hub = ''.join(f'<a href="{e(quote("/weapons/" + x + "/"))}"><b>{e(x)}</b></a>' for x in ['추천'] + TIERS + WEPS).replace('>추천<', '>직업 추천 · 클래스 티어<')
+    blk = f'<nav class="hqs" aria-label="클래스별 페이지" style="padding:12px 14px"><div class="rel">{hub}</div><p class="note" style="margin:8px 0 4px">클래스별 스킬 페이지</p><div class="rel">{chips}</div></nav>'
+    s = s.replace(ANC, ANC + blk, 1).replace('</head>', CSS + '</head>', 1)
+    open(wp, 'w', encoding='utf-8').write(s)
+sm = os.path.join(OUT, 'sitemap.xml'); t = open(sm, encoding='utf-8').read()
+add = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>0.6</priority></url>\n' for u in urls if f'<loc>{u}</loc>' not in t)
+t = t.replace('</urlset>', add + '</urlset>'); open(sm, 'w', encoding='utf-8').write(t)
+print('class pages:', len(urls))
