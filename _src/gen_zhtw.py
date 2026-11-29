@@ -57,12 +57,16 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}th,td{bord
 .L{color:#ffd77a}.U{color:#ff8fa8}.E{color:#c49bff}.R{color:#7fbaff}.N{color:#b9c2d0}
 details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}summary{cursor:pointer;font-weight:800}
 .sk{border-top:1px dashed var(--line);padding:8px 0}.sk b{font-size:15px}.mc{color:#ffd27a;font-size:13px}.toc a{margin-right:10px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}select,input{background:#0b1424;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}button{background:var(--gold);color:#1a1205;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}button.g{background:transparent;color:var(--gold);border:1px solid var(--gold)}.out{font-size:22px;font-weight:900;color:#ffd27a;margin:8px 0}.big{font-size:44px;font-weight:900;text-align:center;margin:10px 0}.log{max-height:180px;overflow:auto;font-size:13px;color:var(--mute);padding-left:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}.grid div{background:#ffffff0d;border-radius:10px;padding:6px 8px;font-size:13.5px}
 footer{max-width:980px;margin:0 auto;padding:20px 16px 40px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line)}
 </style>'''
-NAV = [('/zh-tw/', '攻略總整理'), ('/zh-tw/classes/', '職業圖鑑'), ('/zh-tw/events/', '活動整理')]
+NAV = [('/zh-tw/', '攻略總整理'), ('/zh-tw/classes/', '職業圖鑑'), ('/zh-tw/enhance/', '強化模擬'), ('/zh-tw/summon/', '召喚模擬'), ('/zh-tw/trade/', '交易所計算'), ('/zh-tw/events/', '活動整理')]
 
 
-def page(path, title, desc, body, ld, ko):
+SCR = lambda js: ('<script>' + js + '</script>') if js else ''
+
+
+def page(path, title, desc, body, ld, ko, js=''):
     nav = ''.join(f'<a href="{u}"{" class=on" if u == path else ""}>{t}</a>' for u, t in NAV) + f'<a href="{ko}" hreflang="ko" lang="ko">한국어</a>'
     h = ('<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
          f'<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{BASE}{path}">'
@@ -71,7 +75,7 @@ def page(path, title, desc, body, ld, ko):
          f'<meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og/weapons.jpg"><meta property="og:locale" content="zh_TW">'
          '<link rel="icon" href="/favicon.svg"><meta name="theme-color" content="#0a1120">' + CSS
          + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script></head><body>'
-         f'<header><div class="hw"><b>裝備仔攻略 · 鐵匠筆記</b>{nav}</div></header><main>{body}</main>'
+         f'<header><div class="hw"><b>裝備仔攻略 · 鐵匠筆記</b>{nav}</div></header><main>{body}</main>{SCR(js)}'
          '<footer>本站為非官方粉絲網站（韓國 tempalnote.com 的繁體中文版），與 NEXON、GRAYGAMES 無關。遊戲名稱、職業名稱依台服官方網站及官方機率表標示；'
          '技能名稱與說明為韓服遊戲畫面的翻譯（暫譯），實際以遊戲內顯示為準。'
          f'<br>最後確認：{TODAY.year}/{TODAY.month}/{TODAY.day} · <a href="https://tw.nexon.com/overgeared/zh" rel="noopener" target="_blank">官方網站</a> · <a href="/">한국어 사이트</a></footer></body></html>')
@@ -89,6 +93,7 @@ def pct(p):
     return (f'{p:.6f}'.rstrip('0').rstrip('.') + '%') if p is not None else '—'
 
 
+ZLINK = lambda c: (f'<a href="/zh-tw/classes/{quote(ZN[c["n"]] + ("-傳說級" if c["n"] == "서사시의 마검사" else ""))}/">{e(zn(c))}</a>' if c['tier'] in ('레전드리', '유니크', '에픽') else e(zn(c)))
 urls = []
 # ---------- 職業圖鑑 ----------
 TIERS = ['레전드리', '유니크', '에픽', '레어', '노멀']
@@ -99,7 +104,7 @@ for t in TIERS:
     for w in WEPS:
         g = [c for c in CLS if c['tier'] == t and c['w'] == w]
         if not g: continue
-        rows += f'<tr><td class="{CC[t]}">{TZ[t]}</td><td>{WZ[w]}</td><td>' + '、'.join(e(zn(c)) for c in g) + '</td></tr>'
+        rows += f'<tr><td class="{CC[t]}">{TZ[t]}</td><td>{WZ[w]}</td><td>' + '、'.join(ZLINK(c) for c in g) + '</td></tr>'
 pairs = ''
 for w in WEPS:
     pl = [c for c in CLS if c['tier'] == '유니크' and c['w'] == w and c.get('from') in byn]
@@ -176,6 +181,7 @@ desc = ('《裝備仔：OVERGEARED》台港澳服攻略：每日上午4點重置
         '魔像迷宮與亞坦神殿、資料方塊 70 個、強化機率、優惠券輸入方法。')
 body = (f'<h1>裝備仔 攻略總整理</h1><p class="note">{TODAY.year}/{TODAY.month}/{TODAY.day} 確認 · 數值依遊戲畫面與官方公告。</p>'
         '<p class="toc"><a href="#a1">開服與重置</a><a href="#a2">四種武器</a><a href="#a3">職業</a><a href="#a4">開放等級</a><a href="#a5">迷宮</a><a href="#a6">資料方塊・隱藏任務</a><a href="#a7">強化</a><a href="#a8">優惠券</a></p>'
+        '<div class="card"><b>工具</b>　<a href="/zh-tw/enhance/">⚒ 強化模擬器・機率表</a>　<a href="/zh-tw/summon/">✨ 職業召喚模擬器</a>　<a href="/zh-tw/trade/">💰 交易所手續費計算</a>　<a href="/zh-tw/classes/">📖 職業圖鑑 101 種</a>　<a href="/zh-tw/events/">🎁 活動整理</a></div>'
         '<h2 id="a1">開服與每日重置</h2><ul><li>2026/11/25(三) 23:00 在台灣、香港、澳門與韓國同步上市，支援 PC・Android・iOS。</li>'
         '<li>每日重置：<b>每天上午4點</b>（台灣時間）；每週任務在<b>週一上午4點</b>開放下一週。</li><li>臨時維護例：11/27(五) 上午4點～7點30分，維護中無法連線。</li></ul>'
         '<h2 id="a2">四種武器怎麼選</h2><div class="tbl"><table><thead><tr><th>武器</th><th>距離</th><th>定位</th><th>傳說級</th></tr></thead><tbody>'
@@ -199,6 +205,10 @@ faq = [{"@type": "Question", "name": "裝備仔每天幾點重置？", "accepted
        {"@type": "Question", "name": "裝備仔優惠券在哪裡輸入？", "acceptedAnswer": {"@type": "Answer", "text": "遊戲內「設定 > 帳號 > 優惠券登錄」，或官方網站「輸入優惠券」頁面。"}},
        {"@type": "Question", "name": "裝備仔傳說級職業是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "大劍 魔劍士、弓箭 弓聖、聖典 教皇、法杖 智公。"}}]
 urls.append(page('/zh-tw/', title, desc, body, [crumbs([('裝備仔攻略', '/zh-tw/')]), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}], '/starter/%EC%B4%9D%EC%A0%95%EB%A6%AC/'))
+
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('gzt', SRC + 'gen_zhtw_tools.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+urls += _m.build_tools(globals())
 
 # 한국어 대응 페이지에 hreflang
 for ko, zh in [('weapons', '/zh-tw/classes/'), ('coupons', '/zh-tw/events/'), ('starter', '/zh-tw/')]:
