@@ -128,11 +128,11 @@ const T={
  chat:{n:'글',s:'5개',ph:'무엇이든 물어보세요. 예: 초등학생에게 블랙홀을 3줄로 설명해 줘',
   ex:['초등학생에게 블랙홀을 3줄로 설명해 줘','점심 메뉴 하나만 골라 줘. 이유도 한 줄','"만렙"으로 삼행시 지어 줘','월급 300만 원, 한 달 저축 계획 짜 줘','이 문장 자연스러운 영어로: 오늘 회의는 다음 주로 미뤄졌어요','100년 뒤 사라질 직업 3개와 이유'],
   items:[
-   {k:'gpt',n:'ChatGPT',co:'OpenAI',c:'#10A37F',re:/(^|[\/:])(gpt-|o\d|chatgpt)/i,cheap:['gpt-6-luna','gpt-5.4-nano','gpt-5.5'],top:['gpt-6.2-astra','gpt-6.1-sol','gpt-5.5']},
-   {k:'claude',n:'Claude',co:'Anthropic',c:'#D97757',re:/claude/i,cheap:['claude-haiku-5-5','claude-sonnet-4-6'],top:['claude-opus-5-5','claude-sonnet-5-5','claude-sonnet-5','claude-opus-4-8']},
-   {k:'gemini',n:'Gemini',co:'Google',c:'#4285F4',re:/gemini/i,cheap:['gemini-4-hydrogen','gemini-3.5-flash-lite'],top:['gemini-4-carbon','gemini-3-flash-preview']},
-   {k:'grok',n:'Grok',co:'xAI',c:'#111827',re:/grok/i,cheap:['grok-4.7','grok-4.6'],top:['grok-4.7']},
-   {k:'deepseek',n:'DeepSeek',co:'DeepSeek',c:'#4D6BFE',re:/deepseek/i,cheap:['deepseek-v4.1-flash-1017','deepseek-v4.1-flash'],top:['deepseek-v4-pro','deepseek-v4.1-flash-1017']}],
+   {k:'gpt',n:'ChatGPT',co:'OpenAI',c:'#10A37F',re:/(^|[\/:])(gpt-\d|o\d|chatgpt)/i,fp:/^openai/i,cheap:['gpt-6-luna'],top:['gpt-6.2-astra','gpt-6.2-sol']},
+   {k:'claude',n:'Claude',co:'Anthropic',c:'#D97757',re:/claude/i,fp:/^(claude|anthropic)$/i,cheap:['claude-haiku-5-5'],top:['claude-fable-5-2','claude-opus-5-5']},
+   {k:'gemini',n:'Gemini',co:'Google',c:'#4285F4',re:/gemini/i,fp:/^(gemini|google)$/i,cheap:['gemini-4-hydrogen','gemini-3.5-flash-lite'],top:['gemini-4-carbon','gemini-4-argon']},
+   {k:'grok',n:'Grok',co:'xAI',c:'#111827',re:/grok/i,fp:/^(xai|x-ai)$/i,cheap:['grok-4.20-0309-non-reasoning','grok-4.6'],top:['grok-4.7']},
+   {k:'deepseek',n:'DeepSeek',co:'DeepSeek',c:'#4D6BFE',re:/deepseek/i,fp:/^deepseek$/i,cheap:['deepseek-flash'],top:['deepseek-v4-pro']}],
   on:['gpt','claude','gemini']},
  img:{n:'이미지',s:'5개',ph:'그리고 싶은 장면을 적어 주세요. 예: 비 오는 서울 골목의 고양이, 지브리 느낌 말고 실사',
   ex:['비 오는 밤 서울 골목을 걷는 고양이, 실사','만렙 찍은 용사가 왕관 쓰고 웃는 모습, 3D 캐릭터','한국 분식집 메뉴판 포스터, 떡볶이·김밥','우주 정거장에서 라면 먹는 우주비행사'],
@@ -180,13 +180,15 @@ const item=(t,k)=>T[t].items.find(i=>i.k===k);
 /* ---------- 글 모델 목록(Puter에서 실시간) ---------- */
 let MODELS=null;
 const short=id=>String(id).split(':').pop().split('/').pop();
-const NOTCHAT=/(image|imagine|tts|audio|speech|whisper|transcri|embed|video|veo|omni|realtime|moderation|dall|sora|search-preview)/i;
+const BAD=/(:flex|:priority|abliterated|-latest|image|imagine|tts|audio|speech|embed|video|veo|omni|ocr|vision-exp|multi-agent|build-|realtime|transcri|moderation)/i;
 async function loadModels(){
- try{let L=await P().ai.listModels();if(!Array.isArray(L)||!L.length)return;const orr=m=>/openrouter/i.test((m.puterId||'')+(m.id||'')+(m.provider||''))?1:0;L=L.slice().sort((a,b)=>orr(a)-orr(b));
-  MODELS={};T.chat.items.forEach(it=>{const seen=new Set(),arr=[];
-   L.forEach(m=>{const id=m.id||'';if(!it.re.test(id)||NOTCHAT.test(id))return;const s=short(id);if(seen.has(s))return;seen.add(s);arr.push({v:m.puterId||id,s,cost:m.cost&&m.cost.output})});
-   arr.sort((a,b)=>a.s.localeCompare(b.s));MODELS[it.k]=arr});
-  if(tab==='chat')renderCols(true)}catch(e){}
+ try{const L=await P().ai.listModels();if(!Array.isArray(L)||!L.length)return;
+  MODELS={};T.chat.items.forEach(it=>{
+   const cand=L.filter(m=>{const id=m.id||'';if(!it.re.test(id)||BAD.test((m.puterId||'')+' '+id))return false;const o=m.modalities&&m.modalities.output;return !o||o.every(x=>x==='text')});
+   const fp=cand.filter(m=>it.fp.test(m.provider||''));const use=fp.length?fp:cand;
+   const seen=new Set(),arr=[];use.forEach(m=>{const s=short(m.id);if(seen.has(s))return;seen.add(s);arr.push({v:m.puterId||m.id,s})});
+   arr.sort((a,b)=>b.s.localeCompare(a.s,'en',{numeric:true}));if(arr.length)MODELS[it.k]=arr});
+  if(tab==='chat'&&!running)renderCols(true)}catch(e){}
 }
 function chatChoices(it){
  const pref=(opts.tier==='top'?it.top:it.cheap);
@@ -401,7 +403,7 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey
 const gk=ls('vs_gkey');if(gk){$('#gkey').value=gk;$('#gsave').checked=true}
 
 render();
-let tries=0;(function boot(){if(P()&&P().auth){refreshAcct();let on=false;try{on=P().auth.isSignedIn()}catch(e){}if(on)loadModels();return}if(++tries<40)setTimeout(boot,250);else refreshAcct()})();
+let tries=0;(function boot(){if(P()&&P().auth){refreshAcct();loadModels();return}if(++tries<40)setTimeout(boot,250);else refreshAcct()})();
 })();
 </script>
 <script type="module">try{const C={databaseURL:"https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tuzaworld-f5ebf"};const B='https://www.gstatic.com/firebasejs/13.4.0/';
