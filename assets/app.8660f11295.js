@@ -47,6 +47,7 @@ const PAGES={
  dungeon:{t:'던전',d:'골렘의 미궁 · 야탄 신전 · 뱀파이어 도시',i:'i-portal',b:'new'},
  name:{t:'캐릭터명 검사기',d:'닉네임 규칙 · 후보 · 생성 가능 서버',i:'i-check',b:'new'},
  quests:{t:'메인 퀘스트 · 미션',d:'0~8막 164개 · 진행 % · 일일 미션 추천',i:'i-guide',b:'new'},
+ lore:{t:'세계관 · 원작',d:'모르페우스 · 어비스 · 그리드 · 레베카 설정',i:'i-home',b:'new'},
  archive:{t:'탐사 · 아카이브',d:'데이터 큐브 · 히든 퀘스트 · 지역 달성도 체크리스트',i:'i-map'},
  prob:{t:'확률 총정리',d:'강화 · 축복 · 오버기어드 · 소환 · 잠재력 공식 확률',i:'i-anvil'},
  craft:{t:'제작 도감',d:'레시피 396종 · 재료 · 성공률 · 골드',i:'i-anvil'},
@@ -63,7 +64,7 @@ const PAGES={
 (()=>{try{let pv=sessionStorage.getItem('tn_prev');if(pv===null){pv=localStorage.getItem('tn_vd')||'';sessionStorage.setItem('tn_prev',pv)}window.__PREV=pv}catch(e){window.__PREV=''}})();
 (()=>{const P=window.PDATE;if(!P)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);for(const k in PAGES){if(PAGES[k].b==='new')delete PAGES[k].b;if(P[k]===td&&!PAGES[k].b)PAGES[k].b='new'}})();
 window.PAGES=PAGES;
-const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','name','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','quests','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','roadmap','bm','about']}];
+const GROUPS=[{n:'도구',e:'TOOLS',k:['sim','daily','quiz','godhand','enhance','calc','gear','growth','trade','timer','name','homework','backup']},{n:'가이드',e:'GUIDES',k:['prob','hunt','dungeon','lvplan','drops','mining','collect','weapons','starter','map','here','codex','archive','hidden','quests','craft','titles','achieve','pets','outfit','systems']},{n:'정보',e:'INFO',k:['coupons','faq','streamers','vote','news','videos','official','lore','roadmap','bm','about']}];
 const link=k=>`<a href="/${k}/" data-k="${k}">${med(PAGES[k].i,'sm')}<span>${PAGES[k].t}<small>${PAGES[k].d}</small></span></a>`;
 $('#menu').innerHTML=GROUPS.map((g,gi)=>`<div class="dd" data-g="${gi}"><button type="button" aria-haspopup="true">${g.n}</button><div class="ddm">${g.k.map(link).join('')}</div></div>`).join('');
 $('#drawer').innerHTML=GROUPS.map(g=>`<h4>${g.e}</h4>${g.k.map(link).join('')}`).join('');
@@ -91,6 +92,7 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-12-01','세계관 · 원작 정리 페이지','lore'],
  ['2026-12-01','오늘 밤 9시 오버토크 라이브 안내, 확인 중인 현상(던전 초기화 남은 시간) 추가, 14일 출석부 「12/2 안에 첫 접속」 안내, 인기 공략 영상 4편 추가','news'],
  ['2026-12-01','수집 도감: 내 무기(대검 · 활 · 지팡이 · 바이블) 고르면 가성비 좋은 수집부터 추천','collect'],
  ['2026-12-01','12/2 정기점검(5:00~8:30) 한눈에 + 보상 우편 기한, 판미르 서버 생성 제한, 상점 「레베카의 월간 축복」, 11/30 비정상 이용 조치 반영','news'],
@@ -162,12 +164,12 @@ const CHG=[
  box.innerHTML=`<div class="since today"><b>${isT?'🆕 오늘 업데이트':'🆕 어제 업데이트'}</b> <span class="mute small">매일 아침 공식 공지 · 방송을 보고 바로 반영해요</span><div class="sl">${L.slice(0,8).map(c=>`<a href="#${c[2]}">${esc(c[1])}</a>`).join('')}</div></div>`})();
 (()=>{const box=document.getElementById('myBox');if(!box)return;const it=[];const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
  const hw=g('dn-hw');if(hw&&hw.items&&hw.items.length){const td=new Date(Date.now()-5*3600e3).toLocaleDateString('ko-KR');const L=hw.cs&&hw.cs.length?hw.cs.flatMap(x=>x.items):hw.items;const c=hw.d===td?L.filter(i=>i.c).length:0;it.push(`<a href="/homework/">📋 오늘 숙제${hw.cs&&hw.cs.length>1?' ('+hw.cs.length+'캐릭)':''} <b>${c}/${L.length}</b>${c>=L.length?' 끝!':''}</a>`)}
- const bs=(g('dn-boss')||[]).filter(b=>b.at&&b.at>Date.now()).sort((a,b)=>a.at-b.at);if(bs.length){const m=Math.round((bs[0].at-Date.now())/60000);it.push(`<a href="/timer/">⏱ ${esc(bs[0].n)} <b>${m<60?m+'분':Math.floor(m/60)+'시간 '+m%60+'분'}</b> 뒤</a>`)}
+ const bs=(g('dn-boss')||[]).filter(b=>b.at&&b.at>Date.now()).sort((a,b)=>a.at-b.at);if(bs.length){const m=Math.round((bs[0].at-Date.now())/60000);it.push(`<a href="/timer/">⏱ ${esc(bs[0].n)} <b>${m<60?m+'분':Math.floor(m/60)+'시간 '+m%60+'분'}</b> 뒤</a>`)}else it.push(`<a href="/timer/">⏱ 다음 보스 — <b>서버별 타이머</b></a>`);
  {const td=Math.floor((Date.now()+9*36e5)/864e5),dq=g('tn_daily'),h=dq&&dq.hist&&dq.hist[td],at=g('tn_att')||[];let st=0;{const S=new Set(at);let d=S.has(td)?td:td-1;while(S.has(d)){st++;d--}}
   it.unshift(h&&h.length>=5?`<a href="/daily/">🧠 오늘의 퀴즈 <b>${h.filter(Boolean).length}/5</b>${st>1?' · 📅 '+st+'일 연속':''}</a>`:`<a href="/daily/" class="hot">🧠 오늘의 퀴즈 <b>${h&&h.length?h.length+'/5 푸는 중':'풀기'}</b>${st>1?' · 📅 '+st+'일 연속 출석':''}</a>`)}
  {const hr=g('tn_here'),cm0=g('tn_cube')||{};if(hr&&hr.r){const l=5-Object.keys(cm0).filter(k=>k.startsWith(hr.r+'|')).length;it.unshift(`<a href="/here/" class="hot">📍 ${esc(hr.r)} ${l>0?'큐브 '+l+'개 남음':'큐브 완료'} · 이어서 하기</a>`)}else it.push(`<a href="/here/">📍 지금 여기 — 지역별 남은 것</a>`)}
  {const cm=g('tn_cube');const n=cm?Object.keys(cm).length:0;if(n)it.push(`<a href="/archive/">📦 데이터 큐브 <b>${n}/70</b>${n>=70?' 완료!':''}</a>`)}
- {const ms=g('tn_msn');if(ms){const p=Object.values(ms.w||{}).filter(Boolean).length;it.push(`<a href="/coupons/">🎯 8주 미션 <b>${p}/48</b></a>`)}}
+ {const ms=g('tn_msn');if(ms){const p=Object.values(ms.w||{}).filter(Boolean).length;const E=[['en',[50,100,200]],['ds',[50,100]],['mk',[10000,30000,50000]]];const ed=E.reduce((a,[k,L])=>a+L.filter(x=>(ms[k]||0)>=x).length,0);it.push(`<a href="/coupons/">🎯 출시 미션 · 강화 지원 <b>${ed}/8</b> · 8주 <b>${p}/48</b></a>`)}else if(Date.now()<Date.parse('2026-12-09T05:00:00+09:00'))it.push(`<a href="/coupons/" class="hot">🎯 출시 미션 — <b>남은 횟수 계산</b></a>`)}
  let sv='';try{sv=localStorage.getItem('tn_sv')||''}catch(e){}if(sv)it.unshift(`<a href="/streamers/">⭐ 내 서버 <b>${esc(sv)}</b></a>`);
  const hq=g('tn_hq');if(hq&&hq.done){const n=Object.keys(hq.done).length;if(n)it.push(`<a href="/hidden/">🗝 히든 퀘스트 <b>${n}/156</b></a>`)}
  const cl=g('tn_col');if(cl&&cl.done){const v=Object.values(cl.done);if(v.length)it.push(`<a href="/collect/">📦 수집 완료 <b>${v.filter(x=>x===2).length}</b>${v.some(x=>x===1)?' · 절반 '+v.filter(x=>x===1).length:''}</a>`)}
@@ -2175,6 +2177,10 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
  const sec=document.querySelector('[data-v="quests"]');if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}}).observe(sec)}else go();
  if(location.pathname.indexOf('/quests')===0||location.hash==='#quests')go();
 })();
+// 세계관 페이지 (정적)
+
+// 상자 구성품 검색
+(()=>{const q=document.getElementById('bxQ');if(!q)return;q.addEventListener('input',()=>{const v=q.value.trim();document.querySelectorAll('#bxL details.bxd').forEach(d=>{const hit=!v||d.textContent.includes(v);d.style.display=hit?'':'none';if(v&&hit&&!d.querySelector('details'))d.open=true})})})();
 // ---------- 탐사 지도 ----------
 // ---------- 큐브 위치 영상 (유튜버 영상 해당 장면부터) ----------
 const CVID={'윈스톤':{0:[['6wEMATGnFRQ',52,'바니오'],['lasZ70eCLTo',85,'주든']],1:[['6wEMATGnFRQ',199,'바니오'],['lasZ70eCLTo',113,'주든']],2:[['6wEMATGnFRQ',295,'바니오'],['lasZ70eCLTo',41,'주든']],3:[['6wEMATGnFRQ',383,'바니오']],4:[['6wEMATGnFRQ',577,'바니오']]},
