@@ -1,0 +1,58 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>관리자 실시간 접속 - AI만렙</title><meta name="description" content="관리자용">
+<link rel="canonical" href="https://aimanleb.com/live-ee677a/"><link rel="alternate" type="application/rss+xml" title="AI만렙 가이드" href="/rss.xml"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta property="og:type" content="website"><meta property="og:title" content="관리자 실시간 접속 - AI만렙"><meta property="og:description" content="관리자용">
+<meta property="og:url" content="https://aimanleb.com/live-ee677a/"><meta property="og:image" content="https://aimanleb.com/assets/og.jpg"><meta property="og:site_name" content="AI만렙">
+<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="/assets/logo.svg"><link rel="stylesheet" href="/assets/site.css">
+<!-- 애드센스 승인 신청 시 여기에 애드센스 코드가 들어갑니다 (ADSENSE_ID) --><meta name="robots" content="noindex,nofollow"></head><body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/logo.svg" alt=""><span>AI만렙</span></a><nav><a href="/learn/">AI 강의</a><a href="/news/">AI 뉴스</a><a href="/tools/">AI 도구</a><a href="/vs/">AI 비교</a><a href="/playground/">AI 놀이터</a><a href="/ai/">AI 바로 쓰기</a><a href="/words/">AI 용어 사전</a><a href="/#chat">AI 채팅</a></nav></div></header>
+<main><style>.lv-wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}.lv-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lv-top h1{margin:0;font-size:30px;letter-spacing:-.8px}
+.dot{width:12px;height:12px;border-radius:50%;background:#22C55E;animation:pulse 1.6s infinite;display:inline-block}.lv-sub{color:var(--mut);font-size:14px;margin-left:auto}
+.lv-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-top:20px}.lv-card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:22px}
+.lv-card h3{margin:0 0 12px;font-size:15px;color:var(--sub);font-weight:700}.big{font-size:86px;font-weight:900;letter-spacing:-3px;line-height:1;color:var(--brand)}.big small{font-size:26px;color:var(--tx);margin-left:6px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln);font-size:16px}.kv b{color:var(--brand)}.kv:last-child{border:0}
+.feed{height:340px;overflow-y:auto;font-size:15px}.feed div{padding:7px 0;border-bottom:1px solid var(--ln)}.feed b{color:var(--brand);margin-right:6px}.feed small{color:var(--mut);margin-left:6px}
+.who{display:flex;flex-wrap:wrap;gap:8px}.who span{background:var(--brandbg);color:var(--brand);font-weight:700;border-radius:99px;padding:5px 12px;font-size:14px}
+canvas{width:100%;height:160px}.ev div{font-size:14px;padding:5px 0;border-bottom:1px solid var(--ln)}.ev small{color:var(--mut);margin-right:8px}
+@media(max-width:900px){.lv-grid{grid-template-columns:1fr}}</style>
+<div class="lv-wrap"><div class="lv-top"><span class="dot"></span><h1>관리자 · 실시간 접속</h1><span class="lv-sub" id="upd">연결 중…</span></div>
+<div class="lv-grid">
+<div class="lv-card"><h3>지금 접속 중</h3><div class="big"><span id="now">-</span><small>명</small></div><div style="margin-top:14px;color:var(--sub);font-size:15px">오늘 방문 <b id="vtoday">-</b>명 · 누적 방문자 <b id="vall">-</b>명<br><small>이 화면을 연 뒤 최고 동시 접속 <b id="peak">0</b>명</small></div></div>
+<div class="lv-card"><h3>지금 보고 있는 페이지</h3><div id="pages"><div class="kv"><span>불러오는 중…</span></div></div></div>
+<div class="lv-card"><h3>광장에 있는 사람</h3><div class="who" id="who"><span>-</span></div></div>
+<div class="lv-card" style="grid-column:span 2"><h3>접속자 추이 (10초마다)</h3><canvas id="cv" width="1200" height="320"></canvas></div>
+<div class="lv-card"><h3>들어오고 나간 기록</h3><div class="ev feed" id="ev" style="height:200px"></div></div>
+<div class="lv-card" style="grid-column:span 3"><h3>라운지 · 광장 채팅 (실시간)</h3><div class="feed" id="chat"></div></div>
+</div><p class="meta" style="margin-top:14px">열어 두면 자동으로 계속 갱신돼요. 접속자는 최근 90초 안에 활동한 사람만 세고, 방문자 수는 같은 기기에서 여러 번 와도 하루 1명으로 세요. (2026년 11월 23일부터 집계)</p></div>
+<script type="module">
+const C={databaseURL:"https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tuzaworld-f5ebf"};const B='https://www.gstatic.com/firebasejs/13.4.0/';
+const $=i=>document.getElementById(i);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAME={'/':'홈 (라운지)','/learn/':'AI 강의 목록','/news/':'AI 뉴스','/tools/':'AI 도구','/words/':'용어 사전','/app/':'광장 페이지','/about/':'소개','/contact/':'문의','/guide/':'경제 가이드'};
+const pname=p=>NAME[p]||(p.startsWith('/learn/')?'강의: '+p.split('/')[2]:p.startsWith('/guide/')?'가이드 글':p);
+const hm=t=>new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const [A,D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-database.js')]);const db=D.getDatabase(A.getApps().length?A.getApp():A.initializeApp(C));
+let off=0;D.onValue(D.ref(db,'.info/serverTimeOffset'),x=>{off=x.val()||0});const now=()=>Date.now()+off;
+let web={},plaza={},prev=new Set(),seenAll=new Set(),peak=0,hist=[],first=true;
+const ev=(t)=>{const d=document.createElement('div');d.innerHTML=`<small>${hm(Date.now())}</small>${t}`;$('ev').prepend(d)};
+function render(){const t=now(),live={};for(const id in web){if(t-web[id].t<9e4)live[id]={p:web[id].p}}for(const id in plaza){if(t-plaza[id].t<9e4)live[id]={p:'광장',n:plaza[id].n}}
+ const ids=Object.keys(live);$('now').textContent=ids.length;peak=Math.max(peak,ids.length);$('peak').textContent=peak;ids.forEach(i=>seenAll.add(i));
+ const cnt={};ids.forEach(i=>{const k=live[i].p==='광장'?'아바타 광장':pname(live[i].p||'/');cnt[k]=(cnt[k]||0)+1});
+ $('pages').innerHTML=Object.keys(cnt).length?Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${v}명</b></div>`).join(''):'<div class="kv"><span>지금은 아무도 없어요</span></div>';
+ const ns=ids.filter(i=>live[i].n).map(i=>live[i].n);$('who').innerHTML=ns.length?ns.map(n=>`<span>${esc(n)}</span>`).join(''):'<span style="background:#F1F2F7;color:#6B7290">비어 있음</span>';
+ if(!first){ids.forEach(i=>{if(!prev.has(i))ev(`🟢 들어옴 · ${esc(live[i].n||'방문자')} → ${esc(live[i].p==='광장'?'아바타 광장':pname(live[i].p||'/'))}`)});[...prev].forEach(i=>{if(!live[i])ev('⚪ 나감')})}
+ prev=new Set(ids);first=false;$('upd').textContent='마지막 갱신 '+hm(Date.now());}
+function chart(){hist.push($('now').textContent|0);if(hist.length>360)hist.shift();const c=$('cv'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);const mx=Math.max(3,...hist);
+ x.strokeStyle='#E8EAF2';x.lineWidth=1;for(let k=0;k<=mx;k+=Math.max(1,Math.ceil(mx/4))){const y=H-20-(H-40)*k/mx;x.beginPath();x.moveTo(40,y);x.lineTo(W,y);x.stroke();x.fillStyle='#8A90A6';x.font='22px sans-serif';x.fillText(k,6,y+7)}
+ x.strokeStyle='#5B4CF0';x.lineWidth=4;x.beginPath();hist.forEach((v,i)=>{const px=40+(W-50)*(hist.length<2?1:i/(hist.length-1)),py=H-20-(H-40)*v/mx;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+D.onValue(D.ref(db,'online'),sn=>{web={};sn.forEach(c=>{const v=c.val();if(typeof v==='number')web[c.key]={t:v,p:'/'};else if(v&&typeof v.t==='number')web[c.key]={t:v.t,p:v.p||'/'}});render()});
+D.onValue(D.query(D.ref(db,'plaza'),D.limitToLast(60)),sn=>{plaza={};sn.forEach(c=>{const v=c.val();if(v&&v.t)plaza[c.key]={t:v.t,n:String(v.n||'방문자').slice(0,12)}});render()});
+D.onChildAdded(D.query(D.ref(db,'chat'),D.limitToLast(50)),sn=>{const v=sn.val();if(!v||!v.m)return;const d=document.createElement('div');d.innerHTML=`<b>${v.s==='p'?'🏙 ':''}${esc(String(v.n||'방문자').slice(0,12))}</b>${esc(String(v.m).slice(0,60))}<small>${v.t?hm(v.t):''}</small>`;$('chat').prepend(d)});
+const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);D.onValue(D.ref(db,'visits/'+day),sn=>{$('vtoday').textContent=sn.size});D.onValue(D.ref(db,'uniq'),sn=>{$('vall').textContent=sn.size});setInterval(render,5000);setInterval(chart,10000);setTimeout(chart,1500);
+</script></main>
+<footer><div class="wrap"><div class="fgrid">
+<div><div class="flogo"><img src="/assets/logo.svg" alt="">AI만렙</div><p>AI에 대한 모든 것<br>강의 · 뉴스 · 도구 · 용어 사전 · AI 대결</p></div>
+<div><b>배우기</b><a href="/learn/">AI 강의</a><a href="/news/">AI 뉴스</a><a href="/tools/">AI 도구 모음</a><a href="/vs/">AI 비교</a><a href="/playground/">AI 놀이터</a><a href="/ai/">AI 바로 쓰기</a><a href="/words/">AI 용어 사전</a><a href="/what/">AI 종류 · 요금</a><a href="/#chat">AI 채팅</a></div>
+<div><b>AI만렙</b><a href="/about/">소개</a><a href="/contact/">문의하기</a></div>
+<div><b>정책</b><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></div></div>
+<div class="fbot"><p>AI만렙은 코딩 없이 AI를 쉽게 배우는 공부 서비스예요. AI 뉴스는 각 출처의 내용을 AI만렙이 쉬운 말로 요약했으며 원문 링크를 함께 표시해요.</p><p>소개된 AI 도구의 기능·요금·가입 나이 조건은 각 서비스 사정에 따라 바뀔 수 있어요.</p><p>© 2026 AI만렙. All rights reserved.</p></div></div></footer></body></html>

@@ -1,0 +1,84 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI는 어떻게 말을 할까? 다음 단어 맞히기의 비밀 - AI만렙</title><meta name="description" content="ChatGPT 같은 AI 챗봇이 말을 만드는 원리를 &quot;다음 단어 맞히기&quot; 게임으로 5분 만에 이해해요. 퀴즈와 AI 질문 연습까지.">
+<link rel="canonical" href="https://aimanleb.com/learn/how-ai-talks/"><link rel="alternate" type="application/rss+xml" title="AI만렙 가이드" href="/rss.xml"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta property="og:type" content="article"><meta property="og:title" content="AI는 어떻게 말을 할까? 다음 단어 맞히기의 비밀 - AI만렙"><meta property="og:description" content="ChatGPT 같은 AI 챗봇이 말을 만드는 원리를 &quot;다음 단어 맞히기&quot; 게임으로 5분 만에 이해해요. 퀴즈와 AI 질문 연습까지.">
+<meta property="og:url" content="https://aimanleb.com/learn/how-ai-talks/"><meta property="og:image" content="https://aimanleb.com/assets/og.jpg"><meta property="og:site_name" content="AI만렙">
+<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="/assets/logo.svg"><link rel="stylesheet" href="/assets/site.css">
+<!-- 애드센스 승인 신청 시 여기에 애드센스 코드가 들어갑니다 (ADSENSE_ID) --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI는 어떻게 말을 할까? 다음 단어 맞히기의 비밀", "description": "ChatGPT 같은 AI 챗봇이 말을 만드는 원리를 \"다음 단어 맞히기\" 게임으로 5분 만에 이해해요. 퀴즈와 AI 질문 연습까지.", "datePublished": "2026-11-23", "author": {"@type": "Organization", "name": "AI만렙"}, "publisher": {"@type": "Organization", "name": "AI만렙"}, "mainEntityOfPage": "https://aimanleb.com/learn/how-ai-talks/"}</script></head><body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/logo.svg" alt=""><span>AI만렙</span></a><nav><a href="/learn/" class=on>AI 강의</a><a href="/news/">AI 뉴스</a><a href="/tools/">AI 도구</a><a href="/vs/">AI 비교</a><a href="/playground/">AI 놀이터</a><a href="/ai/">AI 바로 쓰기</a><a href="/words/">AI 용어 사전</a><a href="/#chat">AI 채팅</a></nav></div></header>
+<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › <a href="/learn/">AI 강의</a> › AI 첫걸음</p>
+<article class="lesson"><span class="meta" style="color:var(--brand);font-weight:700">🤖 AI 첫걸음 · 1강 · 5분</span><h1>AI는 어떻게 말을 할까? 다음 단어 맞히기의 비밀</h1><p class="meta">AI만렙 · 2026-11-23</p>
+<!-- 광고 위치 1 -->
+
+<p><strong>한 줄 요약</strong>: AI 챗봇은 "다음에 올 말"을 엄청나게 잘 맞히는 프로그램이에요. 생각해서 말한다기보다, 가장 그럴듯한 다음 조각을 하나씩 이어 붙여서 문장을 만들어요.</p>
+
+<h2>1. 빈칸 맞히기 게임을 해 봐요</h2>
+<p>아래 문장의 빈칸에 들어갈 말을 떠올려 보세요. 아마 "돌멩이"를 떠올린 사람은 없을 거예요. 우리 머릿속에도 "이 다음엔 이 말이 자주 오더라"는 감각이 있거든요. AI는 이 감각을 숫자(확률)로 가지고 있어요.</p>
+<div class="demo" id="demo">
+  <div class="sent">오늘 점심은 맛있는 <u id="slot">___</u></div>
+  <div class="row"><span>김치찌개</span><div><i style="width:0" data-w="38"></i></div><span>38%</span></div>
+  <div class="row"><span>라면</span><div><i style="width:0" data-w="27"></i></div><span>27%</span></div>
+  <div class="row"><span>햄버거</span><div><i style="width:0" data-w="21"></i></div><span>21%</span></div>
+  <div class="row"><span>떡볶이</span><div><i style="width:0" data-w="14"></i></div><span>14%</span></div>
+  <div class="row"><span>돌멩이</span><div><i style="width:0" data-w="0.3"></i></div><span>0%</span></div>
+  <button id="pick">🎲 AI처럼 다음 단어 고르기</button>
+  <p style="font-size:13px;color:#9aa6c8;margin:10px 0 0">※ 이해를 돕기 위한 예시 숫자예요. 버튼을 여러 번 눌러 보세요. 확률이 높은 단어가 자주 나오지만 매번 같지는 않아요.</p>
+</div>
+<p>버튼을 여러 번 누르면 대부분 김치찌개나 라면이 나오지만 가끔 떡볶이도 나와요. 그래서 <strong>같은 질문을 해도 AI 답이 조금씩 달라지는 거예요.</strong></p>
+
+<h2>2. 이 감각은 어디서 생겼을까?</h2>
+<p>AI는 책, 기사, 웹사이트 같은 어마어마한 양의 글을 읽으면서 빈칸 맞히기 연습을 했어요. 문장의 한 부분을 가리고 맞혀 보고, 틀리면 속의 숫자를 아주 조금 고치고, 이걸 셀 수 없이 반복했어요. 이 과정을 <strong>학습</strong>이라고 불러요.</p>
+<p>그렇게 연습을 많이 한 결과, 단순히 단어만 맞히는 게 아니라 문법, 말투, 상식, 글의 흐름까지 흉내 낼 수 있게 됐어요. 이런 AI를 <strong>거대 언어 모델(LLM)</strong>이라고 해요.</p>
+
+<h2>3. AI는 글을 "조각"으로 읽어요</h2>
+<p>AI는 글을 우리처럼 글자 단위로 보지 않고, <strong>토큰</strong>이라는 조각으로 잘라서 봐요. "맛있는 김치찌개"는 "맛있", "는", "김치", "찌개"처럼 나뉠 수 있어요. AI는 토큰 하나를 고르고, 그걸 붙인 다음, 또 다음 토큰을 고르는 식으로 답을 만들어요. 답이 한 글자씩 타닥타닥 나오는 이유가 이거예요.</p>
+
+<h2>4. 그래서 조심해야 할 점</h2>
+<ul>
+<li><strong>그럴듯한 거짓말</strong>: AI는 "맞는 말"이 아니라 "그럴듯한 말"을 고르기 때문에, 없는 책 제목이나 틀린 숫자를 자신 있게 말할 때가 있어요. 이걸 <strong>환각(할루시네이션)</strong>이라고 해요.</li>
+<li><strong>최신 소식</strong>: 공부를 끝낸 시점 이후의 일은 모를 수 있어요. 검색 기능이 없는 AI라면 특히 그래요.</li>
+<li><strong>중요한 건 확인</strong>: 숙제, 건강, 돈 같은 중요한 내용은 꼭 교과서나 공식 사이트에서 한 번 더 확인해요.</li>
+</ul>
+
+<h2>5. AI에게 이렇게 물어보세요</h2>
+<p>AI는 앞에 있는 글을 보고 다음 말을 고르니까, <strong>내가 앞에 써 준 말(질문)이 자세할수록 답이 좋아져요.</strong> 상황, 원하는 수준, 원하는 모양을 같이 알려 주세요.</p>
+<div class="tip">
+  <div class="bad">❌ <strong>아쉬운 질문</strong><br>광합성 알려줘</div>
+  <div class="good">✅ <strong>좋은 질문</strong><br>나는 중학교 2학년이야. 광합성을 친구한테 설명하듯 쉬운 말로 3줄로 알려 주고, 마지막에 확인 퀴즈 1개 내 줘.</div>
+</div>
+<p><strong>직접 해 보기</strong>: 지금 궁금한 걸 하나 골라서 "나는 ○○이야" + "○○하게 설명해 줘" + "○줄로" 를 붙여서 AI에게 물어보세요. 그냥 물어봤을 때와 비교해 보면 차이가 확 느껴질 거예요.</p>
+
+<h2>💡 하나 더: AI 회사는 "토큰"으로 요금을 매겨요</h2>
+<p>AI를 다른 회사 서비스에 붙여 쓰게 해 주는 AI 회사들은 보통 <strong>토큰 개수만큼 요금</strong>을 받아요. 질문이 길고 답이 길수록 토큰을 많이 쓰니까 돈이 더 들어요. 전기요금을 쓴 만큼 내는 것과 비슷한 구조예요. 그래서 요즘은 "같은 일을 더 적은 토큰으로" 하는 기술 경쟁도 치열해요.</p>
+
+<h2>✏️ 확인 퀴즈</h2><p class="meta">한 문제 맞힐 때마다 +10 XP, 다 풀면 보너스 +20 XP</p>
+<div class="quiz"><div class="q" data-a="1"><p>Q1. AI 챗봇이 문장을 만드는 기본 원리로 가장 알맞은 것은?</p><button data-i="0">인터넷에서 정답 문장을 그대로 복사한다</button><button data-i="1">다음에 올 가장 그럴듯한 말을 하나씩 골라 이어 붙인다</button><button data-i="2">사람이 미리 써 둔 답을 고른다</button><div class="ex">💡 AI는 앞의 글을 보고 다음에 올 토큰(조각)을 확률로 골라 이어 붙여요.</div></div><div class="q" data-a="0"><p>Q2. AI가 없는 정보를 진짜처럼 자신 있게 말하는 현상을 뭐라고 할까요?</p><button data-i="0">환각(할루시네이션)</button><button data-i="1">토큰</button><button data-i="2">업데이트</button><div class="ex">💡 AI는 &quot;맞는 말&quot;이 아니라 &quot;그럴듯한 말&quot;을 고르기 때문에 환각이 생길 수 있어요.</div></div><div class="q" data-a="2"><p>Q3. 다음 중 AI에게 더 좋은 답을 받을 수 있는 질문은?</p><button data-i="0">역사 알려줘</button><button data-i="1">임진왜란</button><button data-i="2">나는 중1이야. 임진왜란이 왜 일어났는지 쉬운 말로 3줄로 설명해 줘</button><div class="ex">💡 내 상황, 원하는 수준, 원하는 모양을 알려 줄수록 AI가 더 알맞은 다음 말을 고를 수 있어요.</div></div></div>
+<div class="done-box" id="donebox"><b>🎉 1강 완료!</b><p id="donemsg" style="margin:8px 0 16px;color:#cfd6ea"></p><a class="cta" href="/">홈에서 내 레벨 보기</a></div>
+<!-- 광고 위치 2 -->
+</article></div>
+<script>
+var AM={g:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+AM.day=function(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)};
+AM.visit=function(){var t=AM.day(),l=AM.g('am_last',''),st=AM.g('am_streak',0);if(l!==t){var y=new Date(Date.now()+9*3600e3-864e5).toISOString().slice(0,10);st=(l===y)?st+1:1;AM.s('am_streak',st);AM.s('am_last',t)}return st};
+AM.lv=function(xp){return Math.floor(xp/100)+1};
+AM.title=function(l){return ['AI 알','AI 새싹','AI 새싹','AI 탐험가','AI 탐험가','AI 고수','AI 고수','AI 고수','AI 장인','AI 장인'][Math.min(l-1,9)]||'AI 만렙'};
+</script><script>
+(function(){var slug='how-ai-talks';
+var b=document.getElementById('pick');if(b){var bars=[].slice.call(document.querySelectorAll('#demo .row i')),words=[].slice.call(document.querySelectorAll('#demo .row>span:first-child')).map(function(e){return e.textContent});
+var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){bars.forEach(function(i){i.style.width=i.dataset.w+'%'});io.disconnect()}});io.observe(document.getElementById('demo'));
+b.onclick=function(){var r=Math.random()*100,acc=0,k=0;for(;k<bars.length;k++){acc+=parseFloat(bars[k].dataset.w);if(r<acc)break}k=Math.min(k,bars.length-1);var s=document.getElementById('slot');s.textContent=words[k];s.animate&&s.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:250})}}
+var qs=[].slice.call(document.querySelectorAll('.quiz .q')),got=0,fin=0,done=AM.g('am_done',{});
+qs.forEach(function(q){q.querySelectorAll('button').forEach(function(btn){btn.onclick=function(){if(q.classList.contains('done'))return;q.classList.add('done');var ok=btn.dataset.i===q.dataset.a;btn.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[q.dataset.a].classList.add('right');if(ok)got++;fin++;
+if(fin===qs.length){var gain=got*10+20,first=!done[slug];if(first){AM.s('am_xp',AM.g('am_xp',0)+gain);done[slug]=AM.day();AM.s('am_done',done)}
+document.getElementById('donemsg').textContent=qs.length+'문제 중 '+got+'개 정답! '+(first?'+'+gain+' XP 획득':'이미 완료한 강의라 경험치는 한 번만 받아요');var d=document.getElementById('donebox');d.style.display='block';d.scrollIntoView({behavior:'smooth',block:'center'})}}})});AM.visit()})();
+</script></main><script type="module">try{const C={databaseURL:"https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tuzaworld-f5ebf"};const B='https://www.gstatic.com/firebasejs/13.4.0/';
+let uid;try{uid=localStorage.getItem('tw_uid')}catch(e){}if(!uid){uid='u'+Math.random().toString(36).slice(2,12)+Date.now().toString(36);try{localStorage.setItem('tw_uid',uid)}catch(e){}}
+const [A,D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-database.js')]);const db=D.getDatabase(A.getApps().length?A.getApp():A.initializeApp(C));const me=D.ref(db,'online/'+uid);D.onDisconnect(me).remove();
+const w=()=>D.set(me,{t:D.serverTimestamp(),p:decodeURIComponent(location.pathname).slice(0,60)}).catch(()=>{});w();setInterval(w,2e4);const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);D.set(D.ref(db,'visits/'+day+'/'+uid),true).catch(()=>{});D.set(D.ref(db,'uniq/'+uid),true).catch(()=>{});}catch(e){}</script>
+<footer><div class="wrap"><div class="fgrid">
+<div><div class="flogo"><img src="/assets/logo.svg" alt="">AI만렙</div><p>AI에 대한 모든 것<br>강의 · 뉴스 · 도구 · 용어 사전 · AI 대결</p></div>
+<div><b>배우기</b><a href="/learn/">AI 강의</a><a href="/news/">AI 뉴스</a><a href="/tools/">AI 도구 모음</a><a href="/vs/">AI 비교</a><a href="/playground/">AI 놀이터</a><a href="/ai/">AI 바로 쓰기</a><a href="/words/">AI 용어 사전</a><a href="/what/">AI 종류 · 요금</a><a href="/#chat">AI 채팅</a></div>
+<div><b>AI만렙</b><a href="/about/">소개</a><a href="/contact/">문의하기</a></div>
+<div><b>정책</b><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></div></div>
+<div class="fbot"><p>AI만렙은 코딩 없이 AI를 쉽게 배우는 공부 서비스예요. AI 뉴스는 각 출처의 내용을 AI만렙이 쉬운 말로 요약했으며 원문 링크를 함께 표시해요.</p><p>소개된 AI 도구의 기능·요금·가입 나이 조건은 각 서비스 사정에 따라 바뀔 수 있어요.</p><p>© 2026 AI만렙. All rights reserved.</p></div></div></footer></body></html>
