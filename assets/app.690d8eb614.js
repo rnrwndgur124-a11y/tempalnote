@@ -77,7 +77,7 @@ const FEAT=[['hidden','히든 퀘스트 156개','언제 열리고 어디서 시�
 const featDraw=V=>{const L=FEAT.map((f,i)=>[f,i]);if(V)L.sort((a,b)=>((a[0][4]==='hot'?0:1)-(b[0][4]==='hot'?0:1))||((V[b[0][0]]||0)-(V[a[0][0]]||0))||(a[1]-b[1]));$('#homeFeat').innerHTML=L.map(([f],i)=>`<a class="fc${i>=6?' fmore':''}" href="#${f[0]}"><div class="ft" style="background-image:url(${IB}${f[3]})">${f[5]?`<span class="fb ${f[4]}">${f[5]}</span>`:''}</div><h3>${f[1]}</h3><p>${f[2]}</p></a>`).join('')};featDraw();
 {const fb=document.getElementById('featMore');if(fb)fb.onclick=()=>{const g=document.getElementById('homeFeat');g.classList.toggle('open');fb.textContent=g.classList.contains('open')?'접기 ▴':'기능 전체 보기 ▾'}}
 setTimeout(()=>{if(!window.__pvGet||!document.getElementById('homeFeat'))return;Promise.all([__pvGet(0),__pvGet(1)]).then(([a,b])=>{const V={};for(const k in a)if(k[0]!=='x')V[k]=(V[k]||0)+a[k];for(const k in b)if(k[0]!=='x')V[k]=(V[k]||0)+b[k];let T=0;for(const k in V)T+=V[k];if(T>=300)featDraw(V)})},1200);
-const EVS=[['HOT WEEKEND 접속 선물 (저녁 7·9·11시 창, 우편 1일)','2026-12-01','#coupons','12월 1일(화) 새벽 1시 59분까지 매일 저녁','2026-12-01T01:59:00+09:00'],['클래스 · 갓 핸드 · 장비 성장 핫딜 (3일 한정)','2026-11-30','#bm','11월 30일(월) 밤 11시 58분까지','2026-11-30T23:58:00+09:00'],['「그리드의」 클래스 · 갓 핸드 핫딜 (기간 연장)','2026-12-09','#bm','12월 9일(수) 새벽 4시 59분까지','2026-12-09T04:59:00+09:00'],['점검 재화(코인 환급 · 거래소 정산) 우편','2026-12-03','#coupons','12월 3일(목) 밤 11시 59분까지 캐릭터 우편함','2026-12-03T23:59:00+09:00'],['최초의 초월자 기념 접속 선물 (계정당 1회)','2026-12-01','#coupons','12월 1일(화) 밤 11시 59분까지 접속','2026-12-01T23:59:00+09:00'],['구글 플레이 게임즈 PC 결제 30% 할인','2026-11-30','#coupons','11월 30일(월) 밤 11시 59분까지','2026-11-30T23:59:00+09:00'],['카카오페이 App Store 결제 포인트백 (선착순 · 응모 필수)','2026-11-30','#bm','11월 30일(월) 밤 11시 59분까지','2026-11-30T23:59:00+09:00'],['KT · LG U+ 휴대폰 결제 청구 할인 (응모 필수)','2026-12-09','#bm','12월 9일(수) 밤 11시 59분까지','2026-12-09T23:59:00+09:00'],['템빨고사 댓글 이벤트 · 플레이 포인트 9배','2026-12-02','#coupons','12월 2일(수) 밤 11시 59분까지','2026-12-02T23:59:00+09:00'],['템빨 정주행 챌린지 (웹툰 연계)','2026-12-11','#coupons','12월 11일(금) 밤 11시 59분까지','2026-12-11T23:59:00+09:00'],['접속만 해도 인기 주식 (SK증권 제휴 · 매일 추첨, 계좌 이벤트는 템빨 인게임 쿠폰 포함)','2026-12-23','#coupons','12월 23일(수)까지','2026-12-23T23:59:00+09:00'],['SOOP 드롭스 (주마다 쿠폰 3개)','2026-12-31','#coupons','12월 31일(목) 밤 11시 59분까지','2026-12-31T23:59:00+09:00'],['오버토크 라이브 방송 (유튜브 · SOOP)','2026-12-01','#official','12월 1일(화) 밤 9시 방송','2026-12-01T21:00:00+09:00'],['선점 캐릭터 생성 마감','2026-12-10','#starter','12월 10일(목)까지 생성','2026-12-10T23:59:00+09:00'],['구글 플레이 포인트 초보자 패키지','2026-12-31','#bm','12월 31일(목) 밤 11시 59분까지','2026-12-31T23:59:00+09:00'],['런칭 기념 14일 출석부','2026-12-16','#coupons'],['장비 강화 지원 미션','2026-12-09','#coupons'],['런칭 소환 · 성물 패키지','2026-12-09','#bm'],['첫걸음 응원 패키지 ₩9,900','2026-12-09','#bm'],['프리미엄 시즌 패스','2027-01-01','#bm'],['새로운 전설의 시작! 8주 미션','2027-01-21','#coupons']];
+const EVS=[['12/2 정기점검 보상 우편 (점검 뒤 접속)','2026-12-03','#coupons','12월 3일(목) 밤 11시 59분까지','2026-12-03T23:59:00+09:00'],['상점 「레베카의 월간 축복」 (계정당 4회)','2026-12-07','#bm','12월 7일(월) 새벽 4시 59분까지','2026-12-07T04:59:00+09:00'],['「그리드의」 클래스 · 갓 핸드 핫딜','2026-12-02','#bm','12월 2일(수) 새벽 4시 59분까지','2026-12-02T04:59:00+09:00'],['점검 재화(코인 환급 · 거래소 정산) 우편','2026-12-03','#coupons','12월 3일(목) 밤 11시 59분까지 캐릭터 우편함','2026-12-03T23:59:00+09:00'],['최초의 초월자 기념 접속 선물 (계정당 1회)','2026-12-01','#coupons','12월 1일(화) 밤 11시 59분까지 접속','2026-12-01T23:59:00+09:00'],['카카오페이 App Store 결제 포인트백 (선착순 · 응모 필수)','2026-11-30','#bm','11월 30일(월) 밤 11시 59분까지','2026-11-30T23:59:00+09:00'],['KT · LG U+ 휴대폰 결제 청구 할인 (응모 필수)','2026-12-09','#bm','12월 9일(수) 밤 11시 59분까지','2026-12-09T23:59:00+09:00'],['템빨고사 댓글 이벤트 · 플레이 포인트 9배','2026-12-02','#coupons','12월 2일(수) 밤 11시 59분까지','2026-12-02T23:59:00+09:00'],['템빨 정주행 챌린지 (웹툰 연계)','2026-12-11','#coupons','12월 11일(금) 밤 11시 59분까지','2026-12-11T23:59:00+09:00'],['접속만 해도 인기 주식 (SK증권 제휴 · 매일 추첨, 계좌 이벤트는 템빨 인게임 쿠폰 포함)','2026-12-23','#coupons','12월 23일(수)까지','2026-12-23T23:59:00+09:00'],['SOOP 드롭스 (주마다 쿠폰 3개)','2026-12-31','#coupons','12월 31일(목) 밤 11시 59분까지','2026-12-31T23:59:00+09:00'],['오버토크 라이브 방송 (유튜브 · SOOP)','2026-12-01','#official','12월 1일(화) 밤 9시 방송','2026-12-01T21:00:00+09:00'],['선점 캐릭터 생성 마감','2026-12-10','#starter','12월 10일(목)까지 생성','2026-12-10T23:59:00+09:00'],['구글 플레이 포인트 초보자 패키지','2026-12-31','#bm','12월 31일(목) 밤 11시 59분까지','2026-12-31T23:59:00+09:00'],['런칭 기념 14일 출석부','2026-12-16','#coupons'],['장비 강화 지원 미션','2026-12-09','#coupons'],['런칭 소환 · 성물 패키지','2026-12-09','#bm'],['첫걸음 응원 패키지 ₩9,900','2026-12-09','#bm'],['프리미엄 시즌 패스','2027-01-01','#bm'],['새로운 전설의 시작! 8주 미션','2027-01-21','#coupons']];
 function evRender(){const st=new Date('2026-11-26T00:00:00+09:00').getTime(),now=Date.now();
   $('#homeEv').innerHTML=[...EVS].filter(e=>new Date(e[4]||e[1]+'T05:00:00+09:00').getTime()>Date.now()).sort((a,b)=>new Date(a[4]||a[1])-new Date(b[4]||b[1])).map(e=>{const end=new Date(e[4]||e[1]+'T05:00:00+09:00').getTime(),d=Math.ceil((end-now)/864e5),pc=Math.min(100,Math.max(0,(now-st)/(end-st)*100));const [y,m,dd]=e[1].split('-');
     return `<a class="ev" href="${e[2]}"><b>${e[0]}</b><span class="evd ${d<=3?'hot':''}">${d>0?'D-'+d:'종료'}</span><small>${e[3]||(+m+'월 '+(+dd)+'일 새벽까지'+(e[0].includes('8주')?' (8주차 기준 예상)':''))}</small><span></span><span class="bar"><i style="width:${pc}%"></i></span></a>`}).join('')}
@@ -91,8 +91,9 @@ $('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('
  const d=pv.slice(5).replace('-','/');box.innerHTML=`<div class="since"><b>다시 오셨네요 👋</b> 지난 방문(${d}) 이후 바뀐 곳 <span class="mute">${ks.length}곳</span><div class="sl">${ks.slice(0,10).map(k=>`<a href="/${k}/">${esc(PAGES[k].t)}</a>`).join('')}</div></div>`})();
 // ---------- 오늘 업데이트 ----------
 const CHG=[
+ ['2026-12-01','수집 도감: 내 무기(대검 · 활 · 지팡이 · 바이블) 고르면 가성비 좋은 수집부터 추천','collect'],
+ ['2026-12-01','12/2 정기점검(5:00~8:30) 한눈에 + 보상 우편 기한, 판미르 서버 생성 제한, 상점 「레베카의 월간 축복」, 11/30 비정상 이용 조치 반영','news'],
  ['2026-11-30','스트리머 서버: 하스터 신크TV · 레가스 3내기 추가, 정윤종 · 남짱 소식 갱신 (SOOP 11/30)','streamers'],
- ['2026-11-30','판미르 서버 캐릭터 생성 제한 반영(서버 고르기 · 이름 검사기 🔒), 「그리드의」 핫딜 12/9까지 연장 반영','streamers'],
  ['2026-11-30','유튜브 공략 반영: 곡괭이 +5 · +6 효과(채광), 비접속 모드 실제 경험치 예시(FAQ), PC 그래픽 추천 설정, 인기 영상 추가','mining'],
  ['2026-11-30','제작 도감 레시피 396종으로 확대 + 레시피마다 필요한 대장장이 등급 · 「대장장이 등급 올리기 계산기」 추가','craft'],
  ['2026-11-29','확률 총정리에 「n번 하면 한 번이라도 뜰 확률 · 50/90/99% 필요 횟수 · 비용」 계산기 추가','prob'],
@@ -154,27 +155,6 @@ const CHG=[
  ['2026-11-28','추천 영상 2개: 45레벨까지 필수 체크 · 무과금 영웅 장비 풀셋','videos'],
  ['2026-11-28','지금 여기: 남은 히든 보상 미리 보기 · 추천 탐사 순서','here'],
  ['2026-11-28','숙제: 캐릭터 여러 개 · 주간 숙제 / 데이터 큐브 70곳 하나씩 체크','homework'],
- ['2026-11-27','지금 여기: 지역 하나 고르면 남은 큐브 · 히든 · 보스를 한 화면에','here'],
- ['2026-11-27','이번 주 투표: 무기 · 목표 클래스 인기 순위','vote'],
- ['2026-11-27','레벨별 할 일: 레벨만 넣으면 사냥터 · 보스 · 열리는 기능','lvplan'],
- ['2026-11-27','오늘의 템빨 퀴즈 · 출석 도장 · 업적 16개 추가','daily'],
- ['2026-11-27','탐사 지도: 지역마다 큐브 5곳 약도 · 채광 시간당 다이아 계산','map'],
- ['2026-11-27','사냥터 시간당 경험치 계산기 · 데이터 큐브 70곳 사냥터 안 위치','hunt'],
- ['2026-11-27','채광 — 광물 29종 위치 · 재료로 찾기 · 시간당 계산기','mining'],
- ['2026-11-27','아이템 도감 1,800종+ — 드롭 · 보상 · 수집 사용처까지','codex'],
- ['2026-11-27','칭호 72종 전부 · 펫 46종 이름 (지상 · 비행까지)','titles'],
- ['2026-11-27','성장 계산기 — 오버기어드 · 스킬 강화 · 잠재력 · 무기 개조 · 갓 핸드 · 펫','growth'],
- ['2026-11-27','수집 1,091개 전체 · 능력치로 찾기 · 내 효과 합계','collect'],
- ['2026-11-27','보스 35 · 사냥터 95곳 드롭 — 아이템으로 거꾸로 찾기','drops'],
- ['2026-11-27','히든 퀘스트 156개 — 시작 조건 · 위치 · 보상 · 내 진행 체크','hidden'],
- ['2026-11-27','데이터 큐브 70곳 — 14개 지역 전부','archive'],
- ['2026-11-27','사냥터 61곳 Lv.1~85 · 레베카 · 크라임 숲 · 지브라','hunt'],
- ['2026-11-27','코어 점수 보상 70단계 · 다음 보상 계산기','gear'],
- ['2026-11-27','보스 위치 전부 (사하란 오염된 존재 포함)','timer'],
- ['2026-11-27','연금 옵션 확률 계산기 · 장비 비교','gear'],
- ['2026-11-27','3일 한정 핫딜 · 「그리드의」 핫딜 정리','bm'],
- ['2026-11-27','점검 재화 우편(12/3까지) · 거래소 새 현상','coupons'],
- ['2026-11-27','서버 20개 · 방송인 34명 · 오늘 방송 화제','streamers'],
 ];
 (()=>{const box=document.getElementById('todayBox');if(!box)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const yd=new Date(Date.now()+9*3600e3-864e5).toISOString().slice(0,10);
  const L=CHG.filter(c=>c[0]===td||c[0]===yd);if(!L.length)return;const isT=L.some(c=>c[0]===td);
@@ -756,19 +736,21 @@ const ISSUES=[
 ];
 const ISSUE_AT='11월 29일 오후 9시 50분 기준';
 const NEWS=[
- ['11.30 17:30','「그리드의」 클래스 · 갓 핸드 핫딜 판매 기간 연장','₩55,000 패키지(STEP1) · ₩990 선물(STEP2) 모두 <b>12월 9일(수) 새벽 4:59</b>까지로 늘었어요. 3일 한정 핫딜(₩44,000)은 그대로 오늘 밤 11:58 마감 → <a href="/bm/">상점 정리</a>'],
- ['11.30 15:17','판미르 서버도 캐릭터 생성 제한','지금 새 캐릭터를 못 만드는 서버는 <b>레가스 · 라우엘 · 루나 · 그리드 · 판미르</b> 5곳이에요. 이름을 미리 선점했다면 그 이름으로는 만들 수 있어요 → <a href="/streamers/">다른 서버 고르기</a>'],
+ ['12.1 05:00','상점: 「레베카의 월간 축복」 패키지 (12/7 새벽까지)','12/1(화) 오전 5시 ~ 12/7(월) 새벽 4:59 · 계정당 4회 · ₩55,000 — 다이아 2,500 · 클래스 11회 소환권 3 · 갓 핸드 메모리 11회 소환권 3 · 드비리온의 경험치 물약 5 (+보너스 호감도 · 황금 코인 500). 같은 ₩55,000 「월간 소환 패키지」보다 다이아가 1,200 많고 소환권이 두 종류 다 들어 있어요 → <a href="/bm/">과금 효율</a>'],
+ ['11.30','12/2(수) 정기점검 오전 5시 ~ 8시 30분 + 보상','점검 중 접속 불가 · <b>비접속 모드가 끝나요</b> · 보스 전부 사라졌다가 정해진 시간에 다시 나옴 · 쿠폰 입력 페이지도 막혀요. 보상: 전투 주문서 24 · 속도의 물약 24 · 강화 선택 상자 12 · 일반 제작 재료 선택 상자 20 (전부 귀속, <b>12/3(목) 밤 11:59까지 접속</b>, 우편 보관 3일). 사망 페널티 무료 복구는 <b>점검 전에</b> 해 두세요'],
+ ['11.30 15:17','판미르 서버도 캐릭터 생성 제한','레가스 · 라우엘 · 루나 · 그리드에 이어 <b>판미르</b>도 새 캐릭터를 못 만들어요(이름 미리 선점한 사람은 예외). 새로 시작하면 다른 서버로 → <a href="/name/">서버 목록 · 캐릭터명 검사기</a>'],
+ ['11.30','비정상 이용 조치 (11/29 ~ 11/30)','홍보 · 광고 행위 12개 계정 3일 이용제한, 5,527개 계정 보호조치. 정상적으로 하던 중 걸렸다면 <b>본인 인증</b>을 마치면 다시 접속돼요'],
  ['11.29','확인 중: 데이터 큐브가 가끔 안 보이는 현상','특정 위치에서 큐브가 안 보이면 <b>캐릭터 선택 화면에 다녀오면</b> 다시 보여요. 곧 수정 예정(공식 확인 중인 현상) · <a href="/map/">탐사 지도</a>'],
  ['11.29 12:20','공식 쿠폰 THANKYOUSTORENO1 (구글 플레이 매출 1위 기념)','12월 9일(수) 밤 11:59까지 계정당 1번 — 강화 확정 상자 20 · 일반 보석 재료 확정 상자 10 · 경험치 물약 6 · 연금 확정 상자 5 · 베니스의 행운 상자 1. 안드로이드 · PC는 게임 안 환경설정 → 계정 → 쿠폰 등록, 아이폰은 홈페이지 → <a href="/coupons/">넣는 법</a>'],
  ['11.28 20:30','서버 안정화 · 대기열 완화 조치','11/28(토) 오후 8시 30분쯤 서버 안정화와 접속 대기열 완화 조치를 마쳤어요. 남은 불편은 계속 확인 중이라고 해요'],
  ['11.28 17:48','비정상 이용 계정 18,885개 보호조치','운영정책에 따라 <b>18,885개 계정</b>에 보호조치. 정상적으로 하던 중 걸렸다면 <b>본인 인증</b>을 마치면 다시 접속할 수 있어요(도용 예방 목적으로도 걸릴 수 있음)'],
- ['11.28 12:50','그리드 서버도 캐릭터 생성 제한 (공지 추가)','공지 「일부 서버 캐릭터 생성 제한 안내」에 <b>그리드</b>가 추가돼 지금 제한 서버는 <b>레가스 · 라우엘 · 루나 · 그리드</b>예요. 막힘 여부는 서버 선택 화면에 떠요 → <a href="/streamers/">서버 고르기</a>'],
+ ['11.27 12:50','그리드 서버도 캐릭터 생성 제한 (공지 추가)','공지 「일부 서버 캐릭터 생성 제한 안내」에 <b>그리드</b>가 추가돼 지금 제한 서버는 <b>레가스 · 라우엘 · 루나 · 그리드</b>예요. 막힘 여부는 서버 선택 화면에 떠요 → <a href="/streamers/">서버 고르기</a>'],
  ['11.27 20:27','루나 서버도 캐릭터 생성 제한','레가스 · 라우엘에 이어 <b>루나</b>도 27일 오후 8:27부터 새 캐릭터 생성이 막혔어요(이름 선점한 사람 제외)'],
  ['11.27 19:00','HOT WEEKEND 접속 선물 (11/27~12/1 저녁마다)','매일 저녁 7시 · 9시 · 11시에 시작하는 3시간 창마다 접속하면 계정당 1회 선물. <b>계정 우편 보관 1일</b> → <a href="/coupons/">시간표 보기</a>'],
  ['11.27 19:54','레가스 · 라우엘 다시 캐릭터 생성 제한','레가스(27일 오후 4:34) · 라우엘(오후 7:33) · 루나(오후 8:27)는 새 캐릭터를 못 만들어요. 이름을 미리 선점한 사람만 그 이름으로 생성 가능 → 새로 시작하면 <a href="/streamers/">다른 서버 고르기</a>'],
  ['11.27','11/28(토) ~ 30(월) 3일 한정 핫딜 3종','클래스 · 갓 핸드 핫딜 각 ₩44,000(계정당 3회), 장비 성장 핫딜 2,490다이아(연금 촉매제 각 30 · 강화 선택 상자 40 등) → <a href="/bm/">상점 정리</a>'],
  ['11.27 08:30','점검 끝 · 재화 지급 완료','길드 승격에 코인 쓴 사람 환급, 거래소에서 덜 받은 돈 정산 — <b>캐릭터 우편함, 12월 3일(목) 밤 11:59까지</b> → <a href="/coupons/">받을 우편</a>'],
- ['11.27 08:30','상점: 「그리드의」 클래스 · 갓 핸드 핫딜 추가','₩55,000 패키지(계정당 2회)를 다 사면 ₩990 에픽 소환권 선택 상자가 열려요. 12월 9일(수) 새벽 4:59까지(11/30 연장) → <a href="/bm/">상점 정리</a>'],
+ ['11.27 08:30','상점: 「그리드의」 클래스 · 갓 핸드 핫딜 추가','₩55,000 패키지(계정당 2회)를 다 사면 ₩990 에픽 소환권 선택 상자가 열려요. 12월 2일(수) 새벽 4:59까지 → <a href="/bm/">상점 정리</a>'],
  ['11.27','차원 핫타임 · 인마 대전 12일, 헬가오 레이드 26일 남음','게임 [보스 현황] → [콘텐츠] 탭 카운트다운 기준 12월 9일 · 23일 무렵 → <a href="/roadmap/">로드맵</a> · 보스 33종 목록은 <a href="/timer/">보스 타이머</a>'],
  ['11.26 22:40','최초의 초월자 탄생 기념 접속 선물','뜨뜨뜨뜨의 「그리뜨뜨」(레가스)가 공식 최초의 초월자. 12월 1일까지 접속하면 계정당 1번 — 골렘의 미궁 시간 충전권 30분 · 연금 선택 상자 5개 · 20만 골드 → <a href="/coupons/">받는 법</a>'],
  ['11.26 21:30','11월 27일(금) 오전 5시 ~ 8시 30분 임시점검','길드 승격 코인 · 서명 대폭 완화(+이미 쓴 코인 환급), 거래소 수수료 오류 수정, 점검 보상은 28일 밤 11:59까지 — <a href="#mt1127">위에 정리</a>'],
@@ -1316,7 +1298,7 @@ try{initScene()}catch(e){}
   draw()}
 })();
 // 쿠폰 마지막 확인 시각 (아침 업데이트 때 LASTCHK 를 바꾼다)
-const LASTCHK='2026-11-29T21:50:00+09:00';
+const LASTCHK='2026-12-01T08:50:00+09:00';
 document.querySelectorAll('.lastchk').forEach(e=>{const t=new Date(Date.parse(LASTCHK)+9*36e5),n=new Date(Date.now()+9*36e5),kd=x=>Math.floor(x/864e5),dd=kd(n)-kd(t),h=t.getUTCHours(),m=t.getUTCMinutes();e.textContent=(dd===0?'오늘':dd===1?'어제':(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일')+' '+(h<12?'오전 ':'오후 ')+((h%12)||12)+'시'+(m?' '+m+'분':'')});
 // 남은 기간 자동 계산 (한국 날짜 기준)
 document.querySelectorAll('.dleft').forEach(e=>{const kd=t=>Math.floor((t+9*36e5)/864e5),d=kd(Date.parse(e.dataset.end+'T00:00:00+09:00'))-kd(Date.now());e.textContent=d<0?'(끝남)':d===0?'(오늘 새벽 마감)':'(남은 기간 '+d+'일)';if(d<=2)e.style.color='#f3a26a'});
@@ -1595,6 +1577,9 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
  const enhOk=c=>{if(S.enh==='all')return true;const m=mx(c);return S.enh==='8'?m>=8:m===+S.enh};
  const txt=c=>(c[0]+' '+c[2].map(x=>D.items[x[0]][0]).join(' ')+' '+c[3].map(r=>D.stats[r[1]][0]).join(' ')).toLowerCase();
  const gain=(c,si)=>c[3].filter(r=>r[1]===si).reduce((a,r)=>a+r[2],0);
+ const WP={'대검':[0,1,16,57,41,10,46,70,43],'활':[0,1,26,40,49,10,46,60,43],'지팡이':[0,1,27,44,47,10,46,62,43],'바이블':[0,1,27,44,52,10,46,80,43]};let MXG=null;
+ const cost=c=>c[2].reduce((a,x)=>a+x[1]*(1+(x[2]||0)/3),0);
+ const eff=c=>{const P=WP[S.wp]||[];if(!MXG){MXG={};D.c.forEach(k=>k[3].forEach(r=>{MXG[r[1]]=Math.max(MXG[r[1]]||0,r[2])}))}let v=0;c[3].forEach(r=>{const w=P.indexOf(r[1]);if(w>=0)v+=(r[2]/(MXG[r[1]]||1))*(1-w*0.06)});return v/Math.max(1,cost(c))};
  function row(c){const st=S.done[c[0]]||0,sel=S.stat===''?-1:+S.stat;
   return `<div class="clr s${st}" data-n="${esc(c[0])}"><div class="clh"><b>${esc(c[0])}</b>${c[1]?`<span class="hqt">기간 ${esc(c[1])}</span>`:''}<span class="hqt">장비 ${c[2].length}칸${mx(c)?' · 최대 +'+mx(c):''}</span><button type="button" class="clst" aria-label="${esc(c[0])} 등록 상태 바꾸기">${['등록 전','절반','완료'][st]}</button></div>`+
   `<div class="cli">${c[2].map(x=>{const it=D.items[x[0]];return `<button type="button" data-q="${esc(it[0])}" title="어디서 나오는지 보기"><b class="drg ${GC[it[1]]||'g-n'}">●</b>${x[2]?'+'+x[2]+' ':''}${esc(it[0])}${x[1]>1?' ×'+x[1].toLocaleString():''}</button>`}).join('')}</div>`+
@@ -1603,17 +1588,20 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   if(!ks.length){MI.style.display='none';return}MI.style.display='';
   MI.innerHTML=`<div class="ch" style="margin-bottom:6px"><span class="med sm"><svg><use href="#i-check"/></svg></span><h3>지금 켜진 수집 효과 합계 <small class="mute" style="font-weight:500">${ks.length}종</small></h3></div><div class="clmine">${ks.sort((a,b)=>D.stats[a][2]-D.stats[b][2]).map(k=>`<span>${esc(D.stats[k][0])} <b>${val(+k,T[k])}</b></span>`).join('')}</div>`}
  function draw(keep){if(!D)return;if(!keep)lim=40;const w=(Q.value||'').trim().toLowerCase(),si=S.stat===''?-1:+S.stat;
-  let A=D.c.filter(c=>(!w||txt(c).includes(w))&&(si<0||c[3].some(r=>r[1]===si))&&enhOk(c)&&(!S.todo||(S.done[c[0]]||0)<2));
+  let A=D.c.filter(c=>(!w||txt(c).includes(w))&&(si<0||c[3].some(r=>r[1]===si))&&enhOk(c)&&(!S.todo||(S.done[c[0]]||0)<2)&&(!S.wp||c[3].some(r=>WP[S.wp].includes(r[1]))));
+  if(S.wp&&S.sort==='base')A=A.slice().sort((a,b)=>eff(b)-eff(a));
   if(S.sort==='few')A=A.slice().sort((a,b)=>a[2].length-b[2].length||mx(a)-mx(b));
   else if(S.sort==='big'&&si>=0)A=A.slice().sort((a,b)=>gain(b,si)-gain(a,si)||a[2].length-b[2].length);
   L.innerHTML=A.length?A.slice(0,lim).map(row).join(''):'<p class="mute">조건에 맞는 수집이 없어요.</p>';
   MO.style.display=A.length>lim?'':'none';MO.textContent=`더 보기 (남은 ${(A.length-lim).toLocaleString()}개)`;
   const dn=D.c.filter(c=>S.done[c[0]]===2).length,hf=D.c.filter(c=>S.done[c[0]]===1).length;
-  SM.innerHTML=`${A.length.toLocaleString()}개 보는 중 · 1,091개 중 완료 <b>${dn}</b> · 절반 ${hf}`+(si>=0?` · 「${esc(D.stats[si][0])}」 전부 모으면 <b>${val(si,A.reduce((a,c)=>a+gain(c,si),0))}</b>`:'')+(S.sort==='big'&&si<0?' · <b>효과 큰 순</b>은 능력치를 먼저 고르세요':'');
+  SM.innerHTML=`${A.length.toLocaleString()}개 보는 중 · 1,091개 중 완료 <b>${dn}</b> · 절반 ${hf}`+(si>=0?` · 「${esc(D.stats[si][0])}」 전부 모으면 <b>${val(si,A.reduce((a,c)=>a+gain(c,si),0))}</b>`:'')+(S.sort==='big'&&si<0?' · <b>효과 큰 순</b>은 능력치를 먼저 고르세요':'')+(S.wp?` · <b>${esc(S.wp)} 가성비 순</b>: 공격 · 명중 · 고정 피해처럼 ${esc(S.wp)}에 쓸모 있는 효과를 <b>적은 장비 · 낮은 강화로</b> 얻는 수집부터 (방어 효과는 뒤로)`:'');
+  [...document.getElementById('clWp').children].forEach(b=>b.classList.toggle('on',(b.dataset.w||'')===(S.wp||'')&&!!S.wp));
   [...OP.children].forEach(b=>b.classList.toggle('on',b.dataset.s?b.dataset.s===S.sort:!!S[b.dataset.f]));[...EN.children].forEach(b=>b.classList.toggle('on',b.dataset.e===S.enh));mine()}
  L.addEventListener('click',e=>{const b=e.target.closest('.clst');if(b){const r=b.closest('.clr'),n=r.dataset.n,s=((S.done[n]||0)+1)%3;if(s)S.done[n]=s;else delete S.done[n];put();r.className='clr s'+s;b.textContent=['등록 전','절반','완료'][s];mine();const dn=D.c.filter(c=>S.done[c[0]]===2).length;SM.innerHTML=SM.innerHTML.replace(/완료 <b>\d+<\/b> · 절반 \d+/,`완료 <b>${dn}</b> · 절반 ${D.c.filter(c=>S.done[c[0]]===1).length}`);return}
   const q=e.target.closest('.cli button');if(q){try{sessionStorage.setItem('tn_drq',q.dataset.q)}catch(_){}const dq=document.getElementById('drQ');if(dq){dq.value=q.dataset.q;dq.dispatchEvent(new Event('input'))}location.hash='#drops'}});
  OP.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)S.sort=b.dataset.s;else S[b.dataset.f]=S[b.dataset.f]?0:1;put();draw()};
+ document.getElementById('clWp').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wp=b.dataset.w||'';if(S.wp){S.sort='base';S.stat=''}put();if(D){ST.value=S.stat;draw()}};
  EN.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.enh=b.dataset.e;put();draw()};
  ST.onchange=()=>{S.stat=ST.value;if(S.stat!==''&&S.sort==='base')S.sort='big';put();draw()};Q.oninput=()=>draw();MO.onclick=()=>{lim+=60;draw(1)};
  function boot(d){D=d;const cnt={};d.c.forEach(c=>new Set(c[3].map(r=>r[1])).forEach(k=>cnt[k]=(cnt[k]||0)+1));
@@ -2047,7 +2035,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
   const hs=R.h.map(h=>({h,ok:!!H.done[r+'|'+h[0]],op:open(h,H)})).sort((a,b)=>(a.ok-b.ok)||((b.op===true)-(a.op===true))||(mk(a.h[1])||[0,0])[0]-(mk(b.h[1])||[0,0])[0]||(mk(a.h[1])||[0,0])[1]-(mk(b.h[1])||[0,0])[1]);
   const vis=x=>!S.left||!x.ok;const cL=cs.filter(vis),hL=hs.filter(vis);const cOk=cs.filter(x=>x.ok).length,hOk=hs.filter(x=>x.ok).length;
   const nx=RG.find(x=>{const t=stat(x);return t.tot&&t.done<t.tot&&x!==r});
-  let h=`<div class="hrhead"><div class="hrring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ffffff14" stroke-width="9"/><circle cx="48" cy="48" r="42" fill="none" stroke="${pct>=1?'#3fb96b':'#e2b04a'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .6s"/></svg><b>${Math.round(pct*100)}%<small>${s.done} / ${s.tot}</small></b></div><div style="flex:1;min-width:200px"><h2>${esc(r)}</h2><div class="small mute">📦 큐브 ${cOk}/${cs.length} · 🗝 히든 ${hOk}/${hs.length}${H.main||H.lv?` · 내 진행 ${H.main?'메인 '+esc(H.main):''}${H.main&&H.lv?' · ':''}${H.lv?'Lv.'+esc(H.lv):''}`:' · <a href="/hidden/">내 메인 퀘스트 넣기</a>'}</div><div class="hrtools" id="hrTools"><button type="button" data-t="left" class="on">✓ 남은 것만</button><button type="button" data-t="wl" class="">🔅 화면 켜두기</button><a class="btnlink ghost" href="/map/" data-mpr="바이란" style="padding:7px 12px;border-radius:99px;font-size:13px;min-height:0">🗺 지도</a></div></div></div>`;
+  let h=`<div class="hrhead"><div class="hrring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ffffff14" stroke-width="9"/><circle cx="48" cy="48" r="42" fill="none" stroke="${pct>=1?'#3fb96b':'#e2b04a'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .6s"/></svg><b>${Math.round(pct*100)}%<small>${s.done} / ${s.tot}</small></b></div><div style="flex:1;min-width:200px"><h2>${esc(r)}</h2><div class="small mute">📦 큐브 ${cOk}/${cs.length} · 🗝 히든 ${hOk}/${hs.length}${H.main||H.lv?` · 내 진행 ${H.main?'메인 '+esc(H.main):''}${H.main&&H.lv?' · ':''}${H.lv?'Lv.'+esc(H.lv):''}`:' · <a href="/hidden/">내 메인 퀘스트 넣기</a>'}</div><div class="hrtools" id="hrTools"></div></div></div>`;
   {const L=hs.filter(x=>!x.ok).map(x=>x.h);if(L.length){const ex=L.reduce((a,q)=>a+q[6],0),gd=L.reduce((a,q)=>a+(q[7]||0),0),cn=L.reduce((a,q)=>a+(q[8]||0),0),gf=[...new Set(L.flatMap(q=>q[9]||[]))];
    h+=`<div class="hrrw"><b>🎁 남은 히든 ${L.length}개 다 하면</b><div class="hrrwg"><span>EXP <b>${man(ex)}</b></span>${gd?`<span>골드 <b>${man(gd)}</b></span>`:''}${cn?`<span>코인 <b>${cn.toLocaleString()}</b></span>`:''}</div>${gf.length?`<div class="small" style="margin-top:4px;color:#cfd8e6">보상 아이템: ${gf.slice(0,6).map(esc).join(' · ')}${gf.length>6?' 외 '+(gf.length-6)+'종':''}</div>`:''}</div>`}}
   if(s.tot&&s.done>=s.tot)h+=`<div class="hrdone"><div class="big">🎉</div><b>${esc(r)} 탐사 완료!</b><span class="small mute">큐브 ${cs.length}개 · 히든 퀘스트 ${hs.length}개 전부 끝냈어요.</span>${nx?`<div style="margin-top:10px"><button type="button" class="btn" data-go="${esc(nx)}">다음 지역 ${esc(nx)} →</button></div>`:''}</div>`;
