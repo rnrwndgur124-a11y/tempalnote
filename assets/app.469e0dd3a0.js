@@ -85,8 +85,7 @@ function evRender(){const st=new Date('2026-11-26T00:00:00+09:00').getTime(),now
     return `<a class="ev" href="${e[2]}"><b>${e[0]}</b><span class="evd ${d<=3?'hot':''}">${d>0?'D-'+d:'종료'}</span><small>${e[3]||(+m+'월 '+(+dd)+'일 새벽까지'+(e[0].includes('8주')?' (8주차 기준 예상)':''))}</small><span></span><span class="bar"><i style="width:${pc}%"></i></span></a>`}).join('')}
 evRender();{const evs=$('#homeEv').querySelectorAll('.ev');if(evs.length>6){evs.forEach((a,n)=>{if(n>=6)a.hidden=true});$('#homeEv').insertAdjacentHTML('beforeend','<button type="button" class="ghost" id="evMore" style="width:100%;margin-top:8px;min-height:36px">이벤트 '+(evs.length-6)+'개 더 보기</button>');$('#evMore').onclick=e=>{evs.forEach(a=>a.hidden=false);e.target.remove()}}}
 $('#homeMenu').innerHTML=GROUPS.map(g=>`<div class="mg"><h3>${g.n} <small>${g.e}</small></h3><div class="tiles sm">${g.k.map(tile).join('')}</div></div>`).join('');
-$('#homeTools').innerHTML=['starter',...GROUPS[0].k].map(tile).join('');
-$('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('');
+{const _ht=$('#homeTools'),_hg=$('#homeGuides');if(_ht&&!_ht.closest('[hidden]'))_ht.innerHTML=['starter',...GROUPS[0].k].map(tile).join('');if(_hg&&!_hg.closest('[hidden]'))_hg.innerHTML=['systems','weapons','bm','coupons'].map(tile).join('');}
 (()=>{const box=document.getElementById('sinceBox'),P=window.PDATE,pv=window.__PREV;if(!box||!P||!pv)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(pv>=td)return;
  const ks=Object.keys(P).filter(k=>k!=='home'&&PAGES[k]&&P[k]>pv&&!['privacy','terms','contact','about','backup'].includes(k));if(!ks.length)return;
  const order=['coupons','news','hunt','sim','prob','archive','starter','bm','godhand','weapons','systems','map','codex','pets','craft','trade','streamers'];ks.sort((a,b)=>((order.indexOf(a)+99)%99)-((order.indexOf(b)+99)%99));

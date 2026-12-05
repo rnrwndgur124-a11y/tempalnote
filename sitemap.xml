@@ -6,6 +6,7 @@
   <url><loc>https://tempalnote.com/calc/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://tempalnote.com/godhand/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/homework/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tempalnote.com/starter/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/weapons/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/systems/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/bm/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -49,8 +50,6 @@
   <url><loc>https://tempalnote.com/hidden/%EA%B3%B5%ED%86%B5/%EC%B0%A8%EC%9B%90-%EB%84%88%EB%A8%B8%EB%A1%9C/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EA%B3%B5%ED%86%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EB%85%B8%ED%8A%BC/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/hidden/%EC%9C%88%EC%8A%A4%ED%86%A4/%EC%98%A4%EB%9E%98%EB%90%9C-%EC%9D%98%EB%A2%B0/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/hidden/%EC%9C%88%EC%8A%A4%ED%86%A4/%EC%B5%9C%EA%B3%A0%EC%9D%98-%EB%8C%80%EC%9E%A5%EC%9E%A5%EC%9D%B4/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EC%9C%88%EC%8A%A4%ED%86%A4/%EC%B2%B4%EB%8B%A4%EC%B9%B4-%EA%B8%B8%EB%93%9C%EC%9E%A5/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EC%9C%88%EC%8A%A4%ED%86%A4/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%ED%82%A8%EB%B0%94%EC%9D%B4/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
@@ -59,8 +58,6 @@
   <url><loc>https://tempalnote.com/hidden/%EB%A0%88%EC%9D%B4%EB%8B%A8/%EB%A0%88%EC%9D%B4%EB%8B%A8%EC%9D%98-%ED%96%89%EC%A0%95%EA%B4%80/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EB%A0%88%EC%9D%B4%EB%8B%A8/%EB%A0%88%EB%B2%A0%EC%B9%B4%EC%9D%98-%EB%94%B8/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EB%A0%88%EC%9D%B4%EB%8B%A8/%EC%96%B4%EB%91%A0%EC%9D%84-%EA%B1%B7%EB%8A%94-%EC%9E%90%EB%93%A4/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/hidden/%EB%A0%88%EC%9D%B4%EB%8B%A8/%EC%98%90%EB%A1%9C%EC%9A%B0-%EB%AF%B8%EC%8A%A4%EB%A6%B4-%EA%B4%91%EC%82%B0/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/hidden/%EB%A0%88%EC%9D%B4%EB%8B%A8/%EB%A0%88%EC%9D%B4%EB%8B%A8%EC%9D%98-%EC%97%90%EB%84%88%EC%A7%80/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EB%A0%88%EC%9D%B4%EB%8B%A8/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EB%A0%88%EB%B2%A0%EC%B9%B4/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/hidden/%EB%9D%BC%EC%9D%B8%ED%95%98%EB%A5%B4%ED%8A%B8/%EC%97%90%EB%A6%AC%EB%82%98-%EC%95%84%EB%8B%88-%EC%9C%A0%ED%8E%98%EB%AF%B8%EB%82%98/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
@@ -77,10 +74,6 @@
   <url><loc>https://tempalnote.com/weapons/%EA%B6%81%EC%84%B1/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/weapons/%EA%B5%90%ED%99%A9/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/weapons/%EC%A7%80%EA%B3%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/weapons/%ED%81%AC%EB%9F%AC%EC%85%94/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/weapons/%ED%8F%AD%EA%B5%B0/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/weapons/%EB%93%9C%EB%B9%84%EB%A6%AC%EC%98%A8%EC%9D%98-%EC%82%AC%EC%9E%90/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://tempalnote.com/weapons/%ED%99%8D%EC%97%BC%EC%9D%98-%ED%99%94%EC%82%B4/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/weapons/%EA%B0%80%EB%A6%AC%EC%98%A8%EC%9D%98-%EC%82%AC%EC%9E%90/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/weapons/%EC%97%AC%EC%8B%A0%EC%9D%98-%EB%8C%80%ED%96%89%EC%9E%90/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://tempalnote.com/weapons/%EB%A0%88%EC%96%B4/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
@@ -108,15 +101,11 @@
   <url><loc>https://tempalnote.com/drops/%EC%82%AC%ED%95%98%EB%9E%80-%EA%B5%AD%EA%B2%BD-%EC%B4%88%EC%86%8C/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%88%98%EC%95%84%EC%A6%88-%EA%B2%A9%EC%A0%84%EC%A7%80/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%98%81%EA%B4%91%EC%9D%98-%EA%B8%B8/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EB%92%A4%ED%8B%80%EB%A6%B0-%EB%95%85/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EB%B9%84%EB%B0%80%EC%9D%98-%EC%88%B2/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%97%AC%EC%8B%A0%EC%9D%98-%EC%A0%95%EC%9B%90/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EC%88%9C%EB%A1%80%EC%9E%90%EC%9D%98-%EA%B3%A0%EA%B0%9C/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EB%B0%94%EB%9E%8C%ED%96%A5%EA%B8%B0-%EA%B3%A0%EC%9B%90/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%B0%B8%ED%9A%8C%EC%9D%98-%EC%84%B1%EC%A0%84/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%ED%81%AC%EB%9D%BC%EC%9E%84-%EC%88%B2/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%96%B4%EC%8A%A4%EB%A6%84-%EC%A0%84%EC%9E%A5/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EB%B6%89%EC%9D%80-%EC%86%A1%EA%B3%B3%EB%8B%88-%EB%8F%99%EA%B5%B4/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%96%B4%EC%8A%A4%EB%A6%84-%EC%98%A4%ED%81%AC-%EB%B6%80%EB%9D%BD/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%96%B4%EC%8A%A4%EB%A6%84-%ED%88%AC%EA%B8%B0%EC%9E%A5/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EB%A0%88%EC%9D%B4%EB%8B%A8-%ED%98%91%EA%B3%A1/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
@@ -134,13 +123,9 @@
   <url><loc>https://tempalnote.com/drops/%EA%B0%80%EB%A6%AC%EC%98%A8%EC%9D%98-%EC%83%81%ED%9D%94/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EB%B9%84%ED%83%84%EC%9D%98-%EB%8C%80%EC%A7%80/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%A7%80%EB%B8%8C%EB%9D%BC-%EB%B0%B1%EC%9E%91%EC%84%B1/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EA%B3%A8%EB%A0%98%EC%9D%98-%EB%AF%B8%EA%B6%81-3%EC%B8%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EA%B3%A8%EB%A0%98%EC%9D%98-%EB%AF%B8%EA%B6%81-4%EC%B8%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EA%B3%A8%EB%A0%98%EC%9D%98-%EB%AF%B8%EA%B6%81-5%EC%B8%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EA%B3%A8%EB%A0%98%EC%9D%98-%EB%AF%B8%EA%B6%81-6%EC%B8%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%A0%9C-1%EC%8B%A4-1%EA%B5%AC%EC%97%AD/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%A0%9C-1%EC%8B%A4-2%EA%B5%AC%EC%97%AD/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://tempalnote.com/drops/%EC%A0%9C-1%EC%8B%A4-3%EA%B5%AC%EC%97%AD/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%A0%9C-2%EC%8B%A4-1%EA%B5%AC%EC%97%AD/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%A0%9C-2%EC%8B%A4-2%EA%B5%AC%EC%97%AD/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://tempalnote.com/drops/%EC%A0%9C-2%EC%8B%A4-3%EA%B5%AC%EC%97%AD/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
@@ -163,13 +148,12 @@
   <url><loc>https://tempalnote.com/starter/%ED%9E%88%EB%93%A0-%ED%80%98%EC%8A%A4%ED%8A%B8-%EA%B3%B5%EB%9E%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/PC-%EC%84%A4%EC%B9%98-%EC%82%AC%EC%96%91/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/%ED%8A%95%EA%B9%80-%EB%A0%89-%ED%95%B4%EA%B2%B0/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://tempalnote.com/starter/%EC%B9%AD%ED%98%B8-%EC%B6%94%EC%B2%9C/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/%EC%B0%A8%EC%9B%90-%EA%B0%80%EC%9D%B4%EB%93%9C/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/8%EC%A3%BC-%EB%AF%B8%EC%85%98/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://tempalnote.com/starter/%EC%97%90%ED%94%BD-%EC%A0%9C%EC%9E%91/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/%EA%B3%BC%EA%B8%88-%EA%B0%80%EC%9D%B4%EB%93%9C/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/%ED%8E%AB-%EC%B6%94%EC%B2%9C/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://tempalnote.com/starter/%EA%B0%93-%ED%95%B8%EB%93%9C-%EA%B3%B5%EB%9E%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/%EB%AA%AC%EC%8A%A4%ED%84%B0-%EB%8F%84%EA%B0%90-%EA%B3%B5%EB%9E%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://tempalnote.com/starter/%EB%B9%84%EC%A0%91%EC%86%8D-%EB%AA%A8%EB%93%9C/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://tempalnote.com/starter/%EC%88%99%EC%A0%9C-%EC%B4%88%EA%B8%B0%ED%99%94/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tempalnote.com/starter/%EA%B3%B5%EB%9E%B5/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
 </urlset>

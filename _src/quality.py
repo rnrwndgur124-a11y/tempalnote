@@ -7,6 +7,7 @@
 3) 고유한 글(사이트 전체에서 3쪽 이하에만 나오는 줄)이 MIN자 미만인 페이지는
    <meta name="robots" content="noindex,follow" data-qg="1"> 을 넣고 광고 코드를 뺀다.
    글을 보강해 MIN자를 넘으면 다음 배포 때 자동으로 풀린다.
+   페이지 이름(h1)과 숫자만 바꿔 4쪽 이상에 똑같이 나오는 '틀 문장'은 고유 글로 치지 않는다.
 4) 검색 제외 페이지는 sitemap.xml 에서 빼고, 다른 페이지의 zh-tw hreflang 연결도 걷어 낸다.
 """
 import collections
@@ -23,6 +24,7 @@ STRIP = {
     'drops': '🔎 드롭 찾기 전체 (보스 35 · 사냥터 95 · 아이템으로 거꾸로 찾기) →',
     'titles': '🏅 칭호 도감 전체 보기 →',
     'weapons': '⚔ 클래스 · 무기 도감 전체 보기 →',
+    'starter': '📚 첫날 가이드 · 공략 전체 보기 →',
 }
 WHITE = {'', 'about', 'contact', 'privacy', 'terms'}
 QG = '<meta name="robots" content="noindex,follow" data-qg="1">'
@@ -78,6 +80,20 @@ def lines_of(s):
     return [x for x in out if len(x) >= 8]
 
 
+def name_tokens(s):
+    """페이지 이름(h1) 낱말: 이름만 바꿔 끼운 틀 문장을 찾을 때 가린다."""
+    v = re.search(r'<section class="view[^"]*" data-v="[^"]*"[^>]*>(.*?)</section>', s, re.S)
+    h = re.search(r'<h1[^>]*>(.*?)</h1>', v.group(1) if v else s, re.S)
+    name = html.unescape(re.sub(r'<[^>]+>', '', h.group(1))).strip() if h else ''
+    return sorted({w for w in re.split(r'[\s·,:()\[\]「」—\-|/]+', name) if len(w) >= 2}, key=len, reverse=True)
+
+
+def norm(x, toks):
+    for w in toks:
+        x = x.replace(w, '§')
+    return re.sub(r'\d+(?:[.,]\d+)*', '0', x)
+
+
 def main():
     pages = {}
     for r, _ds, fs in os.walk(OUT):
@@ -100,11 +116,17 @@ def main():
             ADS_TAG[0] = _m.group(0)
             break
     freq = collections.Counter()
+    fnorm = collections.Counter()
     L = {}
+    N = {}
     for k, (f, s, _st) in pages.items():
         L[k] = lines_of(s)
+        toks = name_tokens(s)
+        N[k] = [norm(x, toks) for x in L[k]]
         for x in set(L[k]):
             freq[x] += 1
+        for x in set(N[k]):
+            fnorm[x] += 1
     nstrip = nqg = nfree = 0
     by = collections.Counter()
     noidx = set()
@@ -113,6 +135,14 @@ def main():
         nstrip += st
         top = k.split('/')[0]
         uniq = sum(len(x) for x in set(L[k]) if freq[x] <= 3)
+        seen = set()
+        tuniq = 0
+        for x, n in zip(L[k], N[k]):
+            if n not in seen:
+                seen.add(n)
+                if fnorm[n] <= 3:
+                    tuniq += len(x)
+        uniq = min(uniq, tuniq)  # 이름만 바꾼 틀 문장(4쪽 이상 같은 꼴)은 고유 글로 치지 않음
         has_qg = QG in s
         other = (not has_qg) and re.search(r'<meta[^>]+robots[^>]+noindex', s[:8000])
         want = (top == 'zh-tw') or (k not in WHITE and uniq < MIN)
