@@ -107,6 +107,19 @@ def MODE(m):
     return ' · '.join(x for x in (a, b) if x)
 
 
+
+def steps_li(steps):
+    li = ''
+    for n, st in enumerate(steps, 1):
+        cs = conds(st[2]); sp = st[3]
+        li += (f'<li><b>{e(st[0])}</b><br>시작: {e(sp[0])}' + (f' — {e(sp[1])}' if sp[1] else '')
+               + (f'<br>조건: {e(" · ".join(cs))}' if cs else '')
+               + (('<br><b>진행 순서</b><ol class="stp">' + ''.join(f'<li>{e(x[0])}' + (f' <small class="mute">— {e(x[1])}</small>' if len(x) > 1 and x[1] else '') + '</li>' for x in st[5]) + '</ol>') if len(st) > 5 and st[5] else '')
+               + (f'<br><small class="mute">⚙ {MODE(st[6])}</small>' if len(st) > 6 and st[6] else '')
+               + (f'<br><span class="rw">보상: {e(reward(st[4]))}</span>' if reward(st[4]) else '') + '</li>')
+    return li
+
+
 urls = []
 for rg, qs in by_region.items():
     rpath = f'/hidden/{slug(rg)}/'
@@ -120,14 +133,7 @@ for rg, qs in by_region.items():
         tot = [0, 0, 0]
         for st in steps:
             for i in range(3): tot[i] += (st[4][i] or 0)
-        li = ''
-        for n, st in enumerate(steps, 1):
-            cs = conds(st[2]); sp = st[3]
-            li += (f'<li><b>{e(st[0])}</b><br>시작: {e(sp[0])}' + (f' — {e(sp[1])}' if sp[1] else '')
-                   + (f'<br>조건: {e(" · ".join(cs))}' if cs else '')
-                   + (('<br><b>진행 순서</b><ol class="stp">' + ''.join(f'<li>{e(x[0])}' + (f' <small class="mute">— {e(x[1])}</small>' if len(x) > 1 and x[1] else '') + '</li>' for x in st[5]) + '</ol>') if len(st) > 5 and st[5] else '')
-                   + (f'<br><small class="mute">⚙ {MODE(st[6])}</small>' if len(st) > 6 and st[6] else '')
-                   + (f'<br><span class="rw">보상: {e(reward(st[4]))}</span>' if reward(st[4]) else '') + '</li>')
+        li = steps_li(steps)
         rel = [x for x in qs if x is not q][:14]
         relh = ''.join(f'<a href="{e(quote(paths[id(x)]))}">{e(x[1])}</a>' for x in rel)
         when = mq(mreq) + ' 이후' if mreq else '처음부터'
@@ -142,14 +148,15 @@ for rg, qs in by_region.items():
                 + f'</div><ol>{li}</ol>'
                 f'<div class="act"><a href="/map/?hq={e(quote(rg + "|" + name))}">🗺 월드맵에서 시작 위치 보기 →</a><a href="{e(quote(rpath))}">{e(rg)} 히든 퀘스트 전체 · 데이터 큐브 →</a></div>'
                 + (f'<p class="small mute" style="margin:10px 0 4px">같은 지역 히든 퀘스트</p><div class="rel">{relh}</div>' if relh else '')
-                + '<p class="small mute" style="margin:10px 0 0">아래에서 내 메인 퀘스트 진행을 넣으면 지금 할 수 있는 히든 퀘스트만 골라 볼 수 있어요. 깬 퀘스트는 체크하면 이 기기에 저장돼요.</p></div>')
+                + '<p class="small mute" style="margin:10px 0 0">내 메인 퀘스트 진행으로 지금 할 수 있는 히든만 거르거나 깬 퀘스트를 체크하려면 <a href="/hidden/">히든 퀘스트 전체</a>에서 할 수 있어요(체크는 이 기기에 저장).</p></div>')
         ld = [crumbs([('대장간노트', '/'), ('히든 퀘스트', '/hidden/'), (rg, rpath), (name, path)]),
               {"@context": "https://schema.org", "@type": "HowTo", "name": f'템빨 히든 퀘스트 「{name}」 하는 법', "description": desc,
                "step": [{"@type": "HowToStep", "name": st[0], "text": (st[3][0] + (' — ' + st[3][1] if st[3][1] else '') + (' / 조건: ' + ' · '.join(conds(st[2])) if st[2] else '') + (' / 진행: ' + ' → '.join(x[0] for x in st[5]) if len(st) > 5 and st[5] else ''))} for st in steps]}]
         urls.append(page(path, title, desc, card, ld))
     # 지역 페이지
-    rows = ''.join(f'<li><a href="{e(quote(paths[id(q)]))}"><b>{e(q[1])}</b></a> <small class="mute">· {e(mq(q[2]) + " 이후" if q[2] else "처음부터")} · {len(q[4])}단계'
-                   + (f' · 시작 {e(q[4][0][3][0])}' if q[4] and q[4][0][3][0] else '') + '</small></li>' for q in qs)
+    rows = ''.join(f'<li style="margin:0 0 14px"><a href="{e(quote(paths[id(q)]))}"><b>{e(q[1])}</b></a> <small class="mute">· {e(mq(q[2]) + " 이후" if q[2] else "처음부터")} · {len(q[4])}단계'
+                   + (f' · 시작 {e(q[4][0][3][0])}' if q[4] and q[4][0][3][0] else '') + '</small>'
+                   + (f'<ol style="margin:6px 0 0;padding-left:20px;font-size:14px">{steps_li(q[4])}</ol>' if q[4] else '') + '</li>' for q in qs)
     cl = ''.join(f'<li>{i + 1}. {re.sub(r"<[^>]+>", "", c)}</li>' for i, c in enumerate(cubes))
     rt = [sum((st[4][i] or 0) for q in qs for st in q[4]) for i in range(4)]
     nst = sum(len(st[5]) for q in qs for st in q[4] if len(st) > 5 and st[5])
