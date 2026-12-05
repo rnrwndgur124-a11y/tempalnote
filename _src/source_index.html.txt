@@ -716,6 +716,13 @@ footer{border-top:1px solid #e3c27a33;background:#03070e;color:var(--mute);font-
   <p class="lead">질문 다섯 개로 지팡이·대검·활·바이블 중 취향에 맞는 무기를 찾아 드려요. 공개된 무기 역할 기준이며 성능 순위가 아닙니다.</p>
   <div id="qz" class="card"></div>
   <div class="card faq" style="margin-top:18px"><h2>자주 묻는 질문</h2><h3>결과가 무기 성능 순위인가요?</h3><p>아니에요. 파티에서 맡고 싶은 자리와 플레이 취향으로 고르는 테스트예요. 네 무기 모두 클래스로 이어지니 마음에 드는 쪽을 고르면 돼요.</p><h3>네 가지 무기는 어떻게 달라요?</h3><p><b>지팡이</b>는 광역 화력, <b>대검</b>은 맨 앞에서 버티는 근접, <b>활</b>은 멀리서 견제하는 원거리, <b>바이블</b>은 회복과 방해를 맡아요. 무기별 클래스와 스킬은 <a href="#weapons">클래스 도감</a>에서 볼 수 있어요.</p><h3>결과를 친구에게 보낼 수 있나요?</h3><p>결과 화면의 공유 버튼을 누르면 결과와 테스트 주소가 함께 복사돼요.</p></div>
+  <div class="card" style="margin-top:16px"><div class="ch"><span class="med sm"><svg><use href="#i-guide"/></svg></span><h3>결과를 받은 다음에</h3></div>
+    <ul class="facts">
+      <li><b>고르는 기준</b> — 정답이 있는 테스트가 아니에요. 파티에서 서고 싶은 자리(앞에서 버티기 · 멀리서 견제 · 넓게 때리기 · 동료 돕기)와 내가 편한 플레이를 떠올리면서 고르면 결과가 잘 맞아요.</li>
+      <li><b>클래스까지 미리 보기</b> — 무기마다 이어지는 클래스의 외형과 스킬 창은 <a href="#weapons">클래스 도감</a>에서 그대로 볼 수 있어요. 마음에 드는 클래스가 있는 무기를 고르는 것도 방법이에요.</li>
+      <li><b>레벨에 맞는 사냥터</b> — 무기를 정했다면 <a href="#hunt">레벨별 사냥터</a>에서 지금 레벨에 갈 곳을 골라 보세요.</li>
+      <li><b>두 무기 사이에서 고민되면</b> — 헷갈렸던 질문만 다르게 골라 한 번 더 해 보세요. 결과가 어떻게 바뀌는지 보면 내가 뭘 더 원하는지 보여요.</li>
+    </ul></div>
 </div></div></section>
 
 <!-- 무기 도감 -->
@@ -1067,6 +1074,15 @@ footer{border-top:1px solid #e3c27a33;background:#03070e;color:var(--mute);font-
     <p class="small mute" style="margin-bottom:0">기록이 쌓이면 <a href="#calc">강화 기대값 계산기</a>에서 내 성공률로 바로 계산할 수 있어요.</p>
   </div>
   <div class="card faq" style="margin-top:18px"><h2>자주 묻는 질문</h2><h3>기록은 어디에 저장되나요?</h3><p>지금 쓰는 브라우저에만 저장돼요. 서버로 보내지 않아요. 폰과 PC를 오가면 <a href="#backup">저장함 · 백업</a>으로 옮기세요.</p><h3>왜 기록해야 하나요?</h3><p>같은 단계에서 몇 번 만에 붙었는지 쌓이면 단계별 실제 성공률이 보여요. 그 성공률을 <a href="#calc">강화 기대값 계산기</a>에 그대로 불러와 앞으로 필요한 재료를 계산할 수 있어요.</p><h3>실패 시 파브라늄 칸은 뭐예요?</h3><p>강화에 실패할 때 받은 파브라늄 양을 적는 칸이에요. 단계별로 합계가 쌓여서 실패로 얼마나 돌려받았는지 볼 수 있어요.</p></div>
+  <div class="card" style="margin-top:16px"><div class="ch"><span class="med sm"><svg><use href="#i-guide"/></svg></span><h3>강화 기록기, 이렇게 쓰면 편해요</h3></div>
+    <ol class="facts">
+      <li><b>부위와 단계부터 적기</b> — 강화하는 부위(예: 무기)와 지금 단계(+몇에서 시도하는지)를 적으면, 그 단계 기록이 따로 쌓여요. 부위마다 나눠 보고 싶으면 부위 이름을 다르게 적으면 돼요.</li>
+      <li><b>결과가 나올 때마다 한 번 누르기</b> — 게임에서 강화 결과가 나오면 「성공 기록」이나 「실패 기록」을 눌러 두세요. 실패하면서 파브라늄을 받았다면 받은 양을 적어 두면 단계별 합계가 쌓여요.</li>
+      <li><b>잘못 눌렀으면 「마지막 기록 취소」</b> — 방금 누른 한 건만 지워지고, 그 전 기록은 그대로 남아요.</li>
+      <li><b>「기록 복사」로 나눠 보기</b> — 단계별 시도 · 성공 · 성공률 표를 글로 복사해서 길드 단톡방이나 커뮤니티에 붙여 넣을 수 있어요.</li>
+    </ol>
+    <h3 style="font-size:16px;margin:12px 0 6px">기록이 쌓이면 보이는 것</h3>
+    <p>시도 횟수가 적을 때 성공률은 운에 크게 흔들려요. 같은 단계에서 수십 번은 쌓여야 실제에 가까운 숫자가 나와요. 내 성공률이 공식 확률보다 낮게 나와도 시도가 적으면 흔한 일이니, <a href="#prob">강화 확률 총정리</a>의 공식 확률과 나란히 놓고 보세요. 앞으로 재료를 얼마나 모아야 할지는 <a href="#calc">강화 기대값 계산기</a>에 내 기록을 불러와 계산하면 돼요.</p></div>
 </div></div></section>
 
 <!-- 계산기 -->
@@ -1600,6 +1616,15 @@ footer{border-top:1px solid #e3c27a33;background:#03070e;color:var(--mute);font-
   <p class="lead">지금 있는 지역을 고르면 <b>데이터 큐브 · 히든 퀘스트 · 보스 · 사냥터 · 광물</b>을 한 화면에 모아 보여 줘요. 다 한 건 <b>톡 눌러 체크</b>하면 사라지고, 지역을 다 끝내면 완료 표시가 떠요. 게임 옆에 폰을 세워 두고 쓰세요.</p>
   <div class="hrsel" id="hrSel"></div>
   <div id="hrBox"><p class="mute small">불러오는 중…</p></div>
+  <div class="card" style="margin-top:16px"><div class="ch"><span class="med sm"><svg><use href="#i-guide"/></svg></span><h3>「지금 여기」 쓰는 법</h3></div>
+    <ol class="facts">
+      <li><b>지역 고르기</b> — 위에서 지금 사냥하는 지역을 누르면, 그 지역의 데이터 큐브 · 히든 퀘스트 · 보스 · 사냥터 · 광물이 한 화면에 모여요.</li>
+      <li><b>한 것은 체크</b> — 다 한 항목은 톡 눌러 두세요. 「남은 것만」을 켜면 아직 안 한 것만 남아서, 지역에서 뭘 놓쳤는지 한눈에 보여요. 체크는 이 기기에 저장돼요.</li>
+      <li><b>추천 탐사 순서</b> — 지역들을 레벨 순으로 늘어놓은 순서가 함께 나와요. 누르면 그 지역으로 바로 바뀌니까, 한 지역을 끝내면 다음 지역으로 넘어가면 돼요.</li>
+      <li><b>화면 켜두기</b> — 폰을 게임 옆에 세워 두고 볼 때 「화면 켜두기」를 누르면 화면이 꺼지지 않아요. 이 버튼은 지원하는 브라우저에서만 보여요.</li>
+      <li><b>지역을 다 끝내면</b> 완료 표시가 떠요. 히든 퀘스트의 단계별 조건 · 보상은 항목 아래 링크로 바로 이어져요.</li>
+    </ol>
+    <p class="small mute" style="margin:8px 0 0">지역별 히든 퀘스트 단계 전체는 <a href="#hidden">히든 퀘스트</a>, 큐브가 대략 어디쯤인지는 <a href="#map">탐사 지도</a>에서 같이 보세요.</p></div>
 </div></div></section>
 <section class="view" data-v="faq"><div class="band pagetop"><div class="wrap" style="max-width:860px">
   <div class="pk">FAQ</div>
@@ -2480,8 +2505,7 @@ function evRender(){const st=new Date('2026-11-26T00:00:00+09:00').getTime(),now
     return `<a class="ev" href="${e[2]}"><b>${e[0]}</b><span class="evd ${d<=3?'hot':''}">${d>0?'D-'+d:'종료'}</span><small>${e[3]||(+m+'월 '+(+dd)+'일 새벽까지'+(e[0].includes('8주')?' (8주차 기준 예상)':''))}</small><span></span><span class="bar"><i style="width:${pc}%"></i></span></a>`}).join('')}
 evRender();{const evs=$('#homeEv').querySelectorAll('.ev');if(evs.length>6){evs.forEach((a,n)=>{if(n>=6)a.hidden=true});$('#homeEv').insertAdjacentHTML('beforeend','<button type="button" class="ghost" id="evMore" style="width:100%;margin-top:8px;min-height:36px">이벤트 '+(evs.length-6)+'개 더 보기</button>');$('#evMore').onclick=e=>{evs.forEach(a=>a.hidden=false);e.target.remove()}}}
 $('#homeMenu').innerHTML=GROUPS.map(g=>`<div class="mg"><h3>${g.n} <small>${g.e}</small></h3><div class="tiles sm">${g.k.map(tile).join('')}</div></div>`).join('');
-$('#homeTools').innerHTML=['starter',...GROUPS[0].k].map(tile).join('');
-$('#homeGuides').innerHTML=['systems','weapons','bm','coupons'].map(tile).join('');
+{const _ht=$('#homeTools'),_hg=$('#homeGuides');if(_ht&&!_ht.closest('[hidden]'))_ht.innerHTML=['starter',...GROUPS[0].k].map(tile).join('');if(_hg&&!_hg.closest('[hidden]'))_hg.innerHTML=['systems','weapons','bm','coupons'].map(tile).join('');}
 (()=>{const box=document.getElementById('sinceBox'),P=window.PDATE,pv=window.__PREV;if(!box||!P||!pv)return;const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(pv>=td)return;
  const ks=Object.keys(P).filter(k=>k!=='home'&&PAGES[k]&&P[k]>pv&&!['privacy','terms','contact','about','backup'].includes(k));if(!ks.length)return;
  const order=['coupons','news','hunt','sim','prob','archive','starter','bm','godhand','weapons','systems','map','codex','pets','craft','trade','streamers'];ks.sort((a,b)=>((order.indexOf(a)+99)%99)-((order.indexOf(b)+99)%99));
