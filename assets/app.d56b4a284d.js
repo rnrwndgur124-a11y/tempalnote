@@ -93,8 +93,8 @@ $('#homeMenu').innerHTML=GROUPS.map(g=>`<div class="mg"><h3>${g.n} <small>${g.e}
 // ---------- 오늘 업데이트 ----------
 const CHG=[
  ['2026-12-06','공식 「성장 접속 선물」 3일차(12/6)에 골드 50만 추가 반영 — 오늘 접속하면 골드 100만','coupons'],
- ['2026-12-06','클래스 도감 16종에 「이렇게 써요」 해설: 쓰는 순서 · 핵심 수치 · 유니크가 되면 더해지는 스킬 (근위 기사 · 신궁 · 저격수 · 폭군 등)','weapons'],
- ['2026-12-06','강화 기록기 · 지금 여기 · 무기 찾기에 쓰는 법 카드 추가, 공략 글은 글 내용만 깔끔하게','starter'],
+ ['2026-12-06','클래스 도감 22종에 「이렇게 써요」 해설: 쓰는 순서 · 핵심 수치 · 유니크가 되면 더해지는 스킬 (근위 기사 · 신궁 · 세인트 · 사도 등)','weapons'],
+ ['2026-12-06','강화 기록기 · 지금 여기 · 무기 찾기에 「이렇게 쓰세요」 안내 추가','starter'],
  ['2026-12-05','12/9 업데이트 정리에 추가: 왕실 무기고 「내 서버에서만」 · 상위 에픽 제외 예정, 인벤토리 확장 한도 상향(확장권 보관), 12/9 새벽에 끝나는 미션 · 핫타임과 우편 기한 한눈에','overtalk'],
  ['2026-12-05','빈칸 채움: 오버클럭 단계별 효과(이동 속도 · 경직 면역) 성장 정보에 추가, 사망 페널티 · 채광 설명에 「곡괭이는 이제 죽어도 손상 안 됨」 반영','systems'],
  ['2026-12-05','인기 영상 2편 추가: 무과금 리세마라 최종 정리(1.2만 회) · 레전드리 합성 한 번에 성공(1.1만 회)','videos'],
@@ -159,7 +159,7 @@ addEventListener('hashchange',route);
 /* 카운트다운 */
 const LAUNCH=new Date('2026-11-26T00:00:00+09:00').getTime();
 let cdI;function tick(){const d=LAUNCH-Date.now();
-  if(d<=0){const days=Math.floor(-d/864e5);$('#cdTitle').textContent=days?'정식 출시 '+(days+1)+'일째':'지금 정식 서비스 중';$('#cd').innerHTML='<div><b>D+'+days+'</b><span>SINCE 11.26</span></div>';clearInterval(cdI);return}
+  if(d<=0){const days=Math.floor(-d/864e5);$('#cdTitle').textContent=days?'정식 출시 '+(days+1)+'일째':'지금 정식 서비스 중';{const c=$('#cd');if(c)c.remove()}clearInterval(cdI);return}
   const p=n=>String(n).padStart(2,'0');
   $('#cdD').textContent=Math.floor(d/864e5);$('#cdH').textContent=p(Math.floor(d/36e5)%24);$('#cdM').textContent=p(Math.floor(d/6e4)%60);$('#cdS').textContent=p(Math.floor(d/1e3)%60)}
 tick();cdI=setInterval(tick,1000);
@@ -1862,7 +1862,7 @@ const cmSvg=n=>{const m=CMAP[n];if(!m)return '';const e=x=>String(x).replace(/[&
  const AT=document.getElementById('dqAtt'),AC=document.getElementById('dqAch');
  const toast=t=>{const d=document.createElement('div');d.className='dqtoast';d.innerHTML=t;document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},4200)};
  const checkAch=()=>{const got=ls('tn_ach')||{};const nw=ACH.filter(a=>!got[a[0]]&&a[4]());if(!nw.length)return;nw.forEach(a=>got[a[0]]=TD);ls('tn_ach',got);
-  const first=Object.keys(got).length===nw.length&&nw.length>1;toast(first?`🏅 업적 ${nw.length}개를 얻었어요! <a href="/daily/" style="color:var(--gold2)">보기</a>`:`🏅 새 업적 「${esc(nw[0][2])}」${nw.length>1?' 외 '+(nw.length-1)+'개':''} <a href="/daily/" style="color:var(--gold2)">보기</a>`);drawAch()};
+  const first=Object.keys(got).length===nw.length&&nw.length>1;if(Object.keys(got).length===nw.length){drawAch();return}toast(first?`🏅 업적 ${nw.length}개를 얻었어요! <a href="/daily/" style="color:var(--gold2)">보기</a>`:`🏅 새 업적 「${esc(nw[0][2])}」${nw.length>1?' 외 '+(nw.length-1)+'개':''} <a href="/daily/" style="color:var(--gold2)">보기</a>`);drawAch()};
  setTimeout(checkAch,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(checkAch,800)});
  window.tnAch=()=>setTimeout(checkAch,300);
  document.addEventListener('click',e=>{if(e.target.closest('button,a'))setTimeout(checkAch,1200)},true);
